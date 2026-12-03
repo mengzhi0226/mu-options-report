@@ -1,1118 +1,880 @@
-<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8">
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>MU 期权结构日报 · 2026/12/02 · 正Γ ×5.3 放大版 · 731.58 收复 MA20</title>
-<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<title>MU 美光 · 2026/12/03 · 30 日期权坐标（0DTE 磁吸兑现版）</title>
 <style>
-
 :root{
-  --bg:#000; --bg2:#08080a; --card:rgba(255,255,255,.038); --card2:rgba(255,255,255,.062);
-  --stroke:rgba(255,255,255,.085); --stroke2:rgba(255,255,255,.17);
-  --tx:#f5f5f7; --dim:#86868b; --dim2:#5b5b60;
-  --blue:#0a84ff; --up:#ff453a; --down:#30d158; --amber:#ff9f0a; --purple:#bf5af2; --cyan:#64d2ff; --pink:#ff375f;
+  --bg:#070809; --bg2:#0b0d10; --card:rgba(255,255,255,.042); --card2:rgba(255,255,255,.028);
+  --stroke:rgba(255,255,255,.085); --stroke2:rgba(255,255,255,.14);
+  --fg:#f5f5f7; --dim:#a1a1a6; --dim2:#6e6e73;
+  --up:#ff453a; --dn:#30d158; --cy:#64d2ff; --am:#ffd60a; --vi:#bf5af2;
 }
-*{margin:0;padding:0;box-sizing:border-box;-webkit-font-smoothing:antialiased}
+*{box-sizing:border-box;-webkit-font-smoothing:antialiased}
 html{scroll-behavior:smooth}
-body{background:var(--bg);color:var(--tx);
-  font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","PingFang SC","Helvetica Neue","Segoe UI",sans-serif;
-  font-size:15px;line-height:1.62;letter-spacing:-.011em;overflow-x:hidden;}
-body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
-  background:
-    radial-gradient(900px 620px at 80% -10%,rgba(10,132,255,.14),transparent 62%),
-    radial-gradient(720px 520px at 8% 2%,rgba(191,90,242,.075),transparent 60%),
-    radial-gradient(1100px 700px at 50% 108%,rgba(255,69,58,.055),transparent 66%);}
-.mono{font-variant-numeric:tabular-nums;font-feature-settings:"tnum"}
-.wrap{max-width:1180px;margin:0 auto;padding:0 32px;position:relative;z-index:1}
+body{margin:0;background:var(--bg);color:var(--fg);
+  font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text","Helvetica Neue","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+  font-size:15px;line-height:1.72;letter-spacing:.005em;
+  background-image:radial-gradient(1100px 620px at 78% -8%,rgba(100,210,255,.09),transparent 62%),
+                   radial-gradient(900px 520px at 8% 4%,rgba(255,69,58,.075),transparent 60%);}
+::selection{background:rgba(100,210,255,.3)}
+.wrap{max-width:1120px;margin:0 auto;padding:0 26px 130px}
 
-/* nav */
-.nav{position:fixed;top:0;left:0;right:0;height:58px;z-index:100;
-  background:rgba(0,0,0,.74);backdrop-filter:saturate(180%) blur(22px);
-  -webkit-backdrop-filter:saturate(180%) blur(22px);
-  border-bottom:1px solid rgba(255,255,255,.07);display:flex;align-items:center;}
-.nav .wrap{display:flex;align-items:center;gap:20px;width:100%}
-.logo{display:flex;align-items:center;gap:11px;flex-shrink:0}
-.logo-mark{width:27px;height:27px;border-radius:8px;
-  background:linear-gradient(140deg,#c8102e,#8a0b20 60%,#4a0612);
-  display:grid;place-items:center;font-size:12px;font-weight:700;color:#fff;
-  box-shadow:0 0 16px rgba(200,16,46,.42);letter-spacing:0}
-.logo-txt{font-size:13px;font-weight:600;letter-spacing:.07em}
-.logo-txt span{color:var(--dim);font-weight:400;margin-left:9px;letter-spacing:.02em}
-.navlinks{margin-left:auto;display:flex;gap:19px;align-items:center}
-.navlinks a{color:var(--dim);text-decoration:none;font-size:12.5px;transition:color .2s}
-.navlinks a:hover{color:var(--tx)}
-.nav-tag{font-size:10.5px;padding:4px 9px;border-radius:20px;border:1px solid rgba(255,159,10,.34);
-  background:rgba(255,159,10,.1);color:#ffc06a;letter-spacing:.05em}
+/* ---------- nav ---------- */
+nav{position:fixed;top:0;left:0;right:0;z-index:90;height:58px;
+  background:rgba(7,8,9,.72);backdrop-filter:saturate(180%) blur(22px);-webkit-backdrop-filter:saturate(180%) blur(22px);
+  border-bottom:1px solid rgba(255,255,255,.07)}
+nav .in{max-width:1120px;margin:0 auto;padding:0 26px;height:100%;display:flex;align-items:center;justify-content:space-between;gap:18px}
+.brand{display:flex;align-items:center;gap:10px}
+.brand svg{display:block;flex:0 0 auto}
+.brand .bt{font-size:13px;font-weight:650;letter-spacing:.14em;line-height:1.15}
+.brand .bt em{display:block;font-style:normal;font-size:9px;letter-spacing:.2em;color:var(--dim2);font-weight:500;margin-top:2px}
+nav .rt{display:flex;align-items:center;gap:16px;font-size:11.5px;color:var(--dim);letter-spacing:.04em}
+nav .rt b{color:var(--fg);font-weight:600}
+.dot{width:6px;height:6px;border-radius:50%;background:var(--dn);box-shadow:0 0 0 3px rgba(48,209,88,.15);display:inline-block;margin-right:7px;animation:pulse 2.6s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.35}}
 
-/* hero */
-.hero{padding:128px 0 52px}
-.eyebrow{font-size:11.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--dim);
-  display:flex;align-items:center;gap:12px;margin-bottom:26px}
-.eyebrow::after{content:"";height:1px;flex:1;background:linear-gradient(90deg,var(--stroke),transparent)}
-.hero-grid{display:grid;grid-template-columns:1.28fr 1fr;gap:52px;align-items:end}
-h1{font-size:60px;line-height:1.05;letter-spacing:-.036em;font-weight:600;
-  background:linear-gradient(180deg,#fff 28%,#97979d);-webkit-background-clip:text;background-clip:text;color:transparent}
-h1 em{font-style:normal;color:var(--dim);font-size:.4em;letter-spacing:-.01em;display:block;margin-top:12px;
-  font-weight:400;-webkit-text-fill-color:var(--dim);line-height:1.5}
-.priceblock{display:flex;align-items:flex-end;gap:16px;margin-top:32px}
-.price{font-size:76px;font-weight:600;letter-spacing:-.045em;line-height:.95}
-.price small{font-size:25px;color:var(--dim);font-weight:400;margin-right:3px;vertical-align:6px}
-.delta{display:flex;flex-direction:column;gap:1px;padding-bottom:7px}
-.delta b{font-size:21px;font-weight:600;letter-spacing:-.02em}
-.delta span{font-size:11.5px;color:var(--dim)}
-.up{color:var(--up)} .down{color:var(--down)} .dim{color:var(--dim)} .amber{color:var(--amber)}
-.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:28px}
-.chip{font-size:11.5px;padding:6px 12px;border-radius:9px;border:1px solid var(--stroke);
-  background:var(--card);color:var(--dim);letter-spacing:.015em}
-.chip b{color:var(--tx);font-weight:500}
-.chip.alert{border-color:rgba(255,69,58,.3);background:rgba(255,69,58,.085);color:#ff9d96}
-.chip.warn{border-color:rgba(255,159,10,.3);background:rgba(255,159,10,.08);color:#ffc478}
+/* ---------- hero ---------- */
+.hero{padding:112px 0 30px;border-bottom:1px solid var(--stroke)}
+.kick{font-size:10.5px;letter-spacing:.24em;color:var(--cy);font-weight:600;text-transform:uppercase}
+h1{font-size:50px;line-height:1.05;letter-spacing:-.038em;font-weight:650;margin:14px 0 0;max-width:960px}
+h1 span{color:var(--dim)}
+.sub{font-size:16px;color:var(--dim);margin-top:18px;max-width:820px;line-height:1.68}
+.sub b{color:var(--fg);font-weight:600}
+.hgrid{display:grid;grid-template-columns:1.25fr 1fr;gap:40px;margin-top:32px;align-items:end}
+.price{font-size:68px;font-weight:660;letter-spacing:-.045em;line-height:1;font-variant-numeric:tabular-nums}
+.price small{font-size:26px;font-weight:600;letter-spacing:-.02em;vertical-align:8px;margin-right:4px;color:var(--dim)}
+.chg{display:flex;align-items:baseline;gap:12px;margin-top:12px;font-variant-numeric:tabular-nums}
+.chg .n{font-size:21px;font-weight:600;color:var(--dn)}
+.chg .p{font-size:12.5px;color:var(--dim)}
+.tags{display:flex;flex-wrap:wrap;gap:7px;margin-top:18px}
+.tag{font-size:11px;padding:5px 11px;border-radius:999px;border:1px solid var(--stroke2);color:var(--dim);background:rgba(255,255,255,.03);white-space:nowrap}
+.tag b{color:var(--fg);font-weight:600}
+.tag.u{border-color:rgba(255,69,58,.34);background:rgba(255,69,58,.1);color:#ff9f99}
+.tag.d{border-color:rgba(48,209,88,.32);background:rgba(48,209,88,.1);color:#7ee79a}
+.tag.c{border-color:rgba(100,210,255,.32);background:rgba(100,210,255,.1);color:#a8e6ff}
+.kv{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.kv .i{border:1px solid var(--stroke);border-radius:13px;padding:12px 14px;background:var(--card2)}
+.kv .i .k{font-size:9.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--dim2);margin-bottom:3px}
+.kv .i .v{font-size:16px;font-weight:620;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
 
-/* clock */
-.clock{display:grid;grid-template-columns:repeat(2,1fr);gap:11px}
-.clock .cell{background:var(--card);border:1px solid var(--stroke);border-radius:14px;padding:15px 17px}
-.clock .k{font-size:10.5px;letter-spacing:.13em;text-transform:uppercase;color:var(--dim2);margin-bottom:7px}
-.clock .v{font-size:19px;font-weight:600;letter-spacing:-.02em}
-.clock .t{font-size:11px;color:var(--dim);margin-top:4px;font-variant-numeric:tabular-nums}
-.clock .cell.hl{border-color:rgba(10,132,255,.3);background:rgba(10,132,255,.07)}
+/* ---------- sections ---------- */
+section{padding:60px 0 0}
+.sec-h{display:flex;align-items:baseline;gap:14px;margin-bottom:6px}
+.sec-n{font-size:11px;font-weight:650;letter-spacing:.12em;color:var(--cy);border:1px solid rgba(100,210,255,.3);border-radius:6px;padding:2px 7px;transform:translateY(-4px)}
+h2{font-size:29px;font-weight:640;letter-spacing:-.03em;margin:0}
+h3{font-size:15.5px;font-weight:620;letter-spacing:-.012em;margin:34px 0 12px;color:var(--fg)}
+h3::before{content:"";display:inline-block;width:3px;height:13px;background:var(--cy);border-radius:2px;margin-right:10px;transform:translateY(1px)}
+.sec-sub{font-size:14px;color:var(--dim);margin:8px 0 20px;max-width:930px;line-height:1.72}
+.sec-sub b{color:var(--fg);font-weight:600}
+.sec-sub em{font-style:normal;color:var(--am)}
 
-/* sections */
-section{padding:66px 0;position:relative}
-section+section{border-top:1px solid rgba(255,255,255,.055)}
-.sec-h{display:flex;align-items:baseline;gap:16px;margin-bottom:12px}
-.sec-n{font-size:11px;color:var(--dim2);letter-spacing:.18em;font-weight:500}
-h2{font-size:33px;letter-spacing:-.03em;font-weight:600}
-.sec-sub{color:var(--dim);font-size:14px;max-width:800px;margin-bottom:32px}
-h3{font-size:17px;letter-spacing:-.02em;font-weight:600;margin:34px 0 13px;
-  display:flex;align-items:center;gap:10px}
-h3::before{content:"";width:3px;height:15px;border-radius:2px;
-  background:linear-gradient(180deg,var(--blue),var(--purple))}
-h4{font-size:13.5px;font-weight:600;color:var(--tx);margin:22px 0 9px;letter-spacing:0}
-p{color:#c8c8cd;font-size:14.2px;margin-bottom:14px;max-width:940px}
-p b,li b{color:#fff;font-weight:600}
-p em{font-style:normal;color:var(--amber)}
-ul{list-style:none;margin:0 0 16px}
-li{color:#c8c8cd;font-size:14.2px;padding-left:20px;position:relative;margin-bottom:9px;max-width:940px}
-li::before{content:"";position:absolute;left:5px;top:9px;width:4px;height:4px;border-radius:50%;background:var(--dim2)}
-li b{color:#fff}
+/* ---------- cards ---------- */
+.wk{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:16px 0}
+.wk.g5{grid-template-columns:repeat(5,1fr)}
+.wk .c{border:1px solid var(--stroke);border-radius:14px;padding:13px 15px;background:var(--card)}
+.wk .c .k{font-size:9.5px;letter-spacing:.11em;text-transform:uppercase;color:var(--dim2);margin-bottom:5px}
+.wk .c .v{font-size:20px;font-weight:620;letter-spacing:-.028em;font-variant-numeric:tabular-nums}
+.wk .c .s{font-size:10.5px;color:var(--dim);margin-top:2px;line-height:1.5}
+.up{color:var(--up)}.down{color:var(--dn)}.pos{color:var(--up)}.neg{color:var(--dn)}.cy{color:var(--cy)}.am{color:var(--am)}
 
-/* cards */
-.card{background:var(--card);border:1px solid var(--stroke);border-radius:16px;padding:22px 24px}
-.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
-.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:11px}
-.kpi{background:var(--card);border:1px solid var(--stroke);border-radius:14px;padding:16px 18px}
-.kpi .l{font-size:10.5px;letter-spacing:.11em;text-transform:uppercase;color:var(--dim2);margin-bottom:6px}
-.kpi .n{font-size:23px;font-weight:600;letter-spacing:-.028em;font-variant-numeric:tabular-nums}
-.kpi .s{font-size:11.5px;color:var(--dim);margin-top:3px}
+/* ---------- table ---------- */
+.tw{overflow-x:auto;border:1px solid var(--stroke);border-radius:15px;background:rgba(255,255,255,.022);margin:14px 0}
+.tw table{width:100%;min-width:920px;border-collapse:collapse;table-layout:fixed}
+.tw th{font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--dim2);text-align:right;
+  padding:11px 12px;border-bottom:1px solid var(--stroke2);font-weight:600;white-space:normal;background:rgba(255,255,255,.02)}
+.tw td{font-size:12.3px;padding:10px 12px;border-bottom:1px solid rgba(255,255,255,.045);text-align:right;
+  font-variant-numeric:tabular-nums;white-space:normal;word-break:break-word;line-height:1.55;vertical-align:top}
+.tw th:first-child,.tw td:first-child{text-align:left;font-weight:600}
+.tw tr:last-child td{border-bottom:0}
+.tw tbody tr:hover{background:rgba(255,255,255,.026)}
+.tw td.l,.tw th.l{text-align:left;font-variant-numeric:normal}
+.tw td.sm{font-size:11.4px;color:var(--dim)}
+.tw tr.hi td{background:rgba(100,210,255,.055)}
+.tw tr.warn td{background:rgba(255,69,58,.06)}
+.tw tr.mute td{color:var(--dim2)}
+/* --- column widths (fixed layout) --- */
+.tw table.t6a td:nth-child(1),.tw table.t6a th:nth-child(1){width:13%}
+.tw table.t6a td:nth-child(2),.tw table.t6a th:nth-child(2){width:11%}
+.tw table.t6a td:nth-child(3),.tw table.t6a th:nth-child(3){width:10%}
+.tw table.t6a td:nth-child(4),.tw table.t6a th:nth-child(4){width:10%}
+.tw table.t6a td:nth-child(5),.tw table.t6a th:nth-child(5){width:10%}
+.tw table.t6a td:nth-child(6),.tw table.t6a th:nth-child(6){width:46%;text-align:left}
+.tw table.t6a th:nth-child(6){text-align:left}
+.tw table.t3 td:nth-child(1),.tw table.t3 th:nth-child(1){width:17%}
+.tw table.t3 td:nth-child(2),.tw table.t3 th:nth-child(2){width:49%}
+.tw table.t3 td:nth-child(3),.tw table.t3 th:nth-child(3){width:34%}
+.tw table.t3 th{text-align:left}
+.tw table.t5a td:nth-child(1),.tw table.t5a th:nth-child(1){width:16%}
+.tw table.t5a td:nth-child(2),.tw table.t5a th:nth-child(2){width:10%}
+.tw table.t5a td:nth-child(3),.tw table.t5a th:nth-child(3){width:9%}
+.tw table.t5a td:nth-child(4),.tw table.t5a th:nth-child(4){width:10%}
+.tw table.t5a td:nth-child(5),.tw table.t5a th:nth-child(5){width:55%;text-align:left}
+.tw table.t5a th:nth-child(5){text-align:left}
+.tw table.t5b td:nth-child(1),.tw table.t5b th:nth-child(1){width:11%}
+.tw table.t5b td:nth-child(2),.tw table.t5b th:nth-child(2){width:5%}
+.tw table.t5b td:nth-child(3),.tw table.t5b th:nth-child(3){width:21%}
+.tw table.t5b td:nth-child(4),.tw table.t5b th:nth-child(4){width:24%}
+.tw table.t5b td:nth-child(5),.tw table.t5b th:nth-child(5){width:39%;text-align:left}
+.tw table.t5b th:nth-child(3),.tw table.t5b th:nth-child(4),.tw table.t5b th:nth-child(5){text-align:left}
+.tw table.t5c td:nth-child(1),.tw table.t5c th:nth-child(1){width:8%}
+.tw table.t5c td:nth-child(2),.tw table.t5c th:nth-child(2){width:5%}
+.tw table.t5c td:nth-child(3),.tw table.t5c th:nth-child(3){width:12%}
+.tw table.t5c td:nth-child(4),.tw table.t5c th:nth-child(4){width:32%;text-align:left}
+.tw table.t5c td:nth-child(5),.tw table.t5c th:nth-child(5){width:43%;text-align:left}
+.tw table.t5c th:nth-child(4),.tw table.t5c th:nth-child(5){text-align:left}
+.tw table.t6b td:nth-child(1),.tw table.t6b th:nth-child(1){width:9%}
+.tw table.t6b td:nth-child(2),.tw table.t6b th:nth-child(2){width:6%}
+.tw table.t6b td:nth-child(3),.tw table.t6b th:nth-child(3){width:10%}
+.tw table.t6b td:nth-child(4),.tw table.t6b th:nth-child(4){width:9%}
+.tw table.t6b td:nth-child(5),.tw table.t6b th:nth-child(5){width:9%}
+.tw table.t6b td:nth-child(6),.tw table.t6b th:nth-child(6){width:57%;text-align:left}
+.tw table.t6b th:nth-child(6){text-align:left}
+.tw table.t7a td:nth-child(1),.tw table.t7a th:nth-child(1){width:8%}
+.tw table.t7a td:nth-child(2),.tw table.t7a th:nth-child(2){width:6%}
+.tw table.t7a td:nth-child(3),.tw table.t7a th:nth-child(3){width:8%}
+.tw table.t7a td:nth-child(4),.tw table.t7a th:nth-child(4){width:9%}
+.tw table.t7a td:nth-child(5),.tw table.t7a th:nth-child(5){width:13%}
+.tw table.t7a td:nth-child(6),.tw table.t7a th:nth-child(6){width:15%}
+.tw table.t7a td:nth-child(7),.tw table.t7a th:nth-child(7){width:41%;text-align:left}
+.tw table.t7a th:nth-child(7){text-align:left}
+.tw table.t7b td:nth-child(1),.tw table.t7b th:nth-child(1){width:9%}
+.tw table.t7b td:nth-child(2),.tw table.t7b th:nth-child(2){width:9%}
+.tw table.t7b td:nth-child(3),.tw table.t7b th:nth-child(3){width:9%}
+.tw table.t7b td:nth-child(4),.tw table.t7b th:nth-child(4){width:9%}
+.tw table.t7b td:nth-child(5),.tw table.t7b th:nth-child(5){width:9%}
+.tw table.t7b td:nth-child(6),.tw table.t7b th:nth-child(6){width:9%}
+.tw table.t7b td:nth-child(7),.tw table.t7b th:nth-child(7){width:46%;text-align:left}
+.tw table.t7b th:nth-child(7){text-align:left}
+.tw table.t8 td:nth-child(1),.tw table.t8 th:nth-child(1){width:8%}
+.tw table.t8 td:nth-child(2),.tw table.t8 th:nth-child(2){width:5%}
+.tw table.t8 td:nth-child(3),.tw table.t8 th:nth-child(3){width:10%}
+.tw table.t8 td:nth-child(4),.tw table.t8 th:nth-child(4){width:11%}
+.tw table.t8 td:nth-child(5),.tw table.t8 th:nth-child(5){width:7%}
+.tw table.t8 td:nth-child(6),.tw table.t8 th:nth-child(6){width:8%}
+.tw table.t8 td:nth-child(7),.tw table.t8 th:nth-child(7){width:9%}
+.tw table.t8 td:nth-child(8),.tw table.t8 th:nth-child(8){width:42%;text-align:left}
+.tw table.t8 th:nth-child(8){text-align:left}
+.tw table.t4a td:nth-child(1),.tw table.t4a th:nth-child(1){width:14%}
+.tw table.t4a td:nth-child(2),.tw table.t4a th:nth-child(2){width:18%}
+.tw table.t4a td:nth-child(3),.tw table.t4a th:nth-child(3){width:11%}
+.tw table.t4a td:nth-child(4),.tw table.t4a th:nth-child(4){width:57%;text-align:left}
+.tw table.t4a th:nth-child(4){text-align:left}
+.tw table.t10 td:nth-child(1),.tw table.t10 th:nth-child(1){width:6%}
+.tw table.t10 td:nth-child(2),.tw table.t10 th:nth-child(2){width:6%}
+.tw table.t10 td:nth-child(3),.tw table.t10 th:nth-child(3){width:5%}
+.tw table.t10 td:nth-child(4),.tw table.t10 th:nth-child(4){width:17%;text-align:left}
+.tw table.t10 td:nth-child(5),.tw table.t10 th:nth-child(5){width:8%}
+.tw table.t10 td:nth-child(6),.tw table.t10 th:nth-child(6){width:9%}
+.tw table.t10 td:nth-child(7),.tw table.t10 th:nth-child(7){width:6%}
+.tw table.t10 td:nth-child(8),.tw table.t10 th:nth-child(8){width:8%}
+.tw table.t10 td:nth-child(9),.tw table.t10 th:nth-child(9){width:6%}
+.tw table.t10 td:nth-child(10),.tw table.t10 th:nth-child(10){width:28%;text-align:left}
+.tw table.t10 th:nth-child(4),.tw table.t10 th:nth-child(10){text-align:left}
+.mini{font-size:11px;color:var(--dim2);margin:8px 0 0;line-height:1.65}
+.src{font-size:11px;color:var(--dim2);margin:9px 0 0;line-height:1.7}
 
-/* tables */
-.tw{overflow-x:auto;margin:16px 0 8px;border:1px solid var(--stroke);border-radius:14px;background:rgba(255,255,255,.02)}
-table{width:100%;border-collapse:collapse;font-size:12.8px;font-variant-numeric:tabular-nums;min-width:600px}
-thead th{text-align:right;padding:11px 13px;font-size:10.5px;letter-spacing:.09em;text-transform:uppercase;
-  color:var(--dim2);font-weight:500;border-bottom:1px solid var(--stroke);white-space:nowrap;background:rgba(255,255,255,.022)}
-thead th:first-child{text-align:left}
-tbody td{padding:10px 13px;text-align:right;border-bottom:1px solid rgba(255,255,255,.045);color:#d6d6da;white-space:nowrap}
-tbody td:first-child{text-align:left;color:#fff;font-weight:500}
-tbody tr:last-child td{border-bottom:none}
-tbody tr:hover{background:rgba(255,255,255,.028)}
-td.pos{color:var(--up)} td.neg{color:var(--down)}
-.tag{display:inline-block;font-size:10px;padding:2px 7px;border-radius:5px;letter-spacing:.03em;
-  border:1px solid var(--stroke2);color:var(--dim)}
-.tag.c{border-color:rgba(255,69,58,.34);background:rgba(255,69,58,.1);color:#ff9d96}
-.tag.p{border-color:rgba(48,209,88,.3);background:rgba(48,209,88,.1);color:#7ee2a0}
-.tag.w{border-color:rgba(255,159,10,.34);background:rgba(255,159,10,.1);color:#ffc478}
-.tag.b{border-color:rgba(10,132,255,.34);background:rgba(10,132,255,.1);color:#7fbfff}
+/* ---------- chart ---------- */
+.chartbox{border:1px solid var(--stroke);border-radius:16px;padding:16px 18px 12px;background:var(--card);margin:18px 0}
+.chartbox .ct{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:8px;gap:12px}
+.chartbox .ct b{font-size:13px;font-weight:620;letter-spacing:-.01em}
+.chartbox .ct span{font-size:10.5px;color:var(--dim2);letter-spacing:.03em;text-align:right}
+.cw{position:relative;height:240px}
+.cw.tall{height:300px}
+.cw.xtall{height:360px}
+.legend{display:flex;flex-wrap:wrap;gap:14px;margin-top:10px;font-size:11px;color:var(--dim)}
+.legend span{display:flex;align-items:center;gap:6px}
+.legend i{width:9px;height:9px;border-radius:2.5px;display:inline-block}
 
-/* charts */
-.chartbox{background:var(--card);border:1px solid var(--stroke);border-radius:16px;padding:20px 20px 12px;margin:18px 0}
-.chartbox .ct{font-size:12.5px;color:var(--dim);margin-bottom:14px;display:flex;justify-content:space-between;align-items:center}
-.chartbox .ct b{color:var(--tx);font-weight:500;font-size:13px}
-.cw{position:relative;height:280px}
-.cw.tall{height:330px}
-.legend{display:flex;gap:16px;flex-wrap:wrap;margin-top:12px;padding-top:11px;border-top:1px solid rgba(255,255,255,.05)}
-.legend span{font-size:11.5px;color:var(--dim);display:flex;align-items:center;gap:6px}
-.legend i{width:10px;height:10px;border-radius:3px;display:inline-block}
+/* ---------- ladder ---------- */
+.lad{border:1px solid var(--stroke);border-radius:16px;overflow:hidden;margin:16px 0;background:rgba(255,255,255,.022)}
+.lrow{display:grid;grid-template-columns:96px 1fr 300px;gap:18px;padding:9px 16px;border-bottom:1px solid rgba(255,255,255,.045);align-items:center}
+.lrow:last-child{border-bottom:0}
+.lrow .px{font-size:14px;font-weight:640;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.lrow .bar{height:8px;border-radius:4px;background:rgba(255,255,255,.045);position:relative}
+.lrow .bar::before{content:"";position:absolute;left:50%;top:-5px;bottom:-5px;width:1px;background:rgba(255,255,255,.2)}
+.lrow .bar i{position:absolute;top:-4px;bottom:-4px;width:3px;border-radius:2px;background:rgba(255,255,255,.5)}
+.lrow .tx{font-size:11.5px;color:var(--dim);line-height:1.55}
+.lrow.now{background:rgba(100,210,255,.09)}
+.lrow.now .px{color:var(--cy)}
+.lrow.now .bar i{background:var(--cy);width:4px;box-shadow:0 0 0 3px rgba(100,210,255,.16)}
+.lrow.res .px{color:var(--up)}
+.lrow.res .bar i{background:rgba(255,69,58,.92)}
+.lrow.sup .px{color:var(--dn)}
+.lrow.sup .bar i{background:rgba(48,209,88,.9)}
+.lrow.ma .px{color:#b8b8bf}
+.lrow.ma .bar i{background:rgba(184,184,191,.9)}
 
-/* callouts */
-.note{border-left:2px solid var(--blue);background:rgba(10,132,255,.055);padding:15px 20px;border-radius:0 12px 12px 0;margin:20px 0}
-.note.warn{border-color:var(--amber);background:rgba(255,159,10,.055)}
-.note.danger{border-color:var(--pink);background:rgba(255,55,95,.06)}
-.note .nt{font-size:11px;letter-spacing:.13em;text-transform:uppercase;color:var(--dim);margin-bottom:7px}
-.note p,.note li{font-size:13.4px;margin-bottom:7px;color:#d2d2d7}
-.note p:last-child,.note li:last-child{margin-bottom:0}
+/* ---------- strategy cards ---------- */
+.pick{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:18px 0}
+.pick .p{border:1px solid var(--stroke2);border-radius:16px;padding:18px;background:linear-gradient(165deg,rgba(255,255,255,.055),rgba(255,255,255,.018))}
+.pick .p .h{font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--dim2);margin-bottom:8px}
+.pick .p .t{font-size:15px;font-weight:620;letter-spacing:-.015em;margin-bottom:4px}
+.pick .p .l{font-size:11.5px;color:var(--dim);line-height:1.6}
+.pick .p .r{font-size:26px;font-weight:650;letter-spacing:-.03em;margin-top:10px;font-variant-numeric:tabular-nums}
+.pick .p .r small{font-size:11px;color:var(--dim2);font-weight:500;letter-spacing:0;margin-left:5px}
+.pick .p.best{border-color:rgba(100,210,255,.42);background:linear-gradient(165deg,rgba(100,210,255,.11),rgba(255,255,255,.015))}
 
-/* ladder */
-.ladder{margin:18px 0;display:flex;flex-direction:column;gap:3px}
-.rung{display:grid;grid-template-columns:82px 1fr 220px;align-items:center;gap:12px;font-size:12px}
-.rung .lv{font-variant-numeric:tabular-nums;color:#fff;font-weight:600;text-align:right}
-.rung .bar{height:22px;position:relative;background:rgba(255,255,255,.028);border-radius:5px;overflow:hidden}
-.rung .bar .mid{position:absolute;left:50%;top:0;bottom:0;width:1px;background:rgba(255,255,255,.2)}
-.rung .bar i{position:absolute;top:0;bottom:0;border-radius:5px}
-.rung .lb{color:var(--dim);font-size:11px;font-variant-numeric:tabular-nums}
-.rung .lb .pct{color:#fff;font-weight:600;margin-right:5px}
-.rung.spot .lv{color:var(--cyan)}
+/* ---------- callout ---------- */
+.note{border-left:2px solid var(--cy);background:rgba(100,210,255,.055);border-radius:0 12px 12px 0;padding:13px 17px;margin:16px 0;font-size:12.8px;color:#d6e9f2;line-height:1.75}
+.note b{color:#fff}
+.note.warn{border-left-color:var(--up);background:rgba(255,69,58,.06);color:#f3d3d0}
+.note.am{border-left-color:var(--am);background:rgba(255,214,10,.055);color:#f0e6c4}
 
-/* strategy cards */
-.stg{border:1px solid var(--stroke);border-radius:15px;background:var(--card);padding:19px 21px;margin-bottom:12px}
-.stg .hd{display:flex;align-items:center;gap:10px;margin-bottom:12px;flex-wrap:wrap}
-.stg .id{font-size:10.5px;font-weight:700;letter-spacing:.08em;padding:3px 8px;border-radius:6px;
-  background:rgba(10,132,255,.16);color:#8cc6ff;border:1px solid rgba(10,132,255,.3)}
-.stg .id.p{background:rgba(48,209,88,.14);color:#7ee2a0;border-color:rgba(48,209,88,.28)}
-.stg .id.w{background:rgba(255,159,10,.14);color:#ffc478;border-color:rgba(255,159,10,.28)}
-.stg .id.d{background:rgba(191,90,242,.14);color:#d79bff;border-color:rgba(191,90,242,.28)}
-.stg .ti{font-size:15px;font-weight:600;letter-spacing:-.015em}
-.stg .mt{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin:12px 0 10px;
-  padding:12px 0;border-top:1px solid rgba(255,255,255,.05);border-bottom:1px solid rgba(255,255,255,.05)}
-.stg .mt .x .k{font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--dim2);margin-bottom:4px}
-.stg .mt .x .v{font-size:15px;font-weight:600;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
-.stg .ds{font-size:12.8px;color:#a8a8ae;line-height:1.55}
-.stg .ds b{color:#e8e8ec}
+/* ---------- veto ---------- */
+.veto{display:grid;gap:9px;margin:16px 0}
+.veto .v{display:grid;grid-template-columns:26px 1fr;gap:13px;border:1px solid rgba(255,69,58,.2);background:rgba(255,69,58,.045);border-radius:12px;padding:12px 15px;font-size:12.6px;line-height:1.68;color:#e8d5d3}
+.veto .v i{width:26px;height:26px;border-radius:50%;background:rgba(255,69,58,.16);color:var(--up);display:flex;align-items:center;justify-content:center;font-style:normal;font-size:11px;font-weight:700;font-variant-numeric:tabular-nums}
+.veto .v b{color:#fff}
 
-/* scenario */
-.sc{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:18px 0}
-.sc .s1{border:1px solid var(--stroke);border-radius:14px;padding:18px;background:var(--card)}
-.sc .s1 .p{font-size:26px;font-weight:600;letter-spacing:-.03em;margin-bottom:2px}
-.sc .s1 .r{font-size:11px;color:var(--dim);letter-spacing:.05em}
-.sc .s1 .b{font-size:12.6px;color:#b8b8be;margin-top:10px;line-height:1.5}
+/* ---------- scenario ---------- */
+.sc{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:16px 0}
+.sc .s{border:1px solid var(--stroke);border-radius:15px;padding:16px;background:var(--card)}
+.sc .s .h{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:8px}
+.sc .s .h b{font-size:13px}
+.sc .s .h span{font-size:19px;font-weight:650;font-variant-numeric:tabular-nums}
+.sc .s .d{font-size:11.5px;color:var(--dim);line-height:1.66}
+.sc .s .d em{font-style:normal;color:var(--fg)}
 
-/* verdict */
-.vd{border:1px solid rgba(255,255,255,.13);border-radius:18px;padding:30px 32px;
-  background:linear-gradient(160deg,rgba(255,255,255,.055),rgba(255,255,255,.014));margin:22px 0}
-.vd .h{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--dim);margin-bottom:14px}
-.vd .big{font-size:26px;font-weight:600;letter-spacing:-.028em;line-height:1.3;margin-bottom:16px}
-.vd .big em{font-style:normal;color:var(--amber)}
-.vd p{font-size:14px}
-
-footer{padding:52px 0 72px;border-top:1px solid rgba(255,255,255,.06);color:var(--dim2);font-size:11.5px}
-footer p{font-size:11.5px;color:var(--dim2);margin-bottom:8px;line-height:1.6}
-.src{font-size:11px;color:var(--dim2);margin-top:10px;line-height:1.7}
-
-@media(max-width:980px){
-  .hero-grid,.grid2,.grid3,.grid4,.clock{grid-template-columns:1fr}
-  .stg .mt{grid-template-columns:repeat(2,1fr)}
-  h1{font-size:40px}.price{font-size:52px}
-  .wrap{padding:0 20px}
-  .sc{grid-template-columns:1fr}
+footer{margin-top:64px;padding-top:26px;border-top:1px solid var(--stroke);font-size:11px;color:var(--dim2);line-height:1.85}
+footer b{color:var(--dim)}
+@media(max-width:900px){
+  h1{font-size:33px}.hero{padding-top:96px}.hgrid{grid-template-columns:1fr;gap:24px}
+  .price{font-size:48px}.wk,.wk.g5{grid-template-columns:repeat(2,1fr)}
+  .pick,.sc{grid-template-columns:1fr}.kv{grid-template-columns:1fr}
+  .lrow{grid-template-columns:74px 1fr}.lrow .tx{display:none}
+  nav .rt{display:none}
 }
+</style>
+</head>
+<body>
 
-/* overrides */
-.tw table{min-width:660px;table-layout:auto}
-.tw table td,.tw table th{white-space:normal;word-break:break-word;line-height:1.5;vertical-align:top}
-.tw table td{padding:10px 12px;font-size:12.4px}
-.tw table th{padding:10px 12px}
-.tw table td:first-child{font-weight:600}
-.tw table td:last-child,.tw table th:last-child{min-width:172px}
-.tw table td:nth-child(2),.tw table th:nth-child(2){min-width:108px}
-.tw table.l3 td:nth-child(n+3),.tw table.l3 th:nth-child(n+3){text-align:left}
-.tw table.l4 td:nth-child(n+4),.tw table.l4 th:nth-child(n+4){text-align:left}
-.tw table.l5 td:nth-child(n+5),.tw table.l5 th:nth-child(n+5){text-align:left}
-.tw table.l5 td:nth-child(4),.tw table.l5 th:nth-child(4){min-width:84px}
-.rung{grid-template-columns:88px 1fr 300px}
-.rung .lb{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.hero{padding:108px 0 40px}
-h1{font-size:53px}
-.price small{margin-right:9px;letter-spacing:0}
-.tag{white-space:nowrap}
-.hero-grid{gap:44px}
-.wk{display:grid;grid-template-columns:repeat(4,1fr);gap:11px;margin:16px 0}
-.wk .c{border:1px solid var(--stroke);border-radius:14px;padding:14px 16px;background:var(--card)}
-.wk .c .k{font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--dim2);margin-bottom:5px}
-.wk .c .v{font-size:20px;font-weight:600;letter-spacing:-.025em;font-variant-numeric:tabular-nums}
-.wk .c .s{font-size:11px;color:var(--dim);margin-top:2px}
-.tick{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin:12px 0}
-.tick .t{border:1px solid var(--stroke);border-radius:11px;padding:11px 12px;background:rgba(255,255,255,.025);text-align:center}
-.tick .t .h{font-size:9.5px;color:var(--dim2);letter-spacing:.06em;margin-bottom:4px}
-.tick .t .p{font-size:15px;font-weight:600;font-variant-numeric:tabular-nums}
-@media(max-width:980px){.wk,.tick{grid-template-columns:repeat(2,1fr)}.rung{grid-template-columns:70px 1fr 140px}}
-</style></head><body>
-
-<div class="nav"><div class="wrap">
-  <div class="logo"><div class="logo-mark">华</div><div class="logo-txt">华宝 · HUABAO<span>MU Options Desk</span></div></div>
-  <div class="navlinks">
-    <a href="#s1">结论</a><a href="#s2">公司</a><a href="#s3">行业</a><a href="#s4">行情</a>
-    <a href="#s5">期权结构</a><a href="#s6">支撑阻力</a><a href="#s7">大单</a><a href="#s8">建议</a><a href="#s9">风险</a>
-    <span class="nav-tag">正Γ ×5.3 放大版 · 盘后已收 · 夜盘进行中</span>
+<nav><div class="in">
+  <div class="brand">
+    <svg width="27" height="27" viewBox="0 0 27 27" aria-label="Huabao">
+      <rect width="27" height="27" rx="7.5" fill="#c8102e"/>
+      <path d="M7.4 8.6v9.8M7.4 13.1h5.4M12.8 8.6v9.8" stroke="#fff" stroke-width="1.95" stroke-linecap="round"/>
+      <circle cx="18.6" cy="9.1" r="1.62" fill="#fff"/>
+      <path d="M18.6 12.6v5.8" stroke="#fff" stroke-width="1.95" stroke-linecap="round"/>
+    </svg>
+    <div class="bt">HUABAO<em>华宝国际</em></div>
   </div>
-</div></div>
+  <div class="rt">
+    <span><span class="dot"></span>MU · NASDAQ</span>
+    <span>数据时点 <b>SGT 12/03 10:20</b> = <b>EST 12/02 21:20</b></span>
+  </div>
+</div></nav>
 
 <div class="wrap">
 
-<!-- HERO -->
-<div class="hero">
-  <div class="eyebrow">MICRON TECHNOLOGY · NASDAQ: MU · POSITIVE GAMMA AMPLIFIED</div>
-  <div class="hero-grid">
+<!-- ============ HERO ============ -->
+<header class="hero">
+  <div class="kick">Micron Technology · MU · 30-Day Options Map</div>
+  <h1>冲高 759.72，收盘 719.51<br><span>0DTE 磁吸兑现之后的 30 日坐标</span></h1>
+  <p class="sub">周三美光是「<b>低开 −2.46% → 26 分钟内直拉 +3.85% 摸 759.72 → 全天高位横盘 → 最后 3 分钟砸回 719.51</b>」的完整回环。板块在 NVDA 司法部传讯的压力下普跌（SOX −2.6%），但美光把日内最大跌幅全部收复后再丢掉，最终只跌 1.65%——<b>相对强度仍在，绝对方向已失去动能</b>。</p>
+
+  <div class="hgrid">
     <div>
-      <h1>正 Gamma 放大五倍，<br>价格收复 MA20
-        <em>2026/12/02 09:55 SGT 生成（= 12/01 20:55 EST）· 美股周二已收盘 · 盘后 20:00 EST 已结束 · 夜盘进行中 · 12/02 盘前 17:00 SGT · 期权数据 12/01 EOD</em>
-      </h1>
-      <div class="priceblock">
-        <div class="price"><small>$</small>731.58</div>
-        <div class="delta"><b class="up">+41.12</b><span class="up">+5.96% · 12/01 收盘（期权定价基准）</span></div>
-      </div>
-      <div class="chips">
-        <span class="chip">盘后终值 <b>$728.98 −0.36%</b>（12/01 19:59 EST）</span>
-        <span class="chip up">净 GEX <b class="up">+$270.8M / 1%</b>（前值 +$51.2M，×5.3）</span>
-        <span class="chip up">GEX Flip <b>$667.5</b>（现价下方 8.8% = 正Γ缓冲带拓宽）</span>
-        <span class="chip up">720 正Γ峰 <b>+24.2M · OI 16,147</b>（现价下方 1.6%）</span>
-        <span class="chip">IV30 <b>73.0%</b> vs HV30 120.0%（<b>−47.0pp</b>）</span>
-        <span class="chip up">12/18 25Δ 偏斜 <b>+2.8pp</b>（较 +7.1 收窄 60%，Call 翼转贵）</span>
-        <span class="chip up">OTM 权利金 Call <b>$417M</b> vs Put $266M（1.57×）</span>
-        <span class="chip warn">财报 <b>12/17 盘后</b>（落 12/18 到期内）</span>
+      <div class="price"><small>$</small>719.51</div>
+      <div class="chg"><span class="n">−12.07</span><span class="p">−1.65% · 12/02 收盘（EST 16:00）</span></div>
+      <div class="tags">
+        <span class="tag d">盘后 <b>716.50</b> −0.42%</span>
+        <span class="tag u">夜盘 <b>727.06</b> +1.05%</span>
+        <span class="tag c">0DTE 磁吸 <b>720</b> 精准兑现</span>
+        <span class="tag">振幅 <b>6.40%</b></span>
+        <span class="tag">成交额 <b>$241 亿</b></span>
+        <span class="tag u">YTD <b>+152.1%</b></span>
       </div>
     </div>
-    <div class="clock">
-      <div class="cell">
-        <div class="k">收盘 · 12/01 16:00 EST</div>
-        <div class="v up">$731.58 +5.96%</div>
-        <div class="t">= 12/02 05:00 SGT · 开 707.56（+2.48%）· 高 738.30 @15:35 · 低 686.64 @10:15 · 量 3,675 万（1.09×）· 成交额 $265.1 亿</div>
-      </div>
-      <div class="cell hl">
-        <div class="k">盘后终值 · 12/01 19:59 EST</div>
-        <div class="v down">$728.98 −0.36%</div>
-        <div class="t">= 12/02 08:59 SGT · 盘后区间 712.17–732.12：17:45 受 MRVL 财报拖累杀到 712.17（−2.65%），随后收复大半</div>
-      </div>
-      <div class="cell">
-        <div class="k">夜盘期指 · 12/01 21:01 EST</div>
-        <div class="v down">NQ 27,462.25 −0.30%</div>
-        <div class="t">= 12/02 10:01 SGT · vs 12/01 16:00 结算 27,545.0 · ES 7,405.50 −0.15% · YM −0.10% · RTY −0.14%（夜盘小幅回吐）</div>
-      </div>
-      <div class="cell">
-        <div class="k">MU 夜盘 · 未开始</div>
-        <div class="v dim">无公开夜盘报价</div>
-        <div class="t">Blue Ocean 20:00 EST 刚开（无公开源）· 盘前 04:00 EST = 17:00 SGT · 现货 22:30 SGT 开盘</div>
-      </div>
+    <div class="kv">
+      <div class="i"><div class="k">GEX Flip</div><div class="v cy">682.5</div></div>
+      <div class="i"><div class="k">净 GEX ≤45DTE</div><div class="v up">+$144.2M</div></div>
+      <div class="i"><div class="k">30D 看涨墙</div><div class="v">800 / 900</div></div>
+      <div class="i"><div class="k">30D 看跌墙</div><div class="v">700 / 600</div></div>
+      <div class="i"><div class="k">IV30（12/31）</div><div class="v">73.5%</div></div>
+      <div class="i"><div class="k">HV30</div><div class="v down">121.1%</div></div>
     </div>
   </div>
-</div>
-
-<!-- S0 时点声明 -->
-<section style="padding-top:0">
-  <div class="note warn">
-    <div class="nt">数据时点与口径声明（请先读这一段）</div>
-    <p><b>本报告生成于 2026/12/02（周三）09:55 SGT = 2026/12/01（周二）20:55 EST。</b>美股周二常规时段已于 16:00 EST 收盘，<b>盘后交易（16:00–20:00 EST）刚刚结束</b>，Blue Ocean 夜盘 20:00 EST 开盘但 <b>MU 不在任何公开夜盘行情源里，因此没有夜盘报价</b>；CME 期指 24 小时连续交易，最新读数取 <b>21:01 EST（= 12/02 10:01 SGT）</b>。下一次 MU 盘前为 <b>12/02 04:00 EST = 17:00 SGT</b>，现货 22:30 SGT 开盘。<b>唯一被期权链、希腊值、GEX 采用的基准价是 12/01 官方收盘 $731.58</b>；盘后 $728.98 只作为"次日开盘的偏置参考"，不进入任何定价模型。</p>
-    <p>所有价格严格分四类：<span class="tag">①</span> <b>常规时段收盘 $731.58</b>（+5.96%，开 707.56 / 高 738.30 @15:35 EST / 低 686.64 @10:15 EST / 量 3,674.6 万股 = 30 日均 3,360 万的 1.09× / 成交额 $265.1 亿 / 市值 $8,303 亿）——<b>期权链、IV、GEX、Max Pain 全部以此为准</b>；<span class="tag">②</span> <b>盘后终值 $728.98</b>（19:59 EST，较收盘 −0.36%，区间 712.17–732.12：MRVL 盘后财报引发的存储链回吐在 17:45 把 MU 压到 712.17，随后收复大半跌幅）；<span class="tag">③</span> <b>期指实时</b>（NQ 27,462.25，21:01 EST = 10:01 SGT；相对 12/01 16:00 结算 27,545.0 −0.30%）；<span class="tag">④</span> <b>MU 夜盘 / 盘前</b>：无报价，17:00 SGT 才有第一笔盘前成交。盘前与盘后价格在 4 小时窗口内可以轻松走出 ±3%（本报告 12/01 盘后区间跨度 2.7%，17:45 一根 MRVL 财报就把 MU 打下 2.65%），<b>任何以盘后价下的单都必须接受次日开盘的跳空风险</b>。节奏：<b>12/02（今天）ADP + MRVL/CRDO 财报（MRVL 已出：beat 但 −5.23%）→ 12/03 初请 + ISM 服务业 → 12/04 非农（预期 +9.0 万）→ 12/08–09 FOMC（加息 25bp 定价 ~99.9%）→ 12/09 MU $350 亿回购解禁 → 12/17 MU 财报 → 12/18 四巫日</b>。</p>
-  </div>
-</section>
-
-<!-- S1 结论 -->
+</header>
+<!-- ============ 01 时点 ============ -->
 <section id="s1">
-  <div class="sec-h"><span class="sec-n">01</span><h2>今日结论</h2></div>
-  <p class="sec-sub">一句话：<b>昨天说"正Γ转正是结构反转的第一天"，今天它放大了 5.3 倍——净 GEX 从 +$51.2M 跳到 +$270.8M / 1%，Flip 从 662.5 下移到 667.5，而现价从 Flip 上方 4% 变成上方 8.8%</b>。同时收盘 <b>731.58 重新站上 MA20（718.72）——昨天它还被压在下方 4%</b>。趋势判定从"反弹中继"升级为"反弹第二阶段"，卖方结构从"待触发"升级为"可执行"。</p>
+  <div class="sec-h"><span class="sec-n">01</span><h2>数据时点：五个价格刻度，一个不能混</h2></div>
+  <p class="sec-sub">本报告生成于 <b>SGT 2026/12/03 10:20</b> = <b>EST 2026/12/02 21:20</b>。此刻美股常规时段已收盘 5 小时 20 分、盘后竞价已于 20:00 EST 结束、Blue Ocean 夜盘正在进行、CME 期指正常交易。<em>用于期权定价的唯一基准是 12/02 常规收盘 719.51</em>；盘后、夜盘、期指只作情绪参考，不进入 Black-Scholes 输入。</p>
 
-  <div class="vd">
-    <div class="h">Positioning Verdict · 本周定位</div>
-    <div class="big">正Γ ×5.3 + 收复 MA20 + 现价坐进 720–750 Γ 夹层 = <em>强趋势与二元事件并存的夹缝结构</em>：<br>30 天主战场上移到 700–800，中枢 750；A 组（Call 价差）开始具备"追趋势"资格，C 组（卖方）今天起是主策略，但 12/17 财报这条腿仍未拆除。</div>
-    <p>三个事实叠加：① <b>净 GEX +$270.8M</b>，全链正Γ峰移到 900（+32.8M / OI 57,102）与 800（+26.2M / OI 53,970），720（+24.2M）与 700（+22.4M）在现价下方形成"垫底双峰"——做市商在下方有充裕的承接库存，上行时被迫追买的规模也更大；② <b>偏斜语言变了</b>：12/18 25Δ 偏斜从 +7.1pp 收窄到 <b>+2.8pp</b>，且五个到期全部维持正值但 Call 翼价格抬得更快（OTM Call 权利金 $417M = Put 的 1.57×）——资金在买上行、不再为下行恐慌付溢价；③ <b>IV30 73.0% vs HV30 120.0% = −47.0pp</b>，比昨天再扩 3.5pp：HV 是 11 月崩盘的残影，而 IV 对"财报前两周"的定价只有 73%——卖方的顺风面是全月最厚的。</p>
-    <p>但两个裂缝必须写在最前面：<b>第一，MRVL 盘后 −5.23%</b>（业绩 beat 但市场担心 Lumentum $1,150 亿收购），存储链盘后集体回吐（SNDK −2%、STX/WDC/MU −1%+），MU 盘后被压到 712.17——SOX 的情绪龙头今晚先跌了；<b>第二，期指夜盘 −0.30%</b>，连续两天的 +5.96% / +6.73% 之后，周三开盘面对的是"获利盘 + MRVL 传染 + FOMC 前缩手"三重逆风。所以本报告的 A 组全部保持触发式，<b>750 站不稳就不追</b>。</p>
+  <div class="wk g5">
+    <div class="c"><div class="k">12/02 盘前（已结束）</div><div class="v down">713.53</div><div class="s">−2.47% · 04:00–09:30 EST<br>低 702.72 @06:17</div></div>
+    <div class="c"><div class="k">12/02 收盘 ★基准</div><div class="v down">719.51</div><div class="s">−1.65% · 16:00 EST<br>官方成交量 3,293 万</div></div>
+    <div class="c"><div class="k">12/02 盘后终值</div><div class="v down">716.50</div><div class="s">−0.42% · 19:59 EST<br>区间 708.00–719.52</div></div>
+    <div class="c"><div class="k">12/02 夜盘（进行中）</div><div class="v up">727.06</div><div class="s">+1.05% · 20:53 EST<br>Blue Ocean 单源报价</div></div>
+    <div class="c"><div class="k">期指 21:05 EST</div><div class="v up">NQ 27,491</div><div class="s">+0.40% vs 16:00 结算 27,382.75<br>ES +0.06% / YM −0.15%</div></div>
   </div>
 
-  <div class="grid4">
-    <div class="kpi"><div class="l">趋势（日线）</div><div class="n up">第二阶段</div><div class="s">收复 MA20 718.72 · MA10 669.78 / MA5 655.23 全部踩在脚下</div></div>
-    <div class="kpi"><div class="l">做市商 Gamma</div><div class="n up">+$270.8M ×5.3</div><div class="s">Flip 667.5 在现价下方 8.8% · 正Γ缓冲带拓宽</div></div>
-    <div class="kpi"><div class="l">波动率定价</div><div class="n">−47.0pp 折价</div><div class="s">IV30 73.0% vs HV30 120.0% · 卖方全月最厚顺风</div></div>
-    <div class="kpi"><div class="l">偏斜（12/18）</div><div class="n up">+2.8pp 收窄</div><div class="s">25Δ Put 84.5% vs Call 81.7% · 恐慌溢价消退</div></div>
-  </div>
-
-  <div class="tw"><table class="l4">
-    <thead><tr><th>维度</th><th>读数（12/01）</th><th>信号</th><th>对期权的含义</th></tr></thead>
+  <div class="tw"><table class="t6a">
+    <thead><tr><th>时段</th><th>SGT</th><th>EST</th><th>价格</th><th>相对前收</th><th class="l">性质与读法</th></tr></thead>
     <tbody>
-      <tr><td>价格结构</td><td>731.58，开 707.56（+2.48%）→ 低 686.64 @10:15 → 单边修复 → 高 738.30 @15:35 → 收 731.58（+5.96%），<b>收盘距日内高 −0.91%</b>，尾盘收在高位</td><td><span class="tag c">强势阳线</span></td><td>与 11/30"冲高回吐"完全相反：买盘一路持有到收盘——上午的 686.64 是最后一次洗盘</td></tr>
-      <tr><td>均线系统</td><td><b>731.58 &gt; MA20 718.72</b>（昨日 −4.0%）&gt; MA10 669.78 &gt; MA5 655.23；MA60 898.11 仍远在上方 +22.8%</td><td><span class="tag c">趋势升级</span></td><td>MA20 从"最后一道天花板"变成"第一道地板"——718.72 收破则升级失效</td></tr>
-      <tr><td>量能</td><td>3,674.6 万股 = 30 日均 3,360 万的 <b>1.09×</b>，成交额 $265.1 亿</td><td><span class="tag">平稳</span></td><td>比 11/30 的 1.23× 更"轻"——说明抛压减少、上行阻力下降</td></tr>
-      <tr><td>盘后</td><td>16:00 起 731.43 → 低 <b>712.17（17:45，MRVL 财报冲击）</b> → 收复至 728.98（−0.36%）</td><td><span class="tag w">MRVL 传染</span></td><td>盘后低点 −2.65% 是 720 正Γ峰（OI 16,147）的实测位——回踩不破 720 则结构无恙</td></tr>
-      <tr><td>做市商 Gamma</td><td><b>净 GEX +$270.8M / 1%（前值 +$51.2M）</b>，Flip <b>667.5</b>（现价下方 8.8%）</td><td><span class="tag c">大幅增强</span></td><td>现价越远离 Flip，正Γ环境的"容错"越大——除非单日 −8.8%，压制机制不会失效</td></tr>
-      <tr><td>Gamma 分布</td><td>正Γ峰：900 <b>+32.8M</b>（OI 57,102）、800 <b>+26.2M</b>（53,970）、720 <b>+24.2M</b>（16,147）、700 +22.4M（46,481）、750 +20.9M（26,374）、740 +17.6M；最大负Γ：660 −6.4M</td><td><span class="tag c">双峰垫底</span></td><td>720/700 在现价下方 = 回踩有磁吸支撑；800/900 在上方 = 冲高有对冲卖压，<b>720–750 是引力夹层</b></td></tr>
-      <tr><td>波动率水平</td><td>IV30（12/31）<b>73.0%</b> vs HV30 <b>120.0%</b> = <b>−47.0pp</b>；HV10 约 150+ / HV60 92.2</td><td><span class="tag c">卖方顺风加厚</span></td><td>12/18 IV 82.7%（含财报）仍是唯一凸起——12/18 前卖方禁令不变</td></tr>
-      <tr><td>波动率偏斜</td><td>12/18 25Δ Put 660 @84.5% vs Call 840 @81.7% = <b>+2.8pp</b>（前值 +7.1pp，收窄 60%）；1/15 +3.1pp、12/04 +3.4pp</td><td><span class="tag c">Call 翼转贵</span></td><td>上行需求抬头：追多成本上升、但"卖 Put 翼"的补偿同步下降——C 组的信用变薄了 40%</td></tr>
-      <tr><td>大单资金流</td><td>链成交 879,553 张（C 547,816 / P 331,737，<b>P/C 0.605</b>）；OTM 权利金 <b>Call $417M vs Put $266M（1.57×）</b></td><td><span class="tag c">追多主导</span></td><td>1DTE（12/02）到期群吸走 45.6 万张：750C 32,313 张、720C 21,756 张、700 双向 3.8 万张——全是"周三到期"的赌注</td></tr>
-      <tr><td>Max Pain 牵引</td><td>12/02 685 · 12/04 672.5 · 12/07 667.5 · 12/11 700 · <b>12/18 700</b> · 12/24 750 · <b>12/31 690</b></td><td><span class="tag w">撕裂</span></td><td>近月 MP（685–672.5）远低于现价——是 731 之前建的库存，今晚到期会以现金解决；12/18 起重新对齐 700–750</td></tr>
-      <tr><td>夜盘期指</td><td>NQ 27,462.25（−0.30% vs 12/01 结算）/ ES 7,405.50 −0.15% / YM −0.10% / RTY −0.14%</td><td><span class="tag">小幅回吐</span></td><td>夜盘方向偏软但无恐慌——次日开盘默认贴 725–735 区间，MRVL 情绪是主要变量</td></tr>
-      <tr><td>事件</td><td>12/04 非农 +9.0 万 · 12/08–09 FOMC 加息 ~99.9% · 12/09 回购解禁 · 12/17 财报（共识营收 ~$615 亿 / EPS ~$38.15）</td><td><span class="tag w">密度高</span></td><td>30 天窗口两个二元事件未变——"只做价差、不做裸单腿"仍然是根本纪律</td></tr>
+      <tr><td>盘前（12/02）</td><td>17:00–22:30</td><td>04:00–09:30</td><td>713.53</td><td class="neg">−2.47%</td><td class="l sm">成交量 171 万股（常规时段 5.2%）。低点 702.72 出现在 06:17 EST，是 SNDK 盘前 −5.5% / WDC −3.8% 带崩存储链的时点</td></tr>
+      <tr><td>开盘（12/02）</td><td>22:30</td><td>09:30</td><td>713.55</td><td class="neg">−2.46%</td><td class="l sm">跳空低开，直接落在 720 正 Γ 峰下方——为当天「先杀后拉」定调</td></tr>
+      <tr><td><b>日内高</b></td><td>22:56</td><td><b>09:56</b></td><td><b class="up">759.72</b></td><td class="pos">+3.85%</td><td class="l sm"><b>9 分钟从 729 直拉 30 美元</b>，1 分钟成交量峰值 31.9 万股（均量 8 倍）。无个股消息，属 0DTE 750C 8.1 万张 + 空头回补的 Gamma 挤压</td></tr>
+      <tr><td>日内低</td><td>22:30</td><td>09:30</td><td>712.93</td><td class="neg">−2.55%</td><td class="l sm">与开盘价几乎重合——全天低点就在开盘后 30 秒内完成，此后未再创低</td></tr>
+      <tr><td>午盘横盘</td><td>00:30–04:30</td><td>11:30–15:30</td><td>726–736</td><td class="pos">−0.9%~+0.6%</td><td class="l sm">四个小时困在 725–737，换手集中在 730 一线——典型的多空都不愿在 NVDA 事件明朗前表态</td></tr>
+      <tr class="warn"><td><b>尾盘 4 分钟</b></td><td>04:55–04:59</td><td>15:55–15:59</td><td>723.14 → 716.65</td><td class="neg">−1.10%</td><td class="l sm"><b>收盘竞价前的最后一击</b>：4 分钟内 −6.5 美元，把全天 +0.6% 的浮盈直接打成 −1.65%。这是「意图」而非「噪音」——0DTE 720/750 双向仓在到期日同时出清</td></tr>
+      <tr><td>收盘（12/02）</td><td>05:00</td><td>16:00</td><td><b>719.51</b></td><td class="neg">−1.65%</td><td class="l sm">收在 720 整数关下方 0.07%——<b>0DTE 最大 OI 行权价 720 的磁吸精准兑现</b>（720C 6,677 张 / 720P 40,868 张当日成交）</td></tr>
+      <tr><td>盘后（12/02）</td><td>05:00–09:00</td><td>16:00–20:00</td><td>716.50</td><td class="neg">−0.42%</td><td class="l sm">低见 708.00（17:35 EST），随后被逐步买回到 716.50——<b>盘后没有再往下破 708</b>，说明 700–710 有承接</td></tr>
+      <tr class="hi"><td><b>夜盘（进行中）</b></td><td>09:00–17:00</td><td>20:00–04:00</td><td><b class="up">727.06</b></td><td class="pos">+1.05%</td><td class="l sm"><b>Blue Ocean ATS，流动性极低（单源、报价宽度可达数美元）</b>。方向意义 &gt; 价格意义：0DTE 出清后没有新的下行压力，隔夜偏置回到正区间</td></tr>
     </tbody>
   </table></div>
-  <p class="src">口径：GEX 为 ≤45DTE 全链重定价（S=731.58，网格 480–1200 步长 5，r=4.6%，q=0）；IV 为自算 Black-Scholes 反解中价；偏斜取 25Δ 最近行权价；HV 按含 11/30 K 线的 2 年日线序列计算（12/01 日线尚未入库，HV30 120.0 为保守值，计入 12/01 后会略降）；Max Pain 为同到期全行权价最小赔付点。</p>
+  <p class="src">来源：Nasdaq 官方盘前/盘后接口、交易所官方日 OHLC、Yahoo 1 分钟序列（UTC→EST 换算）、Investing.com 夜盘报价、CME 期指 15 分钟序列。官方收盘 719.51 与最后一笔分时 717.76 存在 $1.75 口径差，一律以官方收盘为准（期权 IV 反解亦用 719.51）。</p>
 </section>
 
-<!-- S2 MU 新闻 -->
+<!-- ============ 02 当日 ============ -->
 <section id="s2">
-  <div class="sec-h"><span class="sec-n">02</span><h2>MU 最新新闻与公司面</h2></div>
-  <p class="sec-sub">今天的 +5.96% 有两条腿：<b>KB 证券"库存 &lt;10 天 / DRAM 满足率 50–60%"的供给缺口叙事持续发酵</b>，以及<b>美光在分析师交流中确认退出移动 NAND、把资源全部押向 AI 数据中心</b>——后一条是结构性消息，直接改写市场对 MU 产品组合的估值方式。</p>
+  <div class="sec-h"><span class="sec-n">02</span><h2>12/02 到底发生了什么</h2></div>
+  <p class="sec-sub">把美光放回板块里看：<b>它不是最强的，但它是唯一「低开 2.5% 还能在 26 分钟内翻红 3.85%」的存储股</b>。SNDK 全天没碰到过昨收（盘中最大 −8.37%），WDC −4.16%、STX −2.74%，只有美光走了一个完整的来回。分歧的核心是 DRAM/HBM 与 NAND 的分野，而不是「存储股都跌了」。</p>
 
-  <div class="grid3">
-    <div class="kpi"><div class="l">距 6/25 收盘高 $1,213.56</div><div class="n down">−39.7%</div><div class="s">距日内高 $1,255 −41.7% · YTD <b>+156.3%</b>（2025 收盘 285.41）</div></div>
-    <div class="kpi"><div class="l">FQ1 FY27 共识（12/17 盘后）</div><div class="n">~$615 亿</div><div class="s">EPS 预期 ~$38.15 · 公司指引 GM 86.25% = FY27 地板</div></div>
-    <div class="kpi"><div class="l">分析师共识（12/01 更新）</div><div class="n">92.86% 强买</div><div class="s">28 位覆盖 · 平均 PT $1,576 · 最高 $3,000 / 最低 $775</div></div>
+  <div class="wk">
+    <div class="c"><div class="k">三项驱动</div><div class="v" style="font-size:15px;line-height:1.5">NVDA 传讯<br>ADP 失速<br>0DTE 挤压</div><div class="s">板块压力 + 宏观 + 微观结构</div></div>
+    <div class="c"><div class="k">相对强度</div><div class="v up">−1.65%</div><div class="s">vs SNDK −4.05% / WDC −4.16%<br>vs SOX −2.6%</div></div>
+    <div class="c"><div class="k">5 日累计</div><div class="v up">+14.25%</div><div class="s">601.25（11/25）→ 719.51<br>但 20 日仍 −15.86%</div></div>
+    <div class="c"><div class="k">距 52 周高</div><div class="v down">−42.7%</div><div class="s">高点 1,255.00（6/25）<br>MA200 782.24 未收复</div></div>
   </div>
 
-  <div class="tw"><table class="l3">
-    <thead><tr><th>时间</th><th>事项</th><th>数字 / 细节</th><th>方向性含义</th></tr></thead>
+  <h3>三条驱动，缺一不可</h3>
+  <div class="tw"><table class="t3">
+    <thead><tr><th>驱动</th><th>事实</th><th>对 MU 的传导</th></tr></thead>
     <tbody>
-      <tr><td>12/02（今日亚洲盘）</td><td><b>美光确认退出移动 NAND 业务</b></td><td>CFO Mark Murphy：公司将<b>把 NAND 业务重心从移动端转向数据中心 SSD</b>，继续推进高 IOPS / AI NAND / TSV NAND；DRAM 侧围绕 HBM4 → HBM4E → HBM5/5E 升级，探索<b>定制 HBM 与 Vertical HBM</b>；明确表态<b>2027 与 2028 年 DRAM/NAND 供应将比 2026 更紧张</b>（HBM 晶圆消耗 + 新厂周期 + 先进制程效率三重约束）</td><td><span class="tag c">结构重估</span> 产品组合全面向 AI 最高价值环节集中——这是"PE 从 4× 向 5×+"重估的产业理由，也是 SOCAMM/LPDRAM/SSD 三条价值线的新地图</td></tr>
-      <tr><td>12/02（今日亚洲盘）</td><td><b>资本回报：$350 亿回购 + 12/9 解禁</b></td><td>Murphy：公司处于"史上财务最强时期"，现金及投资 <b>$734.8 亿</b>；回购授权已提至 <b>~$350 亿</b>，<b>12/9 起具备回购能力</b>，将采用"持续性 + 机会性"双轨；预计本季度末达到目标现金水平后加大返还</td><td><span class="tag c">买盘托底</span> 回购解禁（12/9）在财报前一周 + FOMC 后一天，历史上是强支撑窗口</td></tr>
-      <tr><td>12/01（收盘）</td><td><b>行情结算：+5.96% 二连阳</b></td><td>开 707.56 / 高 <b>738.30 @15:35 EST</b> / 低 686.64 @10:15 / 收 <b>731.58 +5.96%</b>；量 3,674.6 万（1.09×）；成交额 $265.1 亿；市值 $8,303 亿。存储链集体上涨：AMD +8.40% / SMCI +7.76% / DELL +7.49% / INTC +5.64% / STX +5.33%</td><td><span class="tag c">板块共振</span> 两日累计 +12.9%（646.95 → 731.58），收复 11 月跌幅的 40%</td></tr>
-      <tr><td>12/01</td><td><b>分析师共识上移</b></td><td>近三个月 28 位分析师：<b>92.86% 强力买入 / 7.14% 持有 / 0 卖出</b>；平均目标价 <b>$1,576.35</b>（最高 $3,000 / 最低 $775）；华尔街整体 Strong Buy，MU 现价对应 FY27E PE <b>&lt;5×</b>（半导体行业中位数远高于此）</td><td><span class="tag c">赔率不对称</span> 即便按最保守的 BNP $775 计，下行也只有 −5.9%；而上行到均值 PT 是 +115%</td></tr>
-      <tr><td>12/01</td><td><b>CEO 安保费 +2,046%（侧写）</b></td><td>FY26 CEO Mehrotra 安全支出 <b>$76.47 万</b>（上年 $3.56 万，+2,046%）——公司称为应对"持续加高的外部威胁环境"——AI 供应链核心人物的物理安保被系统性升级</td><td><span class="tag">花边但有信息量</span> 地缘与安全环境趋紧的微观注脚；对基本面无直接影响</td></tr>
-      <tr><td>11/24（对照）</td><td><b>BNP Paribas 降级（空头锚）</b></td><td>Karl Ackerman：Neutral，PT $1,700→<b>$775</b>；论据：DRAM/NAND 供需 2027 年中走向平衡、ASP 下行时点提前</td><td><span class="tag p">空头主线</span> KB"缺口叙事"连涨两日，但 $775 仍是唯一被写进共识的保守锚</td></tr>
-      <tr><td>估值坐标</td><td><b>分裂的目标价</b></td><td>多头侧：共识均值 $1,576、最高 $3,000；UBS $1,100（Buy）、RBC $1,500。空头侧：BNP <b>$775</b>。现价 $731.58</td><td><span class="tag w">事件裁决</span> 多空分歧无法靠盘面证伪，只能靠 12/17 的 GM 指引（86.25%）与 2027 出货口径</td></tr>
+      <tr><td>① NVDA 司法部传讯（板块级）</td><td class="l sm">美司法部据报传讯英伟达作为<b>芯片走私调查证人</b>，涉及超微产品被指转往中国及新加坡云公司 Megaspeed；黄仁勋 12/01 接受近 12 小时国会闭门质询并否认不当泄密，<b>总法律顾问 Tim Teter 12/02 上午跟进作证</b>，12/03 参议院公开听证。NVDA −3.00% 收 151.72（除息 $0.25 后），市值 3.66 万亿美元、单日蒸发 1,192 亿美元</td><td class="l sm">MU 不直接涉案，但「AI 算力出口合规」是整个半导体链的估值折价项。含美光的「5,000 亿美元美国本土先进计算基建」叙事被同一个监管风险笼盖 → <b>盘前 −2.8% 的直接原因</b></td></tr>
+      <tr><td>② 11 月 ADP 仅 +7.6 万（宏观级）</td><td class="l sm">大幅不及预期，金银盘中急涨，现货黄金站上 3,660 美元。但道指反而 <b>+0.63% 收 51,257.32、日线七连涨</b>，纳指 −0.45%、标普 −0.04%、SOX −2.6%、VIX 18.38（−4.6%）</td><td class="l sm">这是<b>「弱数据 → 不加息 → 买价值、卖成长」</b>的轮动，不是系统性风险。所以 MU 的杀跌有底、但没有增量资金推它突破</td></tr>
+      <tr><td>③ 0DTE Gamma 挤压（微观结构级）</td><td class="l sm">12/02 当日到期合约成交 <b>93.1 万张 = 全链 66.9%</b>；其中 750C 单日 <b>81,171 张</b>（OI 仅 3,391）、720P <b>40,868 张</b>、700P 33,073 张、800C 15,829 张</td><td class="l sm"><b>这是 759.72 那根针的真正原因</b>：750C 极度集中的到期 Gamma 把价格往上"吸"，做市商被动追买；一旦 750 上方无法维持，Gamma 反向变成抛压，价格被 720 的下方巨量 Put OI 拉回。<b>收盘 719.51 ≈ 720 行权价，是教科书级的到期日钉住</b></td></tr>
     </tbody>
   </table></div>
-  <p class="src">来源：半导体行业观察 / 腾讯新闻（12/02，美光分析师会议转述）、中财网（12/01）、Moomoo 分析师共识（12/01 更新）、Yahoo Finance、BNP Paribas Exane（11/24）。目标价为机构公开观点汇总，非本报告立场。</p>
+
+  <div class="note am"><b>怎么读这一天：</b>如果只看 −1.65%，会以为美光是「跟跌」；如果把日内三段拆开——<b>开盘杀 2.5% → 26 分钟拉 3.85% → 尾盘 4 分钟打回 −1.65%</b>——结论完全不同：<b>产业逻辑（DRAM 紧缺、HBM4 涨价）在这一天被验证了两次（低开被买、冲高被卖），但两次都发生在同一天之内，等于多空各赢一局、没有一个方向拿到结算权。</b>这正是「30 日窗口需要结构化表达、而不是方向性下注」的原因。</div>
 </section>
 
-<!-- S3 行业 -->
+<!-- ============ 03 行业 ============ -->
 <section id="s3">
-  <div class="sec-h"><span class="sec-n">03</span><h2>半导体行业最新资讯</h2></div>
-  <p class="sec-sub">行业今天的主题从"涨了多少"变成"<b>2027 的定价权被写进合同</b>"：三星完成 HBM4 2027 供价谈判（ASP +150%）、TrendForce 把 Q3 DRAM 产业营收定格在 $1,926 亿（+24.5% QoQ）、摩根士丹利把 WFE 三年复合增速抬到 38%。但盘后 MRVL 的 −5.23% 提醒：AI 侧的并购疑虑随时可以按住整个 SOX。</p>
+  <div class="sec-h"><span class="sec-n">03</span><h2>半导体与存储：本周真正改变定价的五条线</h2></div>
+  <p class="sec-sub">个股当天的噪音很大，但产业侧的边际变化其实非常清晰：<b>DRAM 还紧、NAND 已松、HBM4 在重新定价、供给增速被官方口径锁死在 low-20s%、而估值已经被压到 2–4 倍前瞻 PE</b>。这五条线共同决定了 MU 的 30 日区间上沿与下沿。</p>
 
-  <div class="tw"><table class="l3">
-    <thead><tr><th>来源 / 时间</th><th>要点</th><th>关键数字</th><th>对 MU 的传导</th></tr></thead>
+  <div class="tw"><table class="t3">
+    <thead><tr><th>线索</th><th>最新数据（12/01–12/02）</th><th>对 30 日定价的含义</th></tr></thead>
     <tbody>
-      <tr><td>KB 证券 · 12/01</td><td><b>三星 HBM4 2027 供价谈判完成</b></td><td>预计 2027 年 HBM ASP 同比 <b>+150%</b>；全球内存库存 <b>&lt;10 天（历史最低）</b>；DRAM 供需满足率仅 <b>50–60%</b>、NAND 60–70%；2027 DRAM 位元供给 <b>+20% vs 需求 +26%</b>；HBM4E 已交付样品（2026/05），2027H1 量产</td><td><span class="tag c">强正</span> 2027 价格谈判落地 = MU 的 2027 ASP 可见度同步抬升；"减堆叠"被 KB 解读为供给受限下保 GPU 产量，而非需求走弱</td></tr>
-      <tr><td>TrendForce · 12/01</td><td><b>Q3 DRAM 产业营收 $1,926 亿（+24.5% QoQ）</b></td><td>北美 CSP 完成多年期 LTA 后<b>追加 RDIMM 订单</b>；三星 $728 亿（37.8%）/ SK 海力士 $553.4 亿（<b>+43.4%</b>，28.7%）/ <b>美光 $397.5 亿（+10.4%，20.6%）</b>；Q4 通用 DRAM 合约价预估 <b>+10~15%</b>（计入 HBM +15~20%），但近半采购量受 LTA 价格上限约束</td><td><span class="tag c">正（带瑕疵）</span> 美光 QoQ +10.4% 落后于 SKHY 的 +43.4%——份额与 ASP 弹性弱于对手，这是"共识强买"里最需要盯的相对项</td></tr>
-      <tr><td>摩根士丹利 · 11/27</td><td><b>WFE 三年翻倍以上</b></td><td>2026 <b>+39% → $1,636 亿</b>；2027 <b>+38% → $2,255 亿</b>；2028 +18% → $2,660 亿；2027 存储设备 <b>+40% → $940 亿</b>（DRAM 设备 +39% / NAND +42%）；维持日本设备行业"看好"</td><td><span class="tag c">正</span> 设备资本开支是"供给 2027 年底才放量"的佐证——钱已下单、产能未至</td></tr>
-      <tr><td>MRVL · 12/01 盘后</td><td><b>业绩 beat，股价 −5.23%</b></td><td>FY27Q3 营收 <b>$31.55 亿（+52% YoY）</b>、调整后 EPS $1.11；Q4 指引 ~$39 亿（预期 37.5）+ EPS 1.38–1.56；FY28 收入预期上调超 $20 亿；但市场担忧 11 月签署的 <b>Lumentum $1,150 亿收购</b>（监管审查漫长 + 股权稀释），盘后 −5.23% 报 $145.63</td><td><span class="tag p">盘后逆风</span> 定制芯片/光互联情绪龙头的回吐会传染 SOX 开盘——MU 盘后 712.17 低点就是这次传染的实测</td></tr>
-      <tr><td>NVDA · 11/30–12/01</td><td><b>以色列 20 万 GPU 基础设施</b></td><td>宣布在以色列大规模建设 AI 基础设施、部署 <b>20 万+ GPU</b>（2030 前）；KB：GPU 减 HBM 堆叠 = HBM 供给受限下保产量，2028–2029 单 GPU HBM 容量继续上升</td><td><span class="tag c">正</span> 算力扩张未减速，HBM 需求叙事无恙</td></tr>
-      <tr><td>美光 · 12/02</td><td><b>退出移动 NAND 的行业含义</b></td><td>原厂资源向"数据中心 SSD + HBM"集中 → 移动/消费 NAND 供给被动收缩，但价格弹性让位给企业级；AI 存储价值分层：HBM（热）→ SOCAMM/LPDRAM（温）→ SSD（冷）</td><td><span class="tag c">正（结构）</span> 行业从"覆盖多少产品"转向"卡进 AI 系统最关键存储环节"——估值逻辑随之切换</td></tr>
-      <tr><td>宏观与情绪 · 12/01</td><td><b>风险偏好全面修复</b></td><td>SOX <b>+4.71%</b>、NDX +1.70%；VIX <b>19.26（−12.30%）</b>；芝加哥 PMI <b>57.4</b>（预期 55.1）；高盛：对冲基金一个月来首次净买入美股；30Y 美债 <b>5.345%（+2.24bp）</b>；GOOGL +6.05% 领涨权重</td><td><span class="tag">混合</span> VIX 19.26 + HF 转多头 = 顺风；但 30Y 5.345% 仍是高估值成长的估值顶——FOMC 前最后一段舒适区</td></tr>
-      <tr><td>板块 · 12/01</td><td><b>存储链二连阳</b></td><td>MU +5.96% / INTC +5.64% / AVGO +5.41% / STX +5.33% / SKHY +5.12% / WDC +4.85% / SNDK +4.50% / TSM +3.54% / NVDA +2.70%；滞涨：MSFT −2.41%、ORCL −1.10%、HPQ −0.39%（内存涨价挤压 PC 毛利）</td><td><span class="tag c">正</span> 资金从"AI 平台股"切向"AI 硬件链"——MU 是这条切换线的beta中心</td></tr>
+      <tr class="hi"><td><b>① MU 自己的口径</b></td><td class="l sm">12/01 UBS 全球科技与 AI 大会：管理层明确 <b>内存紧缺将延续至 2028 年</b>，2027 与 2028 行业位元供给增速均被限制在 <b>low-20% 区间</b>（HBM3E→HBM4/HBM4E 转换吃更多晶圆/位元）；此前已确认 <b>退出移动 NAND、转向数据中心 SSD + HBM4/4E/5 与定制 HBM</b>；回购授权约 <b>350 亿美元 12/09 解禁</b>，现金 734.8 亿美元</td><td class="l sm">这是「上沿」的来源：只要 2028 供给增速仍是 low-20s%，价格弹性就还在卖方手里。<b>12/09 回购解禁是 30 日窗口内唯一的公司级正催化剂</b></td></tr>
+      <tr><td>② TrendForce 合约价路径</td><td class="l sm">26Q4 通用 DRAM 合约价 <b>+10–15% QoQ</b>、27Q1 <b>+3–8%</b>；NAND 26Q4 已从 +15–20% 下调至 <b>+8–13%</b>、27Q1 <b>0~−5%</b>，27Q2 −0~5%、Q3 −5–10%、Q4 −10–15% → <b>至 27Q4 累计 −20~−25%</b>（高盛自己只预期 −13~−15%）</td><td class="l sm">DRAM 与 NAND 的分野就是 MU 与 SNDK 今天差 2.4 个百分点的原因。<b>NAND 转跌是「下沿」的来源</b>——MU 的组合里 NAND 占比越小，越抗跌</td></tr>
+      <tr><td>③ HBM4 重新定价</td><td class="l sm">HBM4 单价从 2026 年 <b>$2.05/Gb → 2027 年 $3.00–5.50/Gb</b>（+46%~+168%）；TrendForce 官方口径 <b>2027 混合 HBM ASP 同比 +121%</b>；HBM 占三巨头 DRAM 晶圆投入从 23% → 近 30%</td><td class="l sm">HBM 是「价」的引擎，通用 DRAM 是「量」的引擎。两者同时向上时 MU 才有 800 以上的空间</td></tr>
+      <tr><td>④ 韩国出口与库存</td><td class="l sm">10 月韩国存储出口 <b>501.4 亿美元、同比 +360.5%</b>（DRAM +360.5% / NAND +341.4%），但<b>环比 −7.3%</b>；9 月半导体库存同比 +21.6%（连续两月同比增，源于长协要求的安全库存）。SK 海力士：DRAM/HBM 产能<b>基本售罄至 2029 年</b>，与 14 家核心客户签 5 年 LTA、覆盖 2027–28 产能 50%+，Q3 营业利润率 80%</td><td class="l sm">「同比爆炸 + 环比走弱」= 周期顶部特征。这是卖方最担心的一张图，也是 MU 前瞻 PE 只有 3.8× 的原因</td></tr>
+      <tr><td>⑤ 需求端裂痕</td><td class="l sm">Q3 全球手机出货 <b>同比 −24.2% 至 2.30 亿部</b>、Q4 预计再降约 25%；Q3 笔电出货 <b>环比 −15.8%</b>；中国云厂商削减 2027 服务器 DRAM 采购（主要砍长协外部分）；北美云厂商仍短缺，释放出的供给填不上缺口</td><td class="l sm">消费端（手机/PC）在崩、AI 数据中心在抢——<b>结构性分化</b>。MU 的服务器/HBM 敞口越大越安全，这就是它比 SNDK 抗跌的基本面理由</td></tr>
     </tbody>
   </table></div>
-  <p class="src">来源：TrendForce 集邦咨询（12/01）、KB Securities 金东元（12/01）、Morgan Stanley（11/27）、路透/中新经纬（12/02 MRVL）、NVDA 公告、公司披露与公开行情。所有第三方预测均为其自身模型输出，不构成确定性判断。</p>
-</section>
 
-<!-- S4 行情 -->
-<section id="s4">
-  <div class="sec-h"><span class="sec-n">04</span><h2>当日行情与日内轨迹</h2></div>
-  <p class="sec-sub">周二是<b>"高开 → 洗盘翻绿 686.64 → 单边修复 → 尾盘冲刺 738.30 → 收 731.58"</b>的一天。与 11/30 的"冲高回吐"完全相反：开盘 +2.48% 后 10:15 杀到 686.64（一度翻绿 −0.55%），那是全天最后一次洗盘；此后 5 个小时买盘没有再给机会，15:35 摸到 738.30，收盘收在距高仅 −0.91% 的位置。</p>
-
-  <div class="wk">
-    <div class="c"><div class="k">Open</div><div class="v">707.56</div><div class="s">+2.48%（vs 690.46）</div></div>
-    <div class="c"><div class="k">High</div><div class="v up">738.30</div><div class="s">15:35 EST · +6.94%</div></div>
-    <div class="c"><div class="k">Low</div><div class="v down">686.64</div><div class="s">10:15 EST · −0.55%</div></div>
-    <div class="c"><div class="k">Close</div><div class="v up">731.58</div><div class="s">+5.96% · 距高 −0.91%</div></div>
-  </div>
-  <div class="wk">
-    <div class="c"><div class="k">振幅</div><div class="v">7.49%</div><div class="s">$51.66 区间（686.64–738.30）</div></div>
-    <div class="c"><div class="k">成交额</div><div class="v">$265.1 亿</div><div class="s">量 3,674.6 万 · 1.09× 30 日均</div></div>
-    <div class="c"><div class="k">两日累计</div><div class="v up">+12.90%</div><div class="s">646.95 → 731.58（11/27 收盘起）</div></div>
-    <div class="c"><div class="k">盘后</div><div class="v down">728.98</div><div class="s">−0.36% @19:59 EST · 低 712.17</div></div>
-  </div>
-
-  <h3>日内轨迹（12/01，美东时间 EST / 新加坡时间 SGT）</h3>
-  <div class="tw"><table class="l3">
-    <thead><tr><th>EST</th><th>SGT</th><th>价格</th><th>相对前收</th><th>读法</th></tr></thead>
-    <tbody>
-      <tr><td>盘前（09:00 EST 前）</td><td>22:00 前</td><td>~700–704</td><td class="pos">+1.4~+1.9%</td><td>盘前温和高开（Investing.com 报 703.77 +1.93%），承接 11/30 盘后买盘</td></tr>
-      <tr><td>09:30（开盘）</td><td>22:30</td><td><b>707.56</b></td><td class="pos">+2.48%</td><td>跳空高开于 700 整数关上方——700 正Γ峰首次被开盘价直接踩在脚下</td></tr>
-      <tr><td><b>10:15（日内低）</b></td><td>23:15</td><td><b class="down">686.64</b></td><td class="neg">−0.55%</td><td><b>开盘 45 分钟内冲高回落翻绿</b>——这是全天最后一次洗盘，686 与 11/30 收盘 690.46 构成双底探针</td></tr>
-      <tr><td>11:00</td><td>00:00</td><td>709.71</td><td class="pos">+2.79%</td><td>一小时内收复全部跌幅并创出新高——买方接管，686 成为"假摔"标签</td></tr>
-      <tr><td>12:00</td><td>01:00</td><td>718.85</td><td class="pos">+4.11%</td><td><b>越过 MA20 718.72</b>——技术派止损盘与趋势跟随盘进场</td></tr>
-      <tr><td>13:00</td><td>02:00</td><td>717.13</td><td class="pos">+3.86%</td><td>720 正Γ峰（+24.2M / OI 16,147）首次减速——磁吸位附近横盘换手</td></tr>
-      <tr><td>14:00</td><td>03:00</td><td>725.45</td><td class="pos">+5.06%</td><td>突破 720 夹层，向上沿 Gamma 群爬升</td></tr>
-      <tr><td>15:00</td><td>04:00</td><td>733.66</td><td class="pos">+6.25%</td><td>午后不回头的第三波</td></tr>
-      <tr><td><b>15:35（日内高）</b></td><td>04:35</td><td><b class="up">738.30</b></td><td class="pos">+6.94%</td><td>尾盘冲刺——与 750 正Γ峰（+20.9M / OI 26,374）之间只差 1.6%</td></tr>
-      <tr><td><b>16:00（收盘）</b></td><td>05:00</td><td><b>731.58</b></td><td class="pos">+5.96%</td><td>收在距高 −0.91% 的高位——与 11/30 收盘"距高 −1.85%"相比，持有意愿明显更强</td></tr>
-      <tr><td>17:45（盘后低）</td><td>06:45</td><td>712.17</td><td class="pos">+3.14%</td><td><b>MRVL 盘后财报（−5.23%）传染</b>，存储链集体回吐，MU 被压到 720 正Γ峰下方 1.1%</td></tr>
-      <tr><td><b>19:59（盘后终值）</b></td><td>08:59</td><td><b>728.98</b></td><td class="pos">+5.58%</td><td><b>收复盘后跌幅的大半</b>（−0.36% vs 收盘）——传染有限，次日开盘偏置中性偏上</td></tr>
-    </tbody>
-  </table></div>
-  <p class="src">开盘/最高/最低/收盘取交易所官方 OHLC（Yahoo）；日内分时取 Yahoo 5 分钟序列（UTC 转美东），官方收盘与最后一笔分时存在 $0.42 口径差异，一律以官方收盘 731.58 为准。盘后区间统计 16:00–20:00 EST。</p>
-
-  <h3>同业与板块横截面（12/01 收盘涨跌幅）</h3>
   <div class="chartbox">
-    <div class="ct"><b>存储链 / 半导体横截面</b><span>% 涨跌 · 12/01 收盘</span></div>
+    <div class="ct"><b>存储链 / 半导体横截面 · 12/02 收盘涨跌</b><span>% · MU 处于「中等偏强」位置</span></div>
     <div class="cw tall"><canvas id="chPeers"></canvas></div>
-    <div class="legend"><span><i style="background:#ff453a"></i>上涨</span><span><i style="background:#30d158"></i>下跌</span><span><i style="background:#64d2ff"></i>SOX / NDX 指数 · VIX</span></div>
+    <div class="legend">
+      <span><i style="background:#ff453a"></i>上涨</span>
+      <span><i style="background:#30d158"></i>下跌</span>
+      <span><i style="background:#64d2ff"></i>MU 美光</span>
+    </div>
   </div>
-  <div class="tw"><table class="l5">
-    <thead><tr><th>标的</th><th>收盘</th><th>涨跌</th><th>板块</th><th>备注</th></tr></thead>
+
+  <div class="tw"><table class="t5a l5">
+    <thead><tr><th>标的</th><th>收盘</th><th>涨跌</th><th>板块</th><th class="l">备注</th></tr></thead>
     <tbody>
-      <tr><td>AMD 超微</td><td>463.70</td><td class="pos">+8.40%</td><td>CPU/GPU</td><td>全场最强——AI 硬件切换线的另一半</td></tr>
-      <tr><td>SMCI 超微电脑</td><td>25.62</td><td class="pos">+7.76%</td><td>AI 服务器</td><td>—</td></tr>
-      <tr><td>DELL 戴尔</td><td>353.01</td><td class="pos">+7.49%</td><td>AI 服务器</td><td>—</td></tr>
-      <tr><td>ANET Arista</td><td>195.71</td><td class="pos">+7.46%</td><td>网络</td><td>—</td></tr>
-      <tr><td><b>MU 美光</b></td><td><b>731.58</b></td><td class="pos">+5.96%</td><td>DRAM/HBM</td><td>成交额 $265 亿；两日 +12.9%</td></tr>
-      <tr><td>INTC 英特尔</td><td>62.54</td><td class="pos">+5.64%</td><td>CPU</td><td>—</td></tr>
-      <tr><td>AVGO 博通</td><td>341.86</td><td class="pos">+5.41%</td><td>定制芯片</td><td>—</td></tr>
-      <tr><td>STX 希捷</td><td>593.65</td><td class="pos">+5.33%</td><td>HDD</td><td>—</td></tr>
-      <tr><td>SKHY SK 海力士（ADR）</td><td>133.98</td><td class="pos">+5.12%</td><td>DRAM/HBM</td><td>Q3 营收 +43.4% QoQ 的直接定价</td></tr>
-      <tr><td>WDC 西部数据</td><td>337.22</td><td class="pos">+4.85%</td><td>HDD/NAND</td><td>—</td></tr>
-      <tr><td>SNDK 闪迪</td><td>93.87</td><td class="pos">+4.50%</td><td>纯 NAND</td><td>涨势温和——NAND 疲软的基本面仍然压制</td></tr>
-      <tr><td>TSM 台积电</td><td>378.32</td><td class="pos">+3.54%</td><td>代工</td><td>—</td></tr>
-      <tr><td>NVDA 英伟达</td><td>156.67</td><td class="pos">+2.70%</td><td>GPU</td><td>以色列 20 万 GPU 基础设施公告后温和修复</td></tr>
-      <tr><td>ASML 阿斯麦</td><td>1,332.50</td><td class="pos">+1.24%</td><td>设备</td><td>—</td></tr>
-      <tr><td>MSFT 微软</td><td>475.46</td><td class="neg">−2.41%</td><td>云</td><td>资金从平台股切向硬件链的对照面</td></tr>
+      <tr class="hi"><td><b>MU 美光</b></td><td><b>719.51</b></td><td class="neg">−1.65%</td><td>DRAM/HBM</td><td class="l sm">成交额 $241 亿（全市场第 2，仅次于 NVDA）· 振幅 6.40% · 0DTE 磁吸 720</td></tr>
+      <tr><td>SNDK 闪迪</td><td>90.07</td><td class="neg">−4.05%</td><td>纯 NAND</td><td class="l sm">盘中最大 −8.37%，<b>全天没碰到过昨收 93.87</b>——NAND 定价权最弱的标的最先被抛</td></tr>
+      <tr><td>WDC 西部数据</td><td>323.20</td><td class="neg">−4.16%</td><td>HDD/NAND</td><td class="l sm">全场存储最差</td></tr>
+      <tr><td>STX 希捷</td><td>577.38</td><td class="neg">−2.74%</td><td>HDD</td><td class="l sm">近线 HDD 仍紧，跌幅居中</td></tr>
+      <tr><td>SKHY SK 海力士 ADR</td><td>131.38</td><td class="neg">−1.94%</td><td>DRAM/HBM</td><td class="l sm">与 MU 同向、同幅度——HBM 双寡头的定价同步性最高</td></tr>
+      <tr><td>NVDA 英伟达</td><td>151.72</td><td class="neg">−3.00%</td><td>GPU</td><td class="l sm">12/02 除息 $0.25；司法部传讯 + 总法律顾问作证；终止三连涨</td></tr>
+      <tr><td>INTC 英特尔</td><td>60.50</td><td class="neg">−3.26%</td><td>CPU</td><td class="l sm">前日 +5.64% 后回吐</td></tr>
+      <tr><td>AMD 超微</td><td>457.75</td><td class="neg">−1.28%</td><td>CPU/GPU</td><td class="l sm">前日 +8.40% 后小幅回吐，韧性好于 NVDA</td></tr>
+      <tr><td>TSM 台积电</td><td>370.61</td><td class="neg">−2.04%</td><td>代工</td><td class="l sm">—</td></tr>
+      <tr><td>ASML 阿斯麦</td><td>1,311.45</td><td class="neg">−1.58%</td><td>设备</td><td class="l sm">—</td></tr>
+      <tr><td>AVGO 博通</td><td>340.36</td><td class="neg">−0.44%</td><td>定制芯片</td><td class="l sm">摩根士丹利「半导体首选股」切换标的，最抗跌</td></tr>
+      <tr><td>ANET Arista</td><td>198.88</td><td class="pos">+1.62%</td><td>网络</td><td class="l sm">—</td></tr>
+      <tr><td>DELL 戴尔</td><td>357.15</td><td class="pos">+1.17%</td><td>AI 服务器</td><td class="l sm">FQ3 需求读数仍在发酵</td></tr>
+      <tr><td>HPQ 惠普</td><td>31.78</td><td class="pos">+4.06%</td><td>PC</td><td class="l sm">全场最强——存储涨价挤压 PC 成本的逻辑暂时被「提价转嫁」叙事盖过</td></tr>
+      <tr><td>ORCL 甲骨文</td><td>107.19</td><td class="neg">−1.87%</td><td>云</td><td class="l sm">—</td></tr>
+      <tr><td>MSFT 微软</td><td>476.54</td><td class="pos">+0.23%</td><td>超大规模</td><td class="l sm">科技巨头中少数收红</td></tr>
     </tbody>
   </table></div>
-  <div class="tick">
-    <div class="t"><div class="h">SOX 费半</div><div class="p up">+4.71%</div></div>
-    <div class="t"><div class="h">NDX 纳指100</div><div class="p up">+1.70%</div></div>
-    <div class="t"><div class="h">VIX</div><div class="p down">19.26 · −12.30%</div></div>
-    <div class="t"><div class="h">GOOGL</div><div class="p up">+6.05%</div></div>
-    <div class="t"><div class="h">芝加哥 PMI</div><div class="p up">57.4</div></div>
-    <div class="t"><div class="h">30Y 美债</div><div class="p amber">5.345%</div></div>
+  <p class="src">指数：道指 51,257.32 <span class="pos">+0.63%</span>（日线七连涨）· 标普 7,401.26 <span class="neg">−0.04%</span> · 纳指 24,689.01 <span class="neg">−0.45%</span> · 费半 9,626.80 <span class="neg">−2.60%</span> · VIX 18.38 <span class="neg">−4.57%</span>。同业涨跌以 12/01 收盘为基准、12/02 收盘为终值。</p>
+</section>
+<!-- ============ 04 期权结构 ============ -->
+<section id="s4">
+  <div class="sec-h"><span class="sec-n">04</span><h2>期权结构：正 Γ 回归，但交易商的多头只到 800</h2></div>
+  <p class="sec-sub">12/02 EOD 全链 4,522 个合约、21 个到期（已剔除当日 0DTE）。<b>净 GEX 从 12/01 的 +$51.2M 回升到 +$144.2M（×2.8）</b>，Flip 位从 667.5 上移到 <b>682.5</b>——现价 719.51 站在 Flip 上方 5.4%，属于「做市商长 Gamma、波动被压制」的区间。<em>但正 Γ 的峰全部集中在 700–800，900 以上是遗留的 Call 库存，不是新增做多。</em></p>
+
+  <div class="wk">
+    <div class="c"><div class="k">净 GEX ≤45DTE</div><div class="v up">+$144.2M</div><div class="s">前值 +$51.2M（×2.8）</div></div>
+    <div class="c"><div class="k">GEX Flip</div><div class="v cy">682.5</div><div class="s">现价上方 +5.4% 安全垫</div></div>
+    <div class="c"><div class="k">最大正 Γ 峰</div><div class="v">900 / 800</div><div class="s">+$28.5M / +$21.1M</div></div>
+    <div class="c"><div class="k">最大负 Γ 峰</div><div class="v down">680 / 660</div><div class="s">−$9.3M / −$8.9M</div></div>
   </div>
+
+  <div class="chartbox">
+    <div class="ct"><b>Gamma 敞口分布（$M / 1% 移动）</b><span>≤45DTE · 按行权价聚合 · S = 719.51</span></div>
+    <div class="cw xtall"><canvas id="chGex"></canvas></div>
+    <div class="legend">
+      <span><i style="background:#ff453a"></i>正 Γ（做市商长 Gamma，跌了买、涨了卖 → 压制波动）</span>
+      <span><i style="background:#30d158"></i>负 Γ（做市商短 Gamma → 放大波动）</span>
+      <span><i style="background:#64d2ff"></i>Flip 682.5</span>
+    </div>
+  </div>
+
+  <h3>看涨墙 / 看跌墙：谁在真正托底、谁只是陈年库存</h3>
+  <div class="tw"><table class="t5b l5">
+    <thead><tr><th>到期</th><th>DTE</th><th>看涨墙（行权价 : OI）</th><th>看跌墙（行权价 : OI）</th><th class="l">读法</th></tr></thead>
+    <tbody>
+      <tr><td>12/04（五）</td><td>2</td><td>800 : 7,045　900 : 3,981</td><td>400 : 9,981　200 : 5,629</td><td class="l sm"><b>非农日到期。</b>当日已建 22.1 万张（全链 15.8%）：730 跨式（C 11,367 + P 8,114）、800C 16,071、750C 14,550。上方 800 墙是「彩票层」，下方 400 是灾难保险，<b>两侧都不构成真实边界</b></td></tr>
+      <tr><td>12/07（一）</td><td>5</td><td>740 : 749　700 : 525</td><td>700 : 1,056</td><td class="l sm">薄。但今日出现 <b>750P 单笔新开 2,270 张（OI 仅 6，权利金 $941 万）</b>——这是本周最值得注意的单腿 Put 建仓</td></tr>
+      <tr><td>12/11（五）</td><td>9</td><td>900 : 4,499　700 : 2,460</td><td>500 : 2,935　600 : 2,146</td><td class="l sm">首个「有意义」的周度墙，但 900 仍然虚</td></tr>
+      <tr class="hi"><td><b>12/18（五）四巫日</b></td><td>16</td><td><b>900 : 13,482</b><br>1000 : 12,999　800 : 11,717</td><td><b>400 : 10,662</b><br>360 : 10,533　800 : 10,356　500 : 8,964</td><td class="l sm"><b>真正的战场。</b>Call 三档 900/1000/800 全部 1.1–1.3 万张（多为 8–10 月建仓的遗留多头），Put 400/360 各 1.05 万张是纯尾部保险，<b>800P 的 10,356 张是价内保护（不是看跌方向仓）</b>。<b>包含 12/17 盘后财报</b></td></tr>
+      <tr><td>12/31（四）</td><td>29</td><td>700 : 1,041　1000 : 1,014</td><td>550 : 1,155　540 : 1,057</td><td class="l sm"><b>OI 很薄（单档千张级）。</b>这意味着 12/31 的价格由「流动性的边际」决定，而不由 OI 钉住——<b>对买方有利（Gamma 阻力小），对卖方不利（没有 pin 保护）</b></td></tr>
+      <tr><td>1/15（五）月度</td><td>44</td><td><b>900 : 24,805</b><br>1000 : 20,440　1200 : 15,443</td><td><b>580 : 9,370</b><br>700 : 8,400　500 : 7,567</td><td class="l sm">全链最厚的 Call 墙在 900（2.48 万张）。<b>580 是唯一成规模的实值外 Put 墙（9,370 张）</b>——这是 30–45 日窗口的「真实地板」</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3>Max Pain：三张不同的到期，指向同一个 700</h3>
+  <div class="tw"><table class="t6b">
+    <thead><tr><th>到期</th><th>DTE</th><th>Max Pain</th><th>距现价</th><th>可信度</th><th class="l">说明</th></tr></thead>
+    <tbody>
+      <tr><td>12/04</td><td>2</td><td>680.00</td><td class="neg">−5.5%</td><td>中</td><td class="l sm">非农日前，Put 端 400/200 的大量虚值 OI 把 Max Pain 往下拽，参考价值有限</td></tr>
+      <tr><td>12/07</td><td>5</td><td>685.00</td><td class="neg">−4.8%</td><td>低</td><td class="l sm">OI 太薄</td></tr>
+      <tr><td>12/11</td><td>9</td><td>700.00</td><td class="neg">−2.7%</td><td>中</td><td class="l sm">—</td></tr>
+      <tr class="hi"><td><b>12/18</b></td><td>16</td><td><b>700.00</b></td><td class="neg">−2.7%</td><td><b>高</b></td><td class="l sm">四巫日 + 财报周，OI 最厚，<b>700 是本月最强的「到期引力」</b></td></tr>
+      <tr><td>12/24</td><td>22</td><td>750.00</td><td class="pos">+4.2%</td><td>低</td><td class="l sm">假日周、OI 薄，参考价值低</td></tr>
+      <tr class="hi"><td><b>12/31</b></td><td>29</td><td><b>700.00</b></td><td class="neg">−2.7%</td><td>中高</td><td class="l sm">年末最后交易日，机构调仓动机强</td></tr>
+      <tr><td>1/08</td><td>37</td><td>655.00</td><td class="neg">−9.0%</td><td>低</td><td class="l sm">—</td></tr>
+      <tr><td>1/15</td><td>44</td><td>660.00</td><td class="neg">−8.3%</td><td>中</td><td class="l sm">月度 OI 里 580/500 的 Put 堆积把 Max Pain 拉到 660</td></tr>
+    </tbody>
+  </table></div>
+  <p class="src">Max Pain 由全链 OI 重算（Call 端买方损失 + Put 端买方损失最小化）。<b>12/18 与 12/31 同时指向 700</b>，而 700 恰好也是当日 OI 第三大行权价（Call 25,993 / Put 18,587）与正 Γ 峰（+$13.4M）——<b>三重身份叠加，使 700 成为 30 日窗口中唯一「结构 + 心理 + 到期引力」共振的价位。</b></p>
+
+  <h3>价位阶梯：从 759.72 到 600，每一档谁在守</h3>
+  <div class="lad">
+    <div class="lrow res"><div class="px">1000</div><div class="bar"><i style="left:98.0%;"></i></div><div class="tx">1/15 Call 墙 20,440 · 距现价 +39%（本窗口外）</div></div>
+    <div class="lrow res"><div class="px">900</div><div class="bar"><i style="left:82.2%;"></i></div><div class="tx"><b>全链最大正 Γ +$28.5M · 1/15 OI 24,805</b> · 距现价 +25.1%（情绪天花板，非 30 日目标）</div></div>
+    <div class="lrow res"><div class="px">800</div><div class="bar"><i style="left:64.4%;"></i></div><div class="tx"><b>30D Call 墙 34,525 · 正 Γ +$21.1M · 今日 800C 成交 31,172 张</b> · +11.2%（第一真实阻力）</div></div>
+    <div class="lrow ma"><div class="px">782.24</div><div class="bar"><i style="left:61.2%;"></i></div><div class="tx">MA200 · +8.7%（技术派的分水岭，收复才算趋势反转）</div></div>
+    <div class="lrow res"><div class="px">759.72</div><div class="bar"><i style="left:57.2%;"></i></div><div class="tx">12/02 日内高 · +5.6%（0DTE 挤压留下的针尖，必被回补）</div></div>
+    <div class="lrow res"><div class="px">750</div><div class="bar"><i style="left:55.4%;"></i></div><div class="tx">正 Γ +$14.2M · 30D Call OI 14,788 · <b>今日 750C 成交 22,906 张</b> · +4.2%（最近的一档阻力）</div></div>
+    <div class="lrow"><div class="px">740</div><div class="bar"><i style="left:53.7%;"></i></div><div class="tx">正 Γ +$16.6M（日内 Γ 峰之一）· +2.8%</div></div>
+    <div class="lrow now"><div class="px">719.51</div><div class="bar"><i style="left:50.0%;"></i></div><div class="tx"><b>12/02 收盘</b> · 720 正 Γ +$14.6M（0DTE 磁吸刚兑现）</div></div>
+    <div class="lrow sup"><div class="px">706.84</div><div class="bar"><i style="left:47.7%;"></i></div><div class="tx">MA20 · −1.8%（昨日刚站上，跌破即回到震荡下沿）</div></div>
+    <div class="lrow sup"><div class="px">700</div><div class="bar"><i style="left:46.5%;"></i></div><div class="tx"><b>正 Γ +$13.4M · Call OI 25,993 / Put OI 18,587 · Max Pain 12/18 与 12/31 双重锚点 · 今日 700P 成交 11,973 张</b> · −2.7%（最关键支撑）</div></div>
+    <div class="lrow sup"><div class="px">682.5</div><div class="bar"><i style="left:43.4%;"></i></div><div class="tx"><b>GEX Flip · 多空结构分界线</b> · −5.1%（跌破则做市商从「压波动」变成「放大波动」）</div></div>
+    <div class="lrow sup"><div class="px">680</div><div class="bar"><i style="left:42.9%;"></i></div><div class="tx">负 Γ −$9.3M（全链最深）· 今日 680P 成交 4,945 张 · −5.5%</div></div>
+    <div class="lrow sup"><div class="px">660</div><div class="bar"><i style="left:39.4%;"></i></div><div class="tx">负 Γ −$8.9M · 30D Put OI 10,349 · −8.3%（负 Γ 区开始，下跌会被加速）</div></div>
+    <div class="lrow sup"><div class="px">650</div><div class="bar"><i style="left:37.6%;"></i></div><div class="tx">30D Put OI 15,496 · 负 Γ −$6.2M · −9.7%（今日 650P 成交 6,486 张）</div></div>
+    <div class="lrow sup"><div class="px">600</div><div class="bar"><i style="left:28.7%;"></i></div><div class="tx"><b>30D Put 墙 21,272 · 负 Γ −$7.5M</b> · −16.6%（11/25 收盘位，最后一道成规模的 Put 墙）</div></div>
+    <div class="lrow sup"><div class="px">550</div><div class="bar"><i style="left:19.7%;"></i></div><div class="tx">30D Put OI 17,419 · −23.6%（12/31 与 1/15 的收租下沿）</div></div>
+    <div class="lrow sup"><div class="px">500</div><div class="bar"><i style="left:10.8%;"></i></div><div class="tx">Put OI 22,642 · 今日出现 <b>2027/08 到期 500P 单笔 2,463 张（$1,018 万）</b> · 长期机构对冲位 · −30.5%</div></div>
+  </div>
+  <p class="src">横轴为价格尺：中线＝现价 719.51，左侧绿色为下方支撑、右侧红色为上方阻力，刻度位置按价格线性映射（可视范围约 440–1,000，两端溢出即贴边显示）。上方 Call OI 为 ≤45DTE 聚合、Γ 值在 S=719.51 处重算。</p>
 </section>
 
-<!-- S5 期权结构 -->
+<!-- ============ 05 波动率 ============ -->
 <section id="s5">
-  <div class="sec-h"><span class="sec-n">05</span><h2>期权结构：GEX、墙位与波动率曲面</h2></div>
-  <p class="sec-sub">本节全部基于 <b>Nasdaq 12/01 EOD 官方期权链（4,410 个合约 / 21 个到期）</b>自算。今天最关键的单一读数：<b>净 GEX 从 +$51.2M 跳到 +$270.8M / 1%</b>——正Γ环境不是"守住"了，而是"放大"了 5.3 倍。</p>
+  <div class="sec-h"><span class="sec-n">05</span><h2>波动率曲面：IV 只有已实现的一半，这是全篇最重要的一个数字</h2></div>
+  <p class="sec-sub">30 日 ATM IV <b>73.5%</b>，而 30 日已实现波动率 <b>121.1%</b>、20 日 <b>140.6%</b>、10 日 <b>151.8%</b>——<b>IV 相对 HV30 折价 47.6 个百分点</b>。在期权世界里，这种「方差风险溢价为负」的状态极少持续：要么未来 30 天真的平静下来（IV 对了），要么价格继续剧烈波动（买方赚）。<em>它直接否定了「卖波动率收租」这一整类策略在本窗口的可行性。</em></p>
 
-  <div class="grid4">
-    <div class="kpi"><div class="l">净 GEX（≤45DTE）</div><div class="n up">+$270.8M</div><div class="s">每 1% 变动 · 前值 +$51.2M（×5.3）</div></div>
-    <div class="kpi"><div class="l">GEX Flip</div><div class="n up">$667.5</div><div class="s">现价下方 8.8% · 缓冲带从 4.0% 拓宽到 8.8%</div></div>
-    <div class="kpi"><div class="l">最重正Γ单点</div><div class="n">900</div><div class="s">+32.8M / 1% · OI 57,102（720 +24.2M 为近墙）</div></div>
-    <div class="kpi"><div class="l">IV30 vs HV30</div><div class="n amber">−47.0pp</div><div class="s">73.0% vs 120.0%（12/31 口径）</div></div>
-  </div>
-
-  <div class="chartbox">
-    <div class="ct"><b>Gamma 敞口分布（每 1% 标的变动，百万美元）</b><span>≤45DTE · 12/01 EOD · 步长 $25</span></div>
-    <div class="cw tall"><canvas id="chGex"></canvas></div>
-    <div class="legend"><span><i style="background:#ff453a"></i>正Γ（做市商多 Gamma：涨卖跌买 = 压制波动）</span><span><i style="background:#30d158"></i>负Γ（做市商空 Gamma：涨买跌卖 = 放大波动）</span><span><i style="background:#64d2ff"></i>Flip $667.5</span></div>
-  </div>
-
-  <div class="tw"><table class="l4">
-    <thead><tr><th>行权价</th><th>GEX（$M / 1%）</th><th>OI（Call+Put）</th><th>性质</th></tr></thead>
-    <tbody>
-      <tr><td>900</td><td class="pos">+32.8</td><td>57,102</td><td><b>全链最重正Γ单点</b> —— 11 月遗留 LEAPS + 12/18 900C OI 13,747 的合成库存</td></tr>
-      <tr><td>800</td><td class="pos">+26.2</td><td>53,970</td><td><b>30D Call 墙 24,706 + 双向墙（12/18 800C 10,659 / 800P 10,374）</b> —— 情绪天花板</td></tr>
-      <tr><td>720</td><td class="pos">+24.2</td><td>16,147</td><td><b>现价下方 1.6% 的"垫底峰"</b> —— 1DTE 720C 成交 21,756 张后还在增厚</td></tr>
-      <tr><td>700</td><td class="pos">+22.4</td><td>46,481</td><td>12/18 Max Pain 700 + 12/11 MP 700 + OI 双向最厚区（700C 6,933 / 700P 6,252）</td></tr>
-      <tr><td>750</td><td class="pos">+20.9</td><td>26,374</td><td>A1 短腿 · 12/24 Max Pain 750 · 上方第一道"对冲卖压"峰</td></tr>
-      <tr><td>740</td><td class="pos">+17.6</td><td>16,523</td><td>750 前的次级台阶</td></tr>
-      <tr><td>1000</td><td class="pos">+15.2</td><td>47,129</td><td>远端库存（+36.7%），30 天内无现实约束力</td></tr>
-      <tr><td>780</td><td class="pos">+10.5</td><td>11,873</td><td>正Γ，A3 长腿位置</td></tr>
-      <tr><td>850</td><td class="pos">+7.2</td><td>26,068</td><td>正Γ次级墙（12/18 850C OI 4,379）</td></tr>
-      <tr><td>660</td><td class="neg">−6.4</td><td>14,276</td><td><b>唯一显著负Γ节点</b> —— 决定了 Flip 667.5 的精确位置</td></tr>
-    </tbody>
-  </table></div>
-  <p class="src">GEX 定义：Σ (Call OI − Put OI) × Γ × 100 × S² × 0.01，Γ 由各合约自身 IV 反解（BS，r=4.6%）；Flip 为 480–1200 网格（步长 5）上净 GEX 由负转正的第一个零点（466–1195 区间内仅此一个零点）。</p>
-
-  <h3>30 天到期（≤30DTE）的看涨墙 / 看跌墙</h3>
-  <div class="chartbox">
-    <div class="ct"><b>未平仓合约分布（Call vs Put）</b><span>≤30DTE · 单位：张</span></div>
-    <div class="cw tall"><canvas id="chOI"></canvas></div>
-    <div class="legend"><span><i style="background:#ff453a"></i>Call OI</span><span><i style="background:#30d158"></i>Put OI</span><span><i style="background:#64d2ff"></i>收盘价 $731.58</span></div>
-  </div>
-
-  <div class="grid2">
-    <div class="tw"><table class="l3">
-      <thead><tr><th>看涨墙（Call）</th><th>OI</th><th>距现价</th></tr></thead>
-      <tbody>
-        <tr><td><b>800</b></td><td><b>24,706</b></td><td><b>+9.3%</b></td></tr>
-        <tr><td>900</td><td>22,077</td><td>+23.0%</td></tr>
-        <tr><td>1000</td><td>17,589</td><td>+36.7%</td></tr>
-        <tr><td>700</td><td>16,303</td><td>−4.3%（下方垫）</td></tr>
-        <tr><td>750</td><td>11,205</td><td>+2.5%</td></tr>
-        <tr><td>850</td><td>11,104</td><td>+16.2%</td></tr>
-        <tr><td>1200</td><td>9,593</td><td>+64.1%（尾部）</td></tr>
-        <tr><td>950</td><td>8,428</td><td>+29.8%</td></tr>
-      </tbody>
-    </table></div>
-    <div class="tw"><table class="l3">
-      <thead><tr><th>看跌墙（Put）</th><th>OI</th><th>距现价</th></tr></thead>
-      <tbody>
-        <tr><td>400</td><td>21,921</td><td>−45.3%（LEAPS 尾部）</td></tr>
-        <tr><td>500</td><td>15,832</td><td>−31.7%</td></tr>
-        <tr><td><b>600</b></td><td><b>14,938</b></td><td><b>−18.0%</b></td></tr>
-        <tr><td>800</td><td>11,994</td><td>价内对冲（非支撑）</td></tr>
-        <tr><td>360</td><td>11,201</td><td>−50.8%（尾部）</td></tr>
-        <tr><td>550</td><td>10,174</td><td>−24.8%</td></tr>
-        <tr><td>300</td><td>9,407</td><td>−59.0%（尾部）</td></tr>
-        <tr><td>650</td><td>8,855</td><td>−11.2%</td></tr>
-      </tbody>
-    </table></div>
-  </div>
-  <div class="note">
-    <div class="nt">墙位怎么读</div>
-    <p><b>30 天窗口内真正有效的阻力是 800（24,706）与 750（11,205）</b>，900 的 22,077 张虽是全场第二重，但距现价 +23.0%，属于 11 月高位的"死库存"，对 30 天几乎没有约束力。<b>真正有效的支撑是 700（16,303，同时是 12/18 与 12/11 的 Max Pain、+22.4M 正Γ峰——四重叠加）与 650（8,855）</b>；600 的 14,938 张是"灾难支撑"——跌破它没有下一道墙，直通 585.25。注意 400/500/300 的巨量 Put 全是 2027 LEAPS 尾部保险，不是 30 天内的博弈位。</p>
-  </div>
-
-  <h3>Max Pain：近月撕裂、远月对齐</h3>
-  <div class="tw"><table class="l4">
-    <thead><tr><th>到期</th><th>DTE</th><th>Max Pain</th><th>距收盘</th><th>参考度</th></tr></thead>
-    <tbody>
-      <tr><td>12/02</td><td>1</td><td>685.0</td><td class="neg">−6.4%</td><td><b>低参考且撕裂</b>：12/02 的 OI 是 731 之前建的（MP 685 vs 现价 731.58），今晚 5 万+张 1DTE 会以现金结算解决，结算后地形重写</td></tr>
-      <tr><td>12/04</td><td>3</td><td>672.5</td><td class="neg">−8.1%</td><td><b>与非农同日</b>，OI 同样滞后于价格</td></tr>
-      <tr><td>12/07</td><td>6</td><td>667.5</td><td class="neg">−8.8%</td><td>恰好等于 GEX Flip——两个独立口径重合在 667.5</td></tr>
-      <tr><td>12/09</td><td>8</td><td>647.5</td><td class="neg">−11.5%</td><td>低参考（FOMC 日，序列单薄）</td></tr>
-      <tr><td>12/11</td><td>10</td><td>700.0</td><td class="neg">−4.3%</td><td>较好参考——FOMC 后第一个周五</td></tr>
-      <tr><td>12/14</td><td>13</td><td>695.0</td><td class="neg">−5.0%</td><td>中等</td></tr>
-      <tr><td><b>12/18</b></td><td>17</td><td><b>700.0</b></td><td class="neg">−4.3%</td><td><b>主参考</b>：含 12/17 财报，OI 最厚（800C 10,659 / 800P 10,374 / 900C 13,747 / 700 双向 13,185）</td></tr>
-      <tr><td>12/24</td><td>23</td><td>750.0</td><td class="pos">+2.5%</td><td>中等（圣诞周）——唯一高于现价的近月 MP</td></tr>
-      <tr><td><b>12/31</b></td><td>30</td><td><b>690.0</b></td><td class="neg">−5.7%</td><td><b>主参考</b>：30 天主战场，690 恰是 11/30 收盘价</td></tr>
-      <tr><td>1/08</td><td>38</td><td>645.0</td><td class="neg">−11.8%</td><td>低参考（新月份序列）</td></tr>
-    </tbody>
-  </table></div>
-  <div class="note warn">
-    <div class="nt">Max Pain 撕裂怎么用</div>
-    <p>近月（12/02–12/07）MP 在 672.5–685、比现价低 6.4–8.8%，而 12/11 起的 MP 回到 695–750——<b>这不是矛盾，是库存建设时滞</b>：近月 OI 建在 690–700 的价格环境里，而价格已经跑到 731.58。实际含义只有一条：<b>短月（≤6DTE）的到期结算更可能"向下钉"而不是向上送</b>——今晚 12/02 的 685 MP 与 731.58 现价之间 6.4% 的撕裂，就是 1DTE 那批 700/720/750 买家最真实的对手盘。30 天视角请只看 12/18（700）与 12/31（690）。</p>
-  </div>
-
-  <h3>波动率期限结构：前端塌了、财报凸起还在</h3>
-  <div class="chartbox">
-    <div class="ct"><b>ATM 隐含波动率期限结构</b><span>% · 12/01 EOD · 各到期最接近现价行权价</span></div>
-    <div class="cw"><canvas id="chIV"></canvas></div>
-    <div class="legend"><span><i style="background:#bf5af2"></i>IV（%）</span><span><i style="background:#ff9f0a"></i>HV30 120.0% 参考线</span></div>
-  </div>
-  <div class="tw"><table class="l4">
-    <thead><tr><th>到期</th><th>DTE</th><th>ATM IV</th><th>结构解读</th></tr></thead>
-    <tbody>
-      <tr><td>12/02</td><td>1</td><td class="pos">86.5%</td><td>1DTE 事件溢价——昨天 45.6 万张 1DTE 成交喂出来的</td></tr>
-      <tr><td>12/04</td><td>3</td><td class="pos">87.9%</td><td><b>跨 12/04 非农</b>——期限结构峰值，比 12/07 贵 16.5pp</td></tr>
-      <tr><td>12/07</td><td>6</td><td>71.4%</td><td>非农后急落 −16.5pp</td></tr>
-      <tr><td>12/09</td><td>8</td><td>74.6%</td><td>跨 FOMC（12/08–09）小幅回加</td></tr>
-      <tr><td>12/11</td><td>10</td><td>77.5%</td><td>FOMC 后残值</td></tr>
-      <tr><td>12/14 / 12/16</td><td>13 / 15</td><td>74.3% / 73.5%</td><td>—</td></tr>
-      <tr><td><b>12/18</b></td><td>17</td><td class="pos"><b>82.7%</b></td><td><b>财报凸起</b>：12/17 盘后财报 + 四巫日，比 12/16 高 +9.2pp、比 12/31 高 +9.7pp</td></tr>
-      <tr><td>12/24</td><td>23</td><td>77.6%</td><td>财报后残值 + 圣诞周流动性折价</td></tr>
-      <tr><td><b>12/31</b></td><td>30</td><td><b>73.0%</b></td><td><b>30 天主战场</b>：财报已过（12/18 到期），是纯"月的结构"定价</td></tr>
-      <tr><td>1/08 / 1/15/27</td><td>38 / 45</td><td>70.5% / 69.7%</td><td>跨 1 月 FOMC</td></tr>
-      <tr><td>2/19/27</td><td>80</td><td>65.4%</td><td>机构 LEAPS 主战场</td></tr>
-      <tr><td>3/19/27</td><td>108</td><td>64.9%</td><td>—</td></tr>
-    </tbody>
-  </table></div>
-  <div class="note warn">
-    <div class="nt">期限结构的可交易性</div>
-    <p>昨天是"前端极贵"（1DTE 100.4%），今天前端塌到 86.5% 但<b>峰值移到了 12/04 的 87.9%——非农取代了到期日成为最贵的一天</b>。规则不变但方向更精确：<b>买方绝不在 12/02–12/04 建 1–3DTE 的仓</b>（为 theta 和非农事件双重付费）；<b>卖波动率首选 12/31（73.0%）或 1/15（69.7%）</b>，12/18 之后的财报溢价消失会让 IV 自然下台阶。A1/A4 选 12/18 与 1/15、C 组全部落 12/31，就是这个结构的直接映射。</p>
-  </div>
-
-  <h3>偏斜、预期波动与资金分配</h3>
-  <div class="grid2">
-    <div class="tw"><table class="l4">
-      <thead><tr><th>到期</th><th>25Δ Call</th><th>25Δ Put</th><th>偏斜</th></tr></thead>
-      <tbody>
-        <tr><td>12/04</td><td>775 @ 85.7%</td><td>695 @ 89.1%</td><td class="pos">+3.4pp</td></tr>
-        <tr><td>12/11</td><td>805 @ 75.8%</td><td>675 @ 80.4%</td><td class="pos">+4.6pp</td></tr>
-        <tr><td><b>12/18</b></td><td>840 @ 81.7%</td><td>660 @ 84.5%</td><td class="pos"><b>+2.8pp</b>（前值 +7.1）</td></tr>
-        <tr><td>1/15/27</td><td>890 @ 68.5%</td><td>640 @ 71.6%</td><td class="pos">+3.1pp</td></tr>
-        <tr><td>3/19/27</td><td>1000 @ 63.4%</td><td>620 @ 66.2%</td><td class="pos">+2.8pp</td></tr>
-      </tbody>
-    </table></div>
-    <div class="tw"><table class="l4">
-      <thead><tr><th>到期</th><th>IV</th><th>1σ 预期波动</th><th>区间</th></tr></thead>
-      <tbody>
-        <tr><td>12/04（3D）</td><td>87.9%</td><td>±$60.7</td><td>670.9 – 792.3</td></tr>
-        <tr><td>12/11（10D）</td><td>77.5%</td><td>±$100.1</td><td>631.4 – 831.7</td></tr>
-        <tr><td>12/18（17D）</td><td>82.7%</td><td>±$142.9</td><td>588.6 – 874.5</td></tr>
-        <tr><td><b>12/31（30D）</b></td><td><b>73.0%</b></td><td><b>±$170.3</b></td><td><b>561.3 – 901.9</b></td></tr>
-        <tr><td>1/15/27（45D）</td><td>69.7%</td><td>±$202.9</td><td>528.7 – 934.4</td></tr>
-      </tbody>
-    </table></div>
-  </div>
-  <p class="src">偏斜读法：<b>五个到期全部为正但幅度收窄</b>——Put 翼仍略贵（崩盘记忆的残值），但 Call 翼的相对价格在快速抬升（12/18 的 840C 81.7% vs 前日同档 82.9%→现在 25Δ Call 840 只比 25Δ Put 660 贵 2.8pp）。这是"追多不追空"的资金语言，与 OTM 权利金 Call/Put = 1.57× 完全一致。</p>
-
-  <div class="grid3">
-    <div class="kpi"><div class="l">链成交总量</div><div class="n">879,553</div><div class="s">Call 547,816 / Put 331,737 · P/C 0.605</div></div>
-    <div class="kpi"><div class="l">OTM 权利金</div><div class="n up">Call 61.1%</div><div class="s">Call $417M vs Put $266M（1.57×）</div></div>
-    <div class="kpi"><div class="l">全链 OI</div><div class="n">2,907,142</div><div class="s">Call 1,571,393 / Put 1,335,749</div></div>
+  <div class="wk">
+    <div class="c"><div class="k">IV30（12/31）</div><div class="v">73.5%</div><div class="s">12/01 为 73.0%</div></div>
+    <div class="c"><div class="k">HV30</div><div class="v down">121.1%</div><div class="s">HV20 140.6 / HV10 151.8</div></div>
+    <div class="c"><div class="k">方差溢价</div><div class="v down">−47.6pp</div><div class="s">IV − HV30（卖方无溢价）</div></div>
+    <div class="c"><div class="k">12/18 IV（含财报）</div><div class="v am">85.4%</div><div class="s">全链唯一的财报凸起</div></div>
   </div>
 
   <div class="chartbox">
-    <div class="ct"><b>12/31 到期：收盘价高于各行权价的概率</b><span>对数正态模型 · S=731.58 · IV 73.0% · 30DTE</span></div>
-    <div class="cw"><canvas id="chProb"></canvas></div>
-    <div class="legend"><span><i style="background:#0a84ff"></i>P(S<sub>T</sub> ≥ K) %</span><span><i style="background:#64d2ff"></i>现价 $731.58</span></div>
+    <div class="ct"><b>IV 期限结构</b><span>ATM 隐含波动率 % · 12/02 EOD</span></div>
+    <div class="cw tall"><canvas id="chIv"></canvas></div>
+    <div class="legend">
+      <span><i style="background:#64d2ff"></i>ATM IV</span>
+      <span><i style="background:#ffd60a"></i>财报凸起（12/18，含 12/17 盘后财报）</span>
+      <span><i style="background:#30d158"></i>HV30 121.1%（已实现，作对照线）</span>
+    </div>
   </div>
-  <div class="tw"><table class="l4">
-    <thead><tr><th>行权价</th><th>550</th><th>600</th><th>650</th><th>667.5</th><th>700</th><th>718.7</th><th>750</th><th>780</th><th>800</th><th>850</th><th>900</th></tr></thead>
+
+  <div class="tw"><table class="t7a">
+    <thead><tr><th>到期</th><th>DTE</th><th>ATM IV</th><th>相对 IV30</th><th>ATM Straddle 定价</th><th>对应区间（±1 个跨式）</th><th class="l">备注</th></tr></thead>
     <tbody>
-      <tr><td>P(S≥K) 12/31</td><td>89.9%</td><td>80.5%</td><td>68.4%</td><td>63.7%</td><td><b>54.9%</b></td><td>49.9%</td><td>41.9%</td><td>34.7%</td><td><b>30.4%</b></td><td>21.1%</td><td>14.1%</td></tr>
-      <tr><td>P(S≥K) 12/18</td><td>93.6%</td><td>84.9%</td><td>72.1%</td><td>66.9%</td><td><b>56.7%</b></td><td>50.6%</td><td>41.4%</td><td>33.1%</td><td><b>28.2%</b></td><td>17.9%</td><td>10.8%</td></tr>
+      <tr><td>12/04</td><td>2</td><td>84.1%</td><td class="pos">+10.6pp</td><td class="pos">±5.0%</td><td>683.8 – 755.3</td><td class="l sm">非农日（12/04 08:30 EST）+ 周度到期双重叠加</td></tr>
+      <tr><td>12/07</td><td>5</td><td>70.8%</td><td class="neg">−2.7pp</td><td>±6.6%</td><td>672.0 – 767.0</td><td class="l sm">非农后的「真空周」，IV 全链最便宜之一</td></tr>
+      <tr><td>12/11</td><td>9</td><td>78.8%</td><td class="pos">+5.3pp</td><td>±9.9%</td><td>648.6 – 790.5</td><td class="l sm">FOMC 前最后一个周度</td></tr>
+      <tr class="hi"><td><b>12/18</b></td><td>16</td><td><b>85.4%</b></td><td class="am">+11.9pp</td><td class="pos">±14.2%</td><td>617.0 – 822.0</td><td class="l sm"><b>唯一凸起</b>：12/17 盘后 FQ1 财报 + 四巫日。<b>财报后 IV 将断崖式回落约 25–30pp</b></td></tr>
+      <tr class="hi"><td><b>12/31</b></td><td>29</td><td><b>73.5%</b></td><td>0（基准）</td><td class="pos">±16.5%</td><td>600.9 – 838.1</td><td class="l sm"><b>30 日窗口的定价基准</b>。OI 薄、无凸起、无事件 → 纯「波动率定价」</td></tr>
+      <tr><td>1/08</td><td>37</td><td>71.1%</td><td class="neg">−2.4pp</td><td>±18.0%</td><td>590.1 – 849.0</td><td class="l sm">—</td></tr>
+      <tr><td>1/15</td><td>44</td><td>70.8%</td><td class="neg">−2.7pp</td><td>±19.5%</td><td>579.1 – 859.9</td><td class="l sm">月度标准到期，OI 最厚（900C 2.48 万张 / 580P 9,370 张）</td></tr>
+      <tr><td>2/19</td><td>79</td><td>66.0%</td><td class="neg">−7.5pp</td><td>±24.3%</td><td>544.7 – 894.3</td><td class="l sm">跨过下一份财报</td></tr>
+      <tr><td>3/19</td><td>107</td><td>65.3%</td><td class="neg">−8.2pp</td><td>±27.9%</td><td>518.8 – 920.2</td><td class="l sm">季度周期律</td></tr>
     </tbody>
   </table></div>
-  <p class="src">概率为风险中性对数正态分布（漂移 r−σ²/2，r=4.6%），非历史频率；不构成对实际结果的预测。期权链 4,410 个合约行权价分布从 200 到 2,000，深度价内 Put 的中价存在倒挂，已按内在价值下限过滤。</p>
+
+  <h3>25Δ 偏斜：Call 翼居然不比 Put 翼便宜</h3>
+  <div class="tw"><table class="t7b">
+    <thead><tr><th>到期</th><th>25Δ Put</th><th>Put IV</th><th>25Δ Call</th><th>Call IV</th><th>偏斜差</th><th class="l">含义</th></tr></thead>
+    <tbody>
+      <tr><td>12/18</td><td>650P</td><td>86.7%</td><td>825C</td><td>85.7%</td><td class="pos">+1.1pp</td><td class="l sm"><b>几乎完全对称</b>——市场对「跌到 650」和「涨到 825」定价一样贵。这在 85% IV 的股票上极罕见</td></tr>
+      <tr><td>1/15</td><td>630P</td><td>71.8%</td><td>870C</td><td>68.4%</td><td class="pos">+3.4pp</td><td class="l sm">正常但偏平。Put 端只有 3.4pp 溢价，说明恐慌已经出清</td></tr>
+      <tr><td>3/19</td><td>610P</td><td>66.9%</td><td>980C</td><td>63.9%</td><td class="pos">+3.1pp</td><td class="l sm">长期同样扁平 → <b>机构没有为「二次探底」支付溢价</b></td></tr>
+    </tbody>
+  </table></div>
+  <div class="note"><b>偏斜扁平 + IV 折价 = 一个非常具体的结论：</b>在 12/18 上买 825C 只比买 650P 便宜 1.1pp，而在 1/15 上买 870C 便宜 3.4pp。<b>换句话说，用 Call 表达方向观点的成本，几乎等于用 Put 表达反向观点</b>——这在美光 −42.7% 距高点的位置上是不对称的：向下空间已被压缩（前瞻 PE 3.8×、现金 734.8 亿、回购 350 亿待解禁），向上空间由 HBM4 定价打开。<b>因此本报告的 30 日建议，Call 腿的权重高于 Put 腿，但 Put 腿必须是「保险」而非「投机」。</b></div>
 </section>
-
-<!-- S6 支撑阻力 -->
+<!-- ============ 06 资金流 ============ -->
 <section id="s6">
-  <div class="sec-h"><span class="sec-n">06</span><h2>价位阶梯：支撑与阻力全景</h2></div>
-  <p class="sec-sub">按"期权墙位 + Gamma 节点 + 均线/斐波 + 前高前低"四类证据合成。条形向右 = 阻力（红），向左 = 支撑（绿），长度按距现价百分比缩放。<b>粗体行是必须在盘前就写进交易计划的四个价位</b>。</p>
+  <div class="sec-h"><span class="sec-n">06</span><h2>大单与资金流：0DTE 吃掉三分之二的量，长期钱在买 2027 的 Put</h2></div>
+  <p class="sec-sub">全链成交 <b>139.3 万张</b>（前一日 51 万张），是三倍级的爆量。但结构极不健康：<b>当日到期合约占 66.9%</b>（93.1 万张）。真正值得读的是剩下的 33%——12/04 已建 22.1 万张（非农日博弈），以及 <b>&gt;45DTE 的 P/C 达 1.72</b>：长期资金在买保险，而不是在追多。</p>
 
-  <div class="ladder">
-    <div class="rung"><div class="lv">900</div><div class="bar"><i style="left:50%;width:25.3%;background:rgba(255,69,58,.28)"></i></div><div class="lb"><span class="pct up">+23.0%</span>Call 墙 22,077 · 全链最重正Γ +32.8M（11 月遗留库存）</div></div>
-    <div class="rung"><div class="lv">850</div><div class="bar"><i style="left:50%;width:17.8%;background:rgba(255,69,58,.4)"></i></div><div class="lb"><span class="pct up">+16.2%</span>A3 短腿 / Call OI 11,104 · 正Γ +7.2M</div></div>
-    <div class="rung"><div class="lv">800</div><div class="bar"><i style="left:50%;width:10.3%;background:rgba(255,69,58,.62)"></i></div><div class="lb"><span class="pct up">+9.3%</span><b>Call 墙 24,706 · 正Γ +26.2M · 12/18 双向 21,033</b></div></div>
-    <div class="rung"><div class="lv">780</div><div class="bar"><i style="left:50%;width:7.3%;background:rgba(255,69,58,.5)"></i></div><div class="lb"><span class="pct up">+6.6%</span>正Γ +10.5M · A3 长腿</div></div>
-    <div class="rung"><div class="lv">750</div><div class="bar"><i style="left:50%;width:2.8%;background:rgba(255,69,58,.7)"></i></div><div class="lb"><span class="pct up">+2.5%</span><b>正Γ +20.9M · OI 26,374 · 12/24 Max Pain · A1 长腿</b></div></div>
-    <div class="rung"><div class="lv">738.3</div><div class="bar"><i style="left:50%;width:1.0%;background:rgba(255,159,10,.6)"></i></div><div class="lb"><span class="pct up">+0.9%</span>12/01 日内高 738.30（盘前第一个测试位）</div></div>
-    <div class="rung spot"><div class="lv">731.58</div><div class="bar"><i style="left:50%;width:.4%;background:#64d2ff"></i></div><div class="lb"><span class="pct dim">0.00%</span><b>12/01 收盘（期权定价基准）· 盘后 728.98</b></div></div>
-    <div class="rung"><div class="lv">720</div><div class="bar"><i style="right:50%;width:1.7%;background:rgba(255,69,58,.8)"></i></div><div class="lb"><span class="pct down">−1.6%</span><b>正Γ垫底峰 +24.2M · OI 16,147 · 1DTE 720C 成交 21,756</b></div></div>
-    <div class="rung"><div class="lv">718.7</div><div class="bar"><i style="right:50%;width:1.9%;background:rgba(255,159,10,.6)"></i></div><div class="lb"><span class="pct down">−1.8%</span><b>MA20 718.72 = 布林中轨</b>（昨日刚收复——得而复失则升级失效）</div></div>
-    <div class="rung"><div class="lv">712.2</div><div class="bar"><i style="right:50%;width:2.9%;background:rgba(48,209,88,.55)"></i></div><div class="lb"><span class="pct down">−2.7%</span>盘后低 712.17（MRVL 传染实测位）</div></div>
-    <div class="rung"><div class="lv">700</div><div class="bar"><i style="right:50%;width:4.8%;background:rgba(255,69,58,.9)"></i></div><div class="lb"><span class="pct down">−4.3%</span><b>正Γ +22.4M · OI 46,481 · 12/18+12/11 Max Pain · Call 墙 16,303</b></div></div>
-    <div class="rung"><div class="lv">690</div><div class="bar"><i style="right:50%;width:6.2%;background:rgba(48,209,88,.5)"></i></div><div class="lb"><span class="pct down">−5.7%</span>12/31 Max Pain 690（= 11/30 收盘）</div></div>
-    <div class="rung"><div class="lv">686.6</div><div class="bar"><i style="right:50%;width:6.8%;background:rgba(48,209,88,.55)"></i></div><div class="lb"><span class="pct down">−6.1%</span>12/01 日内低 686.64（假摔底）</div></div>
-    <div class="rung"><div class="lv">669.8</div><div class="bar"><i style="right:50%;width:8.5%;background:rgba(48,209,88,.45)"></i></div><div class="lb"><span class="pct down">−8.5%</span>MA10 669.78</div></div>
-    <div class="rung"><div class="lv">667.5</div><div class="bar"><i style="right:50%;width:9.6%;background:rgba(255,69,58,.85)"></i></div><div class="lb"><span class="pct down">−8.8%</span><b>GEX Flip（正Γ/负Γ 分界）· 12/07 Max Pain</b></div></div>
-    <div class="rung"><div class="lv">655.2</div><div class="bar"><i style="right:50%;width:11.5%;background:rgba(48,209,88,.45)"></i></div><div class="lb"><span class="pct down">−10.4%</span>MA5 655.23</div></div>
-    <div class="rung"><div class="lv">647.0</div><div class="bar"><i style="right:50%;width:12.7%;background:rgba(48,209,88,.5)"></i></div><div class="lb"><span class="pct down">−11.6%</span>11/27 收盘 646.95（本轮反弹起点 = 二连阳缺口的下沿）</div></div>
-    <div class="rung"><div class="lv">620</div><div class="bar"><i style="right:50%;width:16.8%;background:rgba(48,209,88,.45)"></i></div><div class="lb"><span class="pct down">−15.2%</span>C1 长腿 · 12/18 620P OI 2,201</div></div>
-    <div class="rung"><div class="lv">600</div><div class="bar"><i style="right:50%;width:19.8%;background:rgba(48,209,88,.75)"></i></div><div class="lb"><span class="pct down">−18.0%</span><b>Put 墙 14,938 · 12/18 600P OI 8,659 · E1 保护位</b></div></div>
-    <div class="rung"><div class="lv">585.3</div><div class="bar"><i style="right:50%;width:22.0%;background:rgba(48,209,88,.6)"></i></div><div class="lb"><span class="pct down">−20.0%</span><b>11/20 崩盘低 585.25（二次探底线）</b></div></div>
-    <div class="rung"><div class="lv">550</div><div class="bar"><i style="right:50%;width:27.3%;background:rgba(48,209,88,.35)"></i></div><div class="lb"><span class="pct down">−24.8%</span>Put 墙 10,174 · 12/18 550P OI 6,080</div></div>
+  <div class="wk">
+    <div class="c"><div class="k">全链成交</div><div class="v">139.3 万张</div><div class="s">P/C 0.633 · 前日 51 万张</div></div>
+    <div class="c"><div class="k">0DTE 占比</div><div class="v am">66.9%</div><div class="s">93.1 万张 · 当日到期</div></div>
+    <div class="c"><div class="k">12/04 已建仓</div><div class="v">22.1 万张</div><div class="s">15.8% · 非农日 + 周度</div></div>
+    <div class="c"><div class="k">&gt;45DTE P/C</div><div class="v up">1.72</div><div class="s">长期资金偏 Put（保险）</div></div>
   </div>
-  <div class="note danger">
-    <div class="nt">四个必须盘前写死的价位</div>
-    <p><b>① 750 —— 上行裁判</b>：正Γ +20.9M / OI 26,374 / 12/24 Max Pain 三重叠加，距收盘仅 +2.5%。收盘站上它 = 720–750 夹层被向上突破，A 组全部激活；打不过它 = 12/01 的 738.30 就是本轮反弹的天花板。<br>
-    <b>② 720 —— 回踩底线</b>：正Γ垫底峰 +24.2M / OI 16,147。盘后 712.17 已经试过一次（破位 9 分钟内收回），今天收盘失守 720 = 反弹第二阶段结束，回 700 寻找钉住。<br>
-    <b>③ 700 —— 四重共振钉</b>：正Γ +22.4M / OI 46,481 全链最厚区 / 12/18 与 12/11 双 Max Pain / Call 墙 16,303。它现在在现价下方 4.3% 当"地板"，一旦收盘跌破就翻转成天花板。<br>
-    <b>④ 667.5 —— 性质分界</b>：GEX Flip + 12/07 Max Pain 双重确认。收破它 = 正Γ环境终结（−270.8M 的压制库存瞬间变成踩踏燃料），全部 B 组启动、A 组清仓、C 组止损。</p>
+
+  <div class="chartbox">
+    <div class="ct"><b>未平仓合约分布（≤45DTE）</b><span>张 · Call 向上 / Put 向下</span></div>
+    <div class="cw xtall"><canvas id="chOi"></canvas></div>
+    <div class="legend">
+      <span><i style="background:#ff453a"></i>Call OI（上方压力）</span>
+      <span><i style="background:#30d158"></i>Put OI（下方支撑）</span>
+      <span><i style="background:#64d2ff"></i>现价 719.51</span>
+    </div>
   </div>
-</section>
 
-<!-- S7 大单 -->
-<section id="s7">
-  <div class="sec-h"><span class="sec-n">07</span><h2>期权大单与资金流</h2></div>
-  <p class="sec-sub">今天链上成交 879,553 张，其中 <b>45.6 万张（52%）集中在 12/02 明日到期的 1DTE 序列</b>——750C 32,313 张、720C 21,756 张、700 双向 3.8 万张。这是一整层"周三到期赌注"：多头在赌 MU 明天收在 700/720/750 上方，权利金一天烧完。机构层（12/18 财报 + 2027 LEAPS）的动作是第二个故事：800 双向墙继续加厚，1/15 LEAPS 的 900C OI 推到全链最厚的 25,159。</p>
-
-  <div class="tw"><table class="l5">
-    <thead><tr><th>到期</th><th>行权价</th><th>Call 量（OI）</th><th>Put 量（OI）</th><th>合计</th><th>解读</th></tr></thead>
+  <h3>当日最重的 14 笔（按权利金排序，剔除 0DTE）</h3>
+  <div class="tw"><table class="t8 l5">
+    <thead><tr><th>到期</th><th>DTE</th><th>合约</th><th>成交/持仓</th><th>倍数</th><th>中价</th><th>权利金</th><th class="l">读法</th></tr></thead>
     <tbody>
-      <tr><td>12/02</td><td><b>750</b></td><td><b>32,313（2,215）</b></td><td>686（113）</td><td>32,999</td><td><b>今日最大单点</b>：1DTE 750C 新开 3.2 万张（mid $6.20 ≈ $2,000 万权利金）——赌周三收上 750（+2.5%）</td></tr>
-      <tr><td>12/02</td><td><b>700</b></td><td>19,357（2,916）</td><td>18,829（1,239）</td><td>38,186</td><td><b>1DTE 双向最重</b>：C mid $34.8 / P mid $3.05——对 700 攻防的对赌，双方合计烧 $1.7 亿权利金</td></tr>
-      <tr><td>12/02</td><td>720</td><td>21,756（1,592）</td><td>9,599（64）</td><td>31,355</td><td>1DTE 追多第二梯队（mid $20）——720 正Γ垫底峰被今天的成交直接加厚</td></tr>
-      <tr><td>12/02</td><td>800</td><td>18,312（2,240）</td><td>11（239）</td><td>18,323</td><td>mid $0.43 ≈ $79 万——名义张数吓人、权利金极小，本质是价差组合的腿或超远彩票</td></tr>
-      <tr><td>12/02</td><td>690</td><td>4,011（941）</td><td>10,493（1,607）</td><td>14,504</td><td><b>1DTE 便宜下行保险</b>：690P $1.79 / 680P $1.03 各约 1 万张——多头边追 Call 边买两块钱的保险</td></tr>
-      <tr><td>12/02</td><td>740 / 730 / 710</td><td>15,640 / 14,003 / 13,787</td><td>—</td><td>~4.3 万</td><td>1DTE Call 群覆盖 700–740 每一档——整层"周三到期"结构化赌注</td></tr>
-      <tr><td>12/04</td><td>700</td><td>6,523（2,760）</td><td>5,744（820）</td><td>12,267</td><td>跨非农双向（4DTE，IV 87.9%）</td></tr>
-      <tr><td>12/04</td><td>800</td><td>9,965（6,739）</td><td>19（448）</td><td>9,984</td><td>4DTE 800C 追高——OI 已 6,739，非农日冲墙赌注</td></tr>
-      <tr><td>12/04</td><td>750</td><td>9,409（2,395）</td><td>154（331）</td><td>9,563</td><td>4DTE 750C（mid $15.25，IV 87%）</td></tr>
-      <tr><td>12/18</td><td><b>800</b></td><td>4,235（10,659）</td><td>151（<b>10,374</b>）</td><td>4,386</td><td><b>财报主墙双向加厚</b>：Call 与 Put OI 都在 1 万档——800 是 12/18 到期的钉住与攻防中心</td></tr>
-      <tr><td>12/18</td><td>850 / 900</td><td>1,935（4,379）/ 1,767（13,747）</td><td>78 / 94</td><td>3,874</td><td>财报上沿的滚仓——900C OI 13,747 是 12/18 最厚 Call</td></tr>
-      <tr><td>1/15/27</td><td>800 / 950 / 900</td><td>3,452（9,636）/ 2,497（8,287）/ 2,280（<b>25,159</b>）</td><td>187 / 7 / 107</td><td>8,236</td><td><b>LEAPS 追多</b>：900C OI 25,159 全链最厚——机构把 1 月的门票买在 800–950</td></tr>
-      <tr><td>1/15/27</td><td>700P / 650P</td><td>956（12,218）/ 340（4,427）</td><td>1,348（8,334）/ 1,254（5,852）</td><td>3,298</td><td><b>LEAPS Put 同步加仓</b>——高位买保护，与追 Call 并存（锁盈 + 保险双动作）</td></tr>
-      <tr><td>12/18</td><td>600P</td><td>250（2,841）</td><td>962（8,659）</td><td>1,212</td><td>600 灾难支撑位持续吸筹（mid $8.97）</td></tr>
+      <tr class="hi"><td>12/04</td><td>2</td><td><b>730 C</b></td><td>11,367 / 1,257</td><td class="pos">9.0×</td><td>13.80</td><td><b>$1,569 万</b></td><td class="l sm">与下方 730P 等量 → <b>730 跨式（Straddle）</b>，成本 38.03 = 现价 5.3%，押「非农日大幅波动」</td></tr>
+      <tr class="hi"><td>12/04</td><td>2</td><td><b>730 P</b></td><td>8,114 / 510</td><td class="pos">15.9×</td><td>24.23</td><td><b>$1,966 万</b></td><td class="l sm">同上跨式的 Put 腿。收盘 719.51 使其<b>已进入价内</b>（+10.5 美元内在价值）</td></tr>
+      <tr><td>12/04</td><td>2</td><td>740 P</td><td>4,474 / 550</td><td class="pos">8.1×</td><td>30.75</td><td>$1,376 万</td><td class="l sm">730/740/750 三档 Put 形成保护带——机构在非农前买「保险」而非「方向」</td></tr>
+      <tr><td>12/04</td><td>2</td><td>735 P</td><td>4,899 / 293</td><td class="pos">16.7×</td><td>27.62</td><td>$1,353 万</td><td class="l sm">同上，保护带核心</td></tr>
+      <tr><td>12/04</td><td>2</td><td><b>750 C</b></td><td>14,550 / 3,240</td><td class="pos">4.5×</td><td>7.50</td><td>$1,091 万</td><td class="l sm"><b>当日第二大 Call 仓</b>：非农想博 750 上方。中价仅 7.50（1.0%），是高杠杆彩票</td></tr>
+      <tr class="warn"><td>2027/08</td><td>261</td><td><b>500 P</b></td><td>2,463 / 693</td><td class="pos">3.6×</td><td>41.33</td><td><b>$1,018 万</b></td><td class="l sm"><b>本日最值得注意的一笔</b>：8 个月后到期的 500 Put，单笔千万美元级。这是「长期看多、但必须锁住 30% 下行」的机构行为</td></tr>
+      <tr class="warn"><td>12/07</td><td>5</td><td><b>750 P</b></td><td>2,270 / 6</td><td class="pos">378×</td><td>41.45</td><td><b>$941 万</b></td><td class="l sm"><b>几乎全新开仓（OI 仅 6）</b>，5 天到期、买入 750 价内 Put = 明确的短期下行对冲。这是本周最干净的「看跌」信号</td></tr>
+      <tr><td>12/04</td><td>2</td><td>720 P</td><td>4,701 / 676</td><td class="pos">7.0×</td><td>18.00</td><td>$846 万</td><td class="l sm">720 保护补仓</td></tr>
+      <tr><td>12/04</td><td>2</td><td>720 C</td><td>4,444 / 2,358</td><td>1.9×</td><td>17.76</td><td>$789 万</td><td class="l sm">与 720P 组成第二个跨式（成本 35.76 = 5.0%）</td></tr>
+      <tr><td>12/04</td><td>2</td><td>700 P</td><td>6,596 / 1,258</td><td class="pos">5.2×</td><td>10.48</td><td>$691 万</td><td class="l sm">700 是 Max Pain + 正 Γ 峰，此处买 Put 性价比最高</td></tr>
+      <tr><td>12/04</td><td>2</td><td>800 C</td><td>16,071 / 7,045</td><td>2.3×</td><td>1.21</td><td>$194 万</td><td class="l sm"><b>成交量第一（1.6 万张）但权利金仅 194 万</b>——纯 Gamma 彩票，多为日内投机，<b>不代表看多 800</b></td></tr>
+      <tr><td>2027/05</td><td>170</td><td>490 P</td><td>1,847 / 360</td><td class="pos">5.1×</td><td>26.30</td><td>$486 万</td><td class="l sm">与 2027/08 500P 同一逻辑的第二笔长期尾部对冲</td></tr>
+      <tr><td>12/11</td><td>9</td><td>800 C</td><td>2,707 / 1,960</td><td>1.4×</td><td>9.90</td><td>$268 万</td><td class="l sm">FOMC 周的上方彩票</td></tr>
+      <tr><td>12/09</td><td>7</td><td>750 C</td><td>1,559 / 142</td><td class="pos">11.0×</td><td>16.73</td><td>$261 万</td><td class="l sm">回购解禁日（12/09）的定向押注——<b>时点选择很有讲究</b></td></tr>
     </tbody>
   </table></div>
 
-  <div class="note">
-    <div class="nt">大单该怎么读（三条纪律）</div>
-    <p><b>① 1DTE 群不参与、只围观</b>：12/02 到期 IV 86.5–90%，45.6 万张成交烧掉的权利金明天就归零；它们唯一的可交易信息是"地形"——720/700/750 的 Γ 峰位置会因为今晚结算而重写。<b>② 名义张数 ≠ 金额</b>：12/02 800C 成交 18,312 张，但 mid $0.43、总额 $79 万，不到 750C（$2,000 万）的 4%——看到"1.8 万张 Call"就喊爆拉，是最常见的误读。<b>③ 新建仓 vs 滚仓</b>：1/15 800C 成交 3,452 / OI 9,636 是滚仓加码；12/18 800C 成交 4,235 / OI 10,659 也是加厚；而 1/15 的 700P/650P 成交大于 OI 增量，说明是<b>主动买保护</b>——机构一边追多、一边买保险，这是"强但不安"的仓位语言，正好解释了为什么本报告把 A 组保持触发式。</p>
-  </div>
+  <div class="note warn"><b>两组力量在打架，必须同时看：</b>① <b>存量持仓偏 Call</b>——OTM 未平仓权利金 Call <b>$22.99 亿</b> vs Put <b>$14.54 亿</b>（1.58×），说明过去三个月建的多头库存还在；② <b>当日成交偏 Put</b>——成交权利金 P/C <b>0.64</b>（Put 是 Call 的 1.56 倍），0DTE 的 720P/700P 与 12/04 的 730/735/740P 合计超 1.5 万张。<b>翻译成人话：手里有多头的人没跑，但今天新开的钱全在买保险。</b>这正是「区间震荡 + 尾部风险」的标准仓位形态，也解释了为什么正 Γ 回来了、但价格上不去。</div>
 </section>
 
-<!-- S8 建议 -->
+<!-- ============ 07 技术面 ============ -->
+<section id="s7">
+  <div class="sec-h"><span class="sec-n">07</span><h2>技术面：MA20 刚站上，MA200 还差 8.7%</h2></div>
+  <p class="sec-sub">五日 +14.25% 的反弹把价格从 MA5/MA10 下方一路推上 MA20（706.84），但 <b>MA60 888.68 与 MA200 782.24 仍在头顶</b>，中期趋势没有反转、只是修复。<b>RSI6 52.37 / RSI14 42.07</b>——超卖已经解除，但离超买还很远，属于「有空间、没动能」的位置。</p>
+
+  <div class="chartbox">
+    <div class="ct"><b>12/02 日内轨迹（15 分钟）</b><span>EST · 前收 731.58 虚线</span></div>
+    <div class="cw tall"><canvas id="chIntraday"></canvas></div>
+    <div class="legend">
+      <span><i style="background:#64d2ff"></i>MU 分时</span>
+      <span><i style="background:#6e6e73"></i>前收 731.58</span>
+      <span><i style="background:#ffd60a"></i>收盘 719.51</span>
+    </div>
+  </div>
+
+  <div class="tw"><table class="t4a">
+    <thead><tr><th>指标</th><th>数值</th><th>相对现价</th><th class="l">判读</th></tr></thead>
+    <tbody>
+      <tr><td>MA5</td><td>677.95</td><td class="neg">−5.8%</td><td class="l sm">短期均线在价格下方 → 五日反弹已把 MA5 甩开 6%，<b>存在均线回归压力</b></td></tr>
+      <tr><td>MA10</td><td>671.75</td><td class="neg">−6.6%</td><td class="l sm">同上</td></tr>
+      <tr class="hi"><td><b>MA20</b></td><td><b>706.84</b></td><td class="neg">−1.8%</td><td class="l sm"><b>12/02 站上（+1.8%）</b>——这是本周唯一的技术性胜利，也是多头必须守住的线</td></tr>
+      <tr><td>MA60</td><td>888.68</td><td class="pos">+23.5%</td><td class="l sm">远在头上，中期趋势仍向下</td></tr>
+      <tr class="hi"><td><b>MA200</b></td><td><b>782.24</b></td><td class="pos">+8.7%</td><td class="l sm"><b>年线</b>。10/中以来失守，<b>收复 782 才算趋势反转</b>——恰好与 800 Call 墙重合</td></tr>
+      <tr><td>BOLL 上/中/下</td><td>828.98 / 706.84 / 584.70</td><td>—</td><td class="l sm">带宽 34.6%（极宽），价格位于中轨附近 → <b>布林带的「中性区」= 震荡市的典型位置</b></td></tr>
+      <tr><td>RSI6</td><td>52.37</td><td>—</td><td class="l sm">从 11/25 的 0.0 归零后修复至中性，无超买</td></tr>
+      <tr><td>RSI14</td><td>42.07</td><td>—</td><td class="l sm">仍在 50 下方 → 中期仍偏弱</td></tr>
+      <tr class="hi"><td><b>ATR14</b></td><td><b>66.43</b></td><td class="am">9.23%</td><td class="l sm"><b>单日平均波动 66 美元</b>——这是仓位大小的唯一标尺（单笔风险 ≤1.5% 净值）</td></tr>
+      <tr><td>HV10 / HV20 / HV30 / HV60</td><td>151.8 / 140.6 / 121.1 / 92.1%</td><td>—</td><td class="l sm">波动率期限完全倒挂（短期远高于长期）→ <b>典型的「事件冲击后遗症」，通常 4–8 周内向下收敛</b></td></tr>
+      <tr><td>成交量</td><td>3,293 万</td><td class="neg">0.86× 20 日均</td><td class="l sm">20 日均 3,818 万。<b>缩量下跌 = 抛压不重，但也无承接放量</b></td></tr>
+      <tr><td>52 周高 / 低</td><td>1,255.00 / 221.69</td><td class="neg">−42.7%</td><td class="l sm">距高点 42.7%，距低点 +224%。YTD +152.1%（2025 年末 285.41 起算）</td></tr>
+      <tr><td>5 日 / 20 日</td><td>+14.25% / −15.86%</td><td>—</td><td class="l sm">极端的短多长空——<b>这组数字本身就是「不适合方向性重仓」的证据</b></td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<!-- ============ 08 策略 ============ -->
 <section id="s8">
   <div class="sec-h"><span class="sec-n">08</span><h2>30 日 Call / Put 行权价建议</h2></div>
-  <p class="sec-sub">定价基准 <b>S = $731.58</b>（12/01 收盘），全部用 12/01 官方链中价、BS 自算（r=4.6%）。原则：<b>正Γ ×5.3 + 两个二元事件（12/08–09 FOMC、12/17 财报）→ C 组（卖方）是主策略、A 组（Call 价差）触发式追趋势、B 组（Put 价差）只做事件保险</b>；所有结构不做裸单腿。</p>
+  <p class="sec-sub">30 个日历日 = <b>2027/01/01（周五，休市）</b>，最近可交易到期为 <b>12/31（周四，29 DTE）</b>，月度标准到期 <b>1/15（44 DTE）</b>作为跨月替代。<em>定价基准一律为 12/02 官方收盘 719.51 的期权链中价；所有赔率＝最大收益 ÷ 净支出。</em></p>
 
-  <div class="note warn">
-    <div class="nt">先定框架：30 天窗口的两条铁律</div>
-    <p><b>铁律一：12/17 财报在 12/18 到期内。</b>任何 12/18 到期的裸卖波动率（裸 Put / 裸 Call / 跨式）都等于在财报前卖掉保险——所以 C 组全部落 12/31（财报已过）；12/18 只用于<b>买方价差</b>（亏损有限）。<br>
-    <b>铁律二：IV 期限结构峰值在 12/04（87.9%，非农），30 天只有 73.0%。</b>买方绝不在 12/02–12/04 的 1–3DTE 上建仓；若要表达 30 天方向，直接买 12/18 或 1/15，让 theta 摊薄在 17–45 天里。</p>
-  </div>
+  <div class="note am"><b>本窗口的核心判断（先看这一条）：</b>IV30 73.5% 对 HV30 121.1%，<b>折价 47.6pp</b>。这意味着两件事——① <b>买波动率是顺风、卖波动率是逆风</b>；② 方向不确定（今日多空各赢一局），所以<b>用价差而不是单腿</b>，用有限成本买「波动 + 方向」，而不是用无限风险赌「方向」。<b>下面所有 Call/Put 建议都是价差结构，没有一条是裸买或裸卖。</b></div>
 
-  <h3>A 组 · 看涨（Call）——750 站稳后启动；A2 除外（温和版可现价观察）</h3>
-
-  <div class="stg">
-    <div class="hd"><span class="id">A1</span><span class="ti">12/18 750 / 850 Call 价差 · 首选</span><span class="tag c">主推</span></div>
-    <div class="mt">
-      <div class="x"><div class="k">净支出</div><div class="v">$28.81</div></div>
-      <div class="x"><div class="k">最大收益</div><div class="v up">$71.19</div></div>
-      <div class="x"><div class="k">盈亏平衡</div><div class="v">$778.81</div></div>
-      <div class="x"><div class="k">赔率</div><div class="v">2.47×</div></div>
-      <div class="x"><div class="k">触及概率</div><div class="v">32.9%</div></div>
-    </div>
-    <div class="ds">买 12/18 750C @ $44.38（IV 82%，OI 3,764）/ 卖 12/18 850C @ $15.57（IV 82%，OI 4,379）。<b>触发条件：日线收盘站上 750 且次日不破 720</b>。750 是正Γ +20.9M / OI 26,374 / 12/24 Max Pain 三重位；850 是次级 Call 墙——两腿都落在"有结构"的位置。盈亏平衡 +6.5%（778.81），17 天内需涨 6.5%——比昨天的 A1（需 +12.1%）容易活得多，因为现价已经爬到了 750 的门口。<b>必须在触发后进场</b>，现价下方 750C 的 theta 消耗（IV 82%）会先吃掉你半个月。</div>
-  </div>
-
-  <div class="stg">
-    <div class="hd"><span class="id">A2</span><span class="ti">12/18 720 / 820 Call 价差 · 温和版（Delta 更实）</span><span class="tag">稳健</span></div>
-    <div class="mt">
-      <div class="x"><div class="k">净支出</div><div class="v">$35.90</div></div>
-      <div class="x"><div class="k">最大收益</div><div class="v up">$64.10</div></div>
-      <div class="x"><div class="k">盈亏平衡</div><div class="v">$755.90</div></div>
-      <div class="x"><div class="k">赔率</div><div class="v">1.79×</div></div>
-      <div class="x"><div class="k">触及概率</div><div class="v">38.4%</div></div>
-    </div>
-    <div class="ds">买 12/18 720C @ $57.33（IV 81%，OI 2,868）/ 卖 12/18 820C @ $21.43（IV 81%，OI 1,679）。<b>盈亏平衡只 +3.3%（755.90）</b>，是 A 组里最容易活的；长腿 720 正好压在正Γ垫底峰（+24.2M / OI 16,147）上——价格回踩它会被磁吸托住。代价：赔率 1.79×、绝对支出 $35.90（4.9% 标的）。适合<b>"相信 750 会破、但不想赌太远"</b>的仓位；若 12/02 收盘守住 720 且夜盘期指转正，可小仓先行。</div>
-  </div>
-
-  <div class="stg">
-    <div class="hd"><span class="id">A3</span><span class="ti">12/18 780 / 880 Call 价差 · 财报冲墙版</span><span class="tag w">含财报</span></div>
-    <div class="mt">
-      <div class="x"><div class="k">净支出</div><div class="v">$22.05</div></div>
-      <div class="x"><div class="k">最大收益</div><div class="v up">$77.95</div></div>
-      <div class="x"><div class="k">盈亏平衡</div><div class="v">$802.05</div></div>
-      <div class="x"><div class="k">赔率</div><div class="v">3.54×</div></div>
-      <div class="x"><div class="k">触及概率</div><div class="v">32.7%</div></div>
-    </div>
-    <div class="ds">买 12/18 780C @ $33.10（IV 82%，OI 1,370）/ 卖 12/18 880C @ $11.05（IV 82%，OI 1,886）。<b>纯财报工具</b>：12/17 盘后公布，12/18 到期，1σ 区间 588.6–874.5——上沿 874.5 恰好覆盖 880 短腿，宽度是按"财报 1σ 打不满"设计的。780 是正Γ +10.5M 台阶、880 在 900 死库存墙下方。盈亏平衡 +9.6%，需要财报把价格推过 800 墙——<b>这是 A 组里赔率最好的，但依赖财报兑现</b>。与 B2 二选一，不同时持有。</div>
-  </div>
-
-  <div class="stg">
-    <div class="hd"><span class="id">A4</span><span class="ti">1/15/27 750 / 900 Call 价差 · 跨财报+回购（45 天）</span><span class="tag b">长仓</span></div>
-    <div class="mt">
-      <div class="x"><div class="k">净支出</div><div class="v">$42.73</div></div>
-      <div class="x"><div class="k">最大收益</div><div class="v up">$107.27</div></div>
-      <div class="x"><div class="k">盈亏平衡</div><div class="v">$792.73</div></div>
-      <div class="x"><div class="k">赔率</div><div class="v">2.51×</div></div>
-      <div class="x"><div class="k">触及概率</div><div class="v">34.1%</div></div>
-    </div>
-    <div class="ds">买 1/15/27 750C @ $64.63（IV 69%，OI 4,058）/ 卖 1/15/27 900C @ $21.90（IV 69%，<b>OI 25,159 全链最厚</b>）。45 天一次覆盖三件事：<b>12/09 回购解禁（$350 亿）、12/17 财报、1 月 FOMC</b>。短腿落在 OI 25,159 的 900 上——机构把 LEAPS 门票买在 800–950（今天 900C 又成交 2,280 张），900 的真实含义从"11 月死库存"变成了"2027 年的共识中枢"，卖它收权利金效率高。IV 69% 是 45 天里最便宜的买点。</div>
-  </div>
-
-  <div class="stg">
-    <div class="hd"><span class="id">A5</span><span class="ti">12/04 730 / 790 Call 价差 · 3 天非农短打（小仓）</span><span class="tag w">高波动</span></div>
-    <div class="mt">
-      <div class="x"><div class="k">净支出</div><div class="v">$17.19</div></div>
-      <div class="x"><div class="k">最大收益</div><div class="v up">$42.81</div></div>
-      <div class="x"><div class="k">盈亏平衡</div><div class="v">$747.19</div></div>
-      <div class="x"><div class="k">赔率</div><div class="v">2.49×</div></div>
-      <div class="x"><div class="k">触及概率</div><div class="v">37.5%</div></div>
-    </div>
-    <div class="ds">买 12/04 730C @ $24.00（IV 87%，OI 1,188）/ 卖 12/04 790C @ $6.81（IV 86%，OI 2,320）。<b>只做非农（12/04）这一天的方向</b>，触及概率 37.5% 全场最高，但 3 天 theta 极陡、IV 87.9% 是期限结构峰值——<b>仓位上限 0.5%，且必须在 12/04 开盘后 2 小时内了结</b>，不要留到收盘。</div>
-  </div>
-
-  <h3>B 组 · 看跌（Put）——只在收破 720 / 700 后启动</h3>
-
-  <div class="stg">
-    <div class="hd"><span class="id p">B1</span><span class="ti">12/18 680 / 580 Put 价差 · 首选</span><span class="tag p">主推</span></div>
-    <div class="mt">
-      <div class="x"><div class="k">净支出</div><div class="v">$21.65</div></div>
-      <div class="x"><div class="k">最大收益</div><div class="v up">$78.35</div></div>
-      <div class="x"><div class="k">盈亏平衡</div><div class="v">$658.35</div></div>
-      <div class="x"><div class="k">赔率</div><div class="v">3.62×</div></div>
-      <div class="x"><div class="k">触及概率</div><div class="v">36.6%</div></div>
-    </div>
-    <div class="ds">买 12/18 680P @ $28.25（IV 83%，OI 2,787）/ 卖 12/18 580P @ $6.60（IV 89%，OI 3,697）。<b>触发条件：日线收盘跌破 720（正Γ垫底峰失守）</b>。680 在 Flip 667.5 上方一格、580 在 11/20 崩盘低 585.25 下方——长腿赌"负Γ 区加速"、短腿赌"崩盘低不二破"，与地形对齐。若财报 GM 失守 86.25%，这是最直接的表达。<b>720 不破就不进场</b>——在正Γ ×5.3 的环境里买 Put 是跟做市商的承接库存对着干。</div>
-  </div>
-
-  <div class="stg">
-    <div class="hd"><span class="id p">B2</span><span class="ti">12/18 650 / 550 Put 价差 · 二次探底版</span><span class="tag w">含财报</span></div>
-    <div class="mt">
-      <div class="x"><div class="k">净支出</div><div class="v">$15.60</div></div>
-      <div class="x"><div class="k">最大收益</div><div class="v up">$84.40</div></div>
-      <div class="x"><div class="k">盈亏平衡</div><div class="v">$634.40</div></div>
-      <div class="x"><div class="k">赔率</div><div class="v">5.41×</div></div>
-      <div class="x"><div class="k">触及概率</div><div class="v">27.9%</div></div>
-    </div>
-    <div class="ds">买 12/18 650P @ $19.58（IV 85%，OI 5,137）/ 卖 12/18 550P @ $3.98（IV 91%，OI 6,080）。<b>财报的"空头版本"</b>：650 在 Put 墙 8,855 上、550P OI 6,080 有真实买盘接。1σ 下沿 588.6 已远超 550 短腿。若 FOMC 鹰派 + 财报双杀，这条腿的赔率（5.41×）全场最高。<b>与 A3 二选一</b>——同到期反向价差同时持有是自相矛盾。</div>
-  </div>
-
-  <div class="stg">
-    <div class="hd"><span class="id p">B3</span><span class="ti">12/11 650 / 570 Put 价差 · 10 天 FOMC 对冲</span><span class="tag">短线</span></div>
-    <div class="mt">
-      <div class="x"><div class="k">净支出</div><div class="v">$8.12</div></div>
-      <div class="x"><div class="k">最大收益</div><div class="v up">$61.88</div></div>
-      <div class="x"><div class="k">盈亏平衡</div><div class="v">$641.88</div></div>
-      <div class="x"><div class="k">赔率</div><div class="v">7.62×</div></div>
-      <div class="x"><div class="k">触及概率</div><div class="v">40.0%</div></div>
-    </div>
-    <div class="ds">买 12/11 650P @ $9.93 / 卖 12/11 570P @ $1.81。成本只有 $8.12（1.1% 标的），<b>专门覆盖 12/08–09 FOMC</b>。核心 PCE 3.3% 下若点阵图上修、30Y 从 5.345% 再冲高，HV30 120% 的 MU 会被 beta 放大。<b>这是"事件保险"，不是趋势空单</b>：FOMC 后无论盈亏，12/10 了结。</div>
-  </div>
-
-  <h3>C 组 · 卖方 / 收租——正Γ ×5.3 环境下的主策略</h3>
-
-  <div class="stg">
-    <div class="hd"><span class="id d">C1</span><span class="ti">12/31 600 / 550 Put Credit Spread · 收租首选</span><span class="tag c">主推</span></div>
-    <div class="mt">
-      <div class="x"><div class="k">净收入</div><div class="v up">$6.83</div></div>
-      <div class="x"><div class="k">最大风险</div><div class="v down">$43.17</div></div>
-      <div class="x"><div class="k">盈亏平衡</div><div class="v">$593.17</div></div>
-      <div class="x"><div class="k">RoR</div><div class="v">15.8%</div></div>
-      <div class="x"><div class="k">亏损概率</div><div class="v">≈20%</div></div>
-    </div>
-    <div class="ds">卖 12/31 600P @ $13.75（IV 76%，OI 434）/ 买 12/31 550P @ $6.92（IV 79%，OI 178）。<b>三重保险：① 600 是 30D Put 墙 14,938 所在地；② 距 Flip 667.5 还有 11.3%；③ 12/18 财报已过期。</b>盈亏平衡 593.17 = −18.9%，比 11/20 崩盘低 585.25 还高——意味着这个结构只有在"跌破崩盘低"时才亏满。<b>缺陷</b>：12/31 序列流动性薄（OI 434/178），务必限价单 + 分批，或用 12/18 600/550（OI 8,659/6,080 厚得多）替代但接受跨财报。</div>
-  </div>
-
-  <div class="stg">
-    <div class="hd"><span class="id d">C2</span><span class="ti">12/31 850 / 900 Call Credit Spread · 卖天花板</span><span class="tag">辅助</span></div>
-    <div class="mt">
-      <div class="x"><div class="k">净收入</div><div class="v up">$8.53</div></div>
-      <div class="x"><div class="k">最大风险</div><div class="v down">$41.47</div></div>
-      <div class="x"><div class="k">盈亏平衡</div><div class="v">$858.53</div></div>
-      <div class="x"><div class="k">RoR</div><div class="v">20.6%</div></div>
-      <div class="x"><div class="k">亏损概率</div><div class="v">≈17%</div></div>
-    </div>
-    <div class="ds">卖 12/31 850C @ $22.65 / 买 12/31 900C @ $14.12。盈亏平衡 858.53 = <b>+17.3%</b>，12/31 P(S≥858.5) ≈ 17%。在"正Γ ×5.3 + Flip 667.5 远在下方"的环境里，30 天内涨 17% 是小概率；且 850/900 恰好骑在正Γ 次级墙（+7.2M）与死库存墙（+32.8M）之间——上方的对冲卖压是这个结构的天然盟友。<b>价值定位</b>：给 A1/A4 的多头仓位补贴成本，或单独作为"卖方主策略的多头腿"。</div>
-  </div>
-
-  <div class="stg">
-    <div class="hd"><span class="id d">C3</span><span class="ti">12/31 铁鹰 600/550 + 850/900 · 纯波动率空头</span><span class="tag">组合</span></div>
-    <div class="mt">
-      <div class="x"><div class="k">净收入</div><div class="v up">$15.36</div></div>
-      <div class="x"><div class="k">最大风险</div><div class="v down">$43.17</div></div>
-      <div class="x"><div class="k">盈利区间</div><div class="v">593 – 859</div></div>
-      <div class="x"><div class="k">RoR</div><div class="v">35.6%</div></div>
-      <div class="x"><div class="k">出界概率</div><div class="v">≈37%</div></div>
-    </div>
-    <div class="ds">C1（600/550 PCS）+ C2（850/900 CCS）组合。收 $15.36、最大亏 $43.17。<b>区间 593–859 覆盖了 12/31 的 1σ（561–902）中部 82% 的概率质量</b>，出界概率约 37%（下 ~20% + 上 ~17%）。<b>这是"押注正Γ环境延续"的最纯粹表达</b>——只要 667.5 守住、财报不炸，它就在 30 天里稳定衰减。<b>风险点</b>：12/17 财报单日 ±15% 会同时逼近两头，必须设 40% 止损；且上下腿 OI 都薄，建仓分 3 批、限价单。</div>
-  </div>
-
-  <div class="stg">
-    <div class="hd"><span class="id d">C4</span><span class="ti">12/18 650 / 550 Put Credit Spread · 对照组（不推荐）</span><span class="tag w">反面教材</span></div>
-    <div class="mt">
-      <div class="x"><div class="k">净收入</div><div class="v up">$15.60</div></div>
-      <div class="x"><div class="k">最大风险</div><div class="v down">$84.40</div></div>
-      <div class="x"><div class="k">盈亏平衡</div><div class="v">$634.40</div></div>
-      <div class="x"><div class="k">RoR</div><div class="v">18.5%</div></div>
-      <div class="x"><div class="k">亏损概率</div><div class="v">≈28%</div></div>
-    </div>
-    <div class="ds">卖 12/18 650P @ $19.58（OI 5,137）/ 买 12/18 550P @ $3.98（OI 6,080）。<b>数字上比 C1 收得多（$15.60 vs $6.83）、流动性厚一个数量级，但要跨 12/17 财报 + 17 天 theta。</b>这就是陷阱：流动性溢价的真实价格是"多扛一个 ±15% 的二元事件 + 亏损概率从 20% 升到 28%"。<b>答案是不值得。</b>要卖就卖 C1 的 12/31。</div>
-  </div>
-
-  <h3>D 组 · 单腿参考（仅在极强信号下、且仓位减半）</h3>
-  <div class="grid2">
-    <div class="card">
-      <h4 style="margin-top:0">D1 · 12/18 800C · $26.88</h4>
-      <p style="font-size:13px;margin-bottom:8px">IV 82%，OI 10,659，今日成交 4,235 张，12/18 到期在价内概率 <b>28.2%</b>。<b>这是 800 双向墙的正中央</b>——买它等于赌"财报后冲破 800 墙"。问题：需要 17 天内涨 9.3%，而 800 又是正Γ +26.2M 的对冲卖压中心。<b>结论：只作为 A3 的替代观察，不推荐单腿。</b></p>
-    </div>
-    <div class="card">
-      <h4 style="margin-top:0">D2 · 12/18 600P · $8.97</h4>
-      <p style="font-size:13px;margin-bottom:8px">IV 87%，OI 8,659（今日又收 962 张），12/18 到期在价内概率 <b>15.1%</b>。<b>这是"财报崩盘保险"的标杆档</b>：600 是 30D Put 墙 + E1 领口保护位。问题：87% 的 IV 仍比 ATM 82.7% 贵 4pp+。<b>结论：只在已持有大量正股/多头价差时当对冲用，不作为方向性空单。</b></p>
-    </div>
-  </div>
-
-  <h3>E 组 · 领口（今天出现罕见的"倒收钱"版本）</h3>
-  <div class="stg">
-    <div class="hd"><span class="id w">E1</span><span class="ti">卖 12/31 800C + 买 12/31 600P · 净收 $21.67</span><span class="tag">对冲</span></div>
-    <div class="mt">
-      <div class="x"><div class="k">净收入</div><div class="v up">+$21.67</div></div>
-      <div class="x"><div class="k">占标的</div><div class="v">2.96%</div></div>
-      <div class="x"><div class="k">放弃上行</div><div class="v up">&gt; $800</div></div>
-      <div class="x"><div class="k">获得保护</div><div class="v down">&lt; $600</div></div>
-      <div class="x"><div class="k">成本效率</div><div class="v">倒收权利金</div></div>
-    </div>
-    <div class="ds">卖 12/31 800C @ $35.42（OI 347，今日成交 657）/ 买 12/31 600P @ $13.75（OI 434），<b>净收 $21.67（2.96% 标的）</b>——昨天的领口还要付 $6.58，今天因为现价上移 6%，同一个结构倒过来收钱。用"放弃 800 以上（+9.3%）"换"600 以下（−18.0%）的完整保护"。12/31 P(S≥800) = 30.4% vs P(S≤600) = 19.5%——<b>赔率仍偏向持有方</b>。适合持有正股、或同时持有 A2/A4 时做"上盖下垫"。缺点同样真实：800 是 30D Call 墙 24,706 所在地，被钉住的概率不低——所以它叫"放弃上行"，不叫"没有代价"。</div>
-  </div>
-
-  <div class="tw"><table class="l5">
-    <thead><tr><th>编号</th><th>结构</th><th>净现金流</th><th>最大收益 / 风险</th><th>盈亏平衡</th><th>核心数字</th></tr></thead>
+  <h3>Call 端：五个行权价，五个用途</h3>
+  <div class="tw"><table class="t10 l5">
+    <thead><tr><th>编号</th><th>到期</th><th>DTE</th><th>结构（行权价）</th><th>净支出</th><th>最大收益</th><th>赔率</th><th>盈亏平衡</th><th>触及概率</th><th class="l">定位</th></tr></thead>
     <tbody>
-      <tr><td>A1 ★</td><td>12/18 750/850 CS</td><td class="neg">付 $28.81</td><td>+$71.19 / −$28.81</td><td>778.81</td><td>2.47× · P 32.9% · 触发：站上 750</td></tr>
-      <tr><td>A2</td><td>12/18 720/820 CS</td><td class="neg">付 $35.90</td><td>+$64.10 / −$35.90</td><td>755.90</td><td>1.79× · P 38.4% · 温和版</td></tr>
-      <tr><td>A3</td><td>12/18 780/880 CS</td><td class="neg">付 $22.05</td><td>+$77.95 / −$22.05</td><td>802.05</td><td>3.54× · P 32.7% · 财报冲墙</td></tr>
-      <tr><td>A4</td><td>1/15/27 750/900 CS</td><td class="neg">付 $42.73</td><td>+$107.27 / −$42.73</td><td>792.73</td><td>2.51× · P 34.1% · 长仓</td></tr>
-      <tr><td>A5</td><td>12/04 730/790 CS</td><td class="neg">付 $17.19</td><td>+$42.81 / −$17.19</td><td>747.19</td><td>2.49× · P 37.5% · 非农短打</td></tr>
-      <tr><td>B1 ★</td><td>12/18 680/580 PS</td><td class="neg">付 $21.65</td><td>+$78.35 / −$21.65</td><td>658.35</td><td>3.62× · P 36.6% · 触发：破 720</td></tr>
-      <tr><td>B2</td><td>12/18 650/550 PS</td><td class="neg">付 $15.60</td><td>+$84.40 / −$15.60</td><td>634.40</td><td>5.41× · P 27.9% · 二次探底</td></tr>
-      <tr><td>B3</td><td>12/11 650/570 PS</td><td class="neg">付 $8.12</td><td>+$61.88 / −$8.12</td><td>641.88</td><td>7.62× · P 40.0% · FOMC 保险</td></tr>
-      <tr><td>C1 ★</td><td>12/31 600/550 PCS</td><td class="pos">收 $6.83</td><td>+$6.83 / −$43.17</td><td>593.17</td><td>RoR 15.8% · P(亏) ≈20%</td></tr>
-      <tr><td>C2</td><td>12/31 850/900 CCS</td><td class="pos">收 $8.53</td><td>+$8.53 / −$41.47</td><td>858.53</td><td>RoR 20.6% · P(亏) ≈17%</td></tr>
-      <tr><td>C3</td><td>12/31 铁鹰 600/550+850/900</td><td class="pos">收 $15.36</td><td>+$15.36 / −$43.17</td><td>593 / 859</td><td>RoR 35.6% · 出界 ≈37%</td></tr>
-      <tr><td>C4</td><td>12/18 650/550 PCS（对照）</td><td class="pos">收 $15.60</td><td>+$15.60 / −$84.40</td><td>634.40</td><td>RoR 18.5% · 跨财报 → 不推荐</td></tr>
-      <tr><td>D1</td><td>12/18 800C 单腿</td><td class="neg">付 $26.88</td><td>无限 / −$26.88</td><td>757.88</td><td>IV 82% · P(ITM) 28.2%</td></tr>
-      <tr><td>D2</td><td>12/18 600P 单腿</td><td class="neg">付 $8.97</td><td>+$722.03 / −$8.97</td><td>591.03</td><td>IV 87% · P(ITM) 15.1%</td></tr>
-      <tr><td>E1</td><td>12/31 卖 800C + 买 600P</td><td class="pos">收 $21.67</td><td>上行封顶 / 下行保护</td><td>—</td><td>倒收 2.96% 标的</td></tr>
+      <tr class="hi"><td><b>A1 ★</b></td><td>12/31</td><td>29</td><td><b>买 780C / 卖 880C</b></td><td>21.07</td><td class="up">78.93</td><td class="up"><b>3.74×</b></td><td>805.00</td><td>26%</td><td class="l sm"><b>30 日主推。</b>下腿 780 在今日高 759.72 之上、上腿 880 在 800 墙之上——赌的是「越过 800 墙后做市商被迫追买」。<b>盈亏平衡 805 需要 +11.9%，看似苛刻，但 12/17 财报 + 12/09 回购解禁两个催化剂都在窗口内</b></td></tr>
+      <tr><td>A2</td><td>12/31</td><td>29</td><td>买 750C / 卖 850C</td><td>27.20</td><td>72.80</td><td>2.68×</td><td>780.00</td><td>32%</td><td class="l sm">「保守版 A1」。下腿踩在 750 正 Γ 峰上（保护更好），代价是赔率从 3.74× 降到 2.68×</td></tr>
+      <tr><td>A3</td><td>12/31</td><td>29</td><td>买 800C / 卖 900C</td><td>18.73</td><td class="up">81.28</td><td class="up"><b>4.34×</b></td><td>820.00</td><td>24%</td><td class="l sm"><b>赔率最高的一条。</b>800 是 30D 最大 Call 墙（34,525 张）+ 正 Γ +$21.1M；<b>只有价格真的把墙撞穿，这条才赚</b>。适合小仓位博「财报暴击」</td></tr>
+      <tr><td>A4</td><td>1/15</td><td>44</td><td>买 780C / 卖 950C</td><td>33.20</td><td class="up">136.80</td><td class="up">4.12×</td><td>815.00</td><td>27%</td><td class="l sm"><b>跨月首选。</b>完全跨过 12/17 财报与 12/15–16 FOMC，且 IV 70.8% 比 12/18 的 85.4% 便宜 14.6pp——<b>不为财报事件付溢价，只拿「财报后的路径」</b></td></tr>
+      <tr><td>A5</td><td>12/18</td><td>16</td><td>买 780C / 卖 900C</td><td>21.52</td><td class="up">98.47</td><td class="up"><b>4.57×</b></td><td>805.00</td><td>24%</td><td class="l sm"><b>纯财报博弈。</b>赔率最高但 IV 最贵（85.4%，含财报溢价）。<b>必须在 12/17 盘后财报公布前平掉</b>——否则 12/18 开盘 IV 崩塌会把浮盈吃光</td></tr>
+      <tr><td>A6</td><td>12/31</td><td>29</td><td>买 720C / 卖 800C</td><td>28.65</td><td>51.35</td><td>1.79×</td><td>750.00</td><td>38%</td><td class="l sm">「价内替代」。720 已在价内（内在 0），胜率最高（38% 触及平衡）、赔率最低（1.79×）——<b>适合不想空仓但又要控风险的做法</b></td></tr>
+      <tr><td>A7</td><td>12/31</td><td>29</td><td>买 700C / 卖 780C</td><td>33.83</td><td>46.17</td><td>1.37×</td><td>735.00</td><td>41%</td><td class="l sm">最保守。700 是三重支撑（Max Pain / OI / 正 Γ），此结构等于「用 33.83 美元买 700 上方的 30 天」。<b>赔率低于 1.5× 时不建议，仅列作对照</b></td></tr>
     </tbody>
   </table></div>
-  <p class="src">价差"最大收益"= 宽度 − 净支出；信用价差"最大风险"= 宽度 − 净收入；触及概率为对应到期风险中性概率；所有价格取 12/01 EOD 中价（bid/ask 中值），实际成交请以盘口为准并预留 3–8% 滑点。</p>
+
+  <h3>Put 端：只做保险，不做投机</h3>
+  <div class="tw"><table class="t10 l5">
+    <thead><tr><th>编号</th><th>到期</th><th>DTE</th><th>结构（行权价）</th><th>净支出</th><th>最大收益</th><th>赔率</th><th>盈亏平衡</th><th>触及概率</th><th class="l">定位</th></tr></thead>
+    <tbody>
+      <tr class="hi"><td><b>B4 ★</b></td><td>1/15</td><td>44</td><td><b>买 600P / 卖 480P</b></td><td>17.00</td><td class="up">103.00</td><td class="up"><b>6.06×</b></td><td>585.00</td><td>19%</td><td class="l sm"><b>30 日最划算的尾部保险。</b>600 是 30D 最大 Put 墙（21,272 张）、也是 11/25 崩盘日收盘位；<b>只付 2.4% 净值保护 −18.7% 的下跌，赔率 6.06×</b>。与 2027/08 的 500P 大单（$1,018 万）同向</td></tr>
+      <tr><td>B1</td><td>12/31</td><td>29</td><td>买 660P / 卖 560P</td><td>24.03</td><td>75.97</td><td>3.16×</td><td>640.00</td><td>32%</td><td class="l sm"><b>30 日标准保护。</b>660 在负 Γ 区入口（−$8.9M），跌破后做市商开始放大波动——<b>买在这里等于买「加速度」</b></td></tr>
+      <tr><td>B2</td><td>12/31</td><td>29</td><td>买 680P / 卖 580P</td><td>28.88</td><td>71.12</td><td>2.46×</td><td>655.00</td><td>29%</td><td class="l sm">紧贴 Flip 682.5 的保护。触发条件最清晰（<b>收破 682.5 即建</b>），但成本比 B1 高 20%</td></tr>
+      <tr><td>B3</td><td>12/18</td><td>16</td><td>买 660P / 卖 550P</td><td>20.55</td><td>89.45</td><td class="up">4.35×</td><td>640.00</td><td>32%</td><td class="l sm"><b>财报下行对冲。</b>12/18 的 Put IV 92%（550 行权价）是全链最贵的 Put——<b>只建议给已有正股的人买，不建议单独做方向</b></td></tr>
+      <tr><td>B5</td><td>12/31</td><td>29</td><td>买 700P / 卖 600P</td><td>33.65</td><td>66.35</td><td>1.97×</td><td>670.00</td><td>27%</td><td class="l sm">近价内版。700 就是 Max Pain，此处买 Put = 赌 Max Pain 失效。<b>与 A6 构成天然的「跨式替代」（两者合计 62.30 = 8.7%）</b></td></tr>
+    </tbody>
+  </table></div>
+
+  <div class="chartbox">
+    <div class="ct"><b>主推 Call（A1）与主推 Put（B1）到期损益</b><span>12/31 到期 · 美元 / 股</span></div>
+    <div class="cw tall"><canvas id="chPayoff"></canvas></div>
+    <div class="legend">
+      <span><i style="background:#ff453a"></i>A1 买 780C / 卖 880C（付 21.07）</span>
+      <span><i style="background:#30d158"></i>B1 买 660P / 卖 560P（付 24.03）</span>
+      <span><i style="background:#6e6e73"></i>零轴</span>
+    </div>
+  </div>
+
+  <h3>三条决策路径：按你的持仓状态选一条</h3>
+  <div class="pick">
+    <div class="p best">
+      <div class="h">路径 1 · 空仓想参与</div>
+      <div class="t">A1 780/880 Call 价差</div>
+      <div class="l">12/31 · 付 21.07（2.9% 净值）<br>赔率 3.74× · 平衡 805 · 概率 26%<br><b>不加杠杆、不追高、亏完为止</b></div>
+      <div class="r">3.74×<small>最大收益 78.93</small></div>
+    </div>
+    <div class="p">
+      <div class="h">路径 2 · 已有多头</div>
+      <div class="t">A4 跨月 + B4 尾部</div>
+      <div class="l">A4 1/15 780/950 付 33.20<br>B4 1/15 600/480 付 17.00<br><b>合计 50.20（7.0%），上限 136.8 / 下限 103.0</b></div>
+      <div class="r">4.12×<small>跨财报 + 回购</small></div>
+    </div>
+    <div class="p">
+      <div class="h">路径 3 · 只想要保险</div>
+      <div class="t">B4 600/480 Put 价差</div>
+      <div class="l">1/15 · 付 17.00（2.4% 净值）<br>赔率 6.06× · 平衡 585 · 概率 19%<br><b>保护 −18.7% 的下跌，成本历史低位</b></div>
+      <div class="r">6.06×<small>最大收益 103.00</small></div>
+    </div>
+  </div>
+
+  <h3>卖波动率：这个窗口不该做（附三条「只在这种情况下才看」）</h3>
+  <div class="note warn"><b>先说结论：不要卖。</b>IV30 73.5% 对 HV30 121.1%，卖方拿到的溢价只有已实现波动的 61%。在方差风险溢价为负 47.6pp 的位置卖 Put 价差，等于<b>用 13.6% 的收益率去承担 22% 的亏损概率</b>——数学上就是负期望。下表列出最常被问到的四条，仅供**已有正股做备兑/领口**的人参考。</div>
+  <div class="tw"><table class="t10 l5">
+    <thead><tr><th>编号</th><th>到期</th><th>DTE</th><th>结构</th><th>净收入</th><th>最大亏损</th><th>收益率</th><th>盈亏平衡</th><th>亏损概率</th><th class="l">判定</th></tr></thead>
+    <tbody>
+      <tr class="mute"><td>C1</td><td>12/31</td><td>29</td><td>卖 580P / 买 530P</td><td>5.97</td><td>44.02</td><td>13.6%</td><td>575.00</td><td class="neg">22%</td><td class="l sm"><b>不推荐。</b>收益率 13.6% 对亏损概率 22%，且在 Flip 682.5 下方 15%——一旦到那里，负 Γ 会加速</td></tr>
+      <tr class="mute"><td>C2</td><td>12/31</td><td>29</td><td>卖 620P / 买 560P</td><td>11.50</td><td>48.50</td><td>23.7%</td><td>610.00</td><td class="neg">27%</td><td class="l sm"><b>不推荐。</b>看似收益率高，但 620 已在负 Γ 区（680/660 之下），这个位置卖 Put 是「在瀑布口收停车费」</td></tr>
+      <tr class="mute"><td>C4</td><td>12/31</td><td>29</td><td>卖 900C / 买 1000C</td><td>7.45</td><td>92.55</td><td>8.0%</td><td>905.00</td><td class="neg">12%</td><td class="l sm"><b>反面教材。</b>900 是全链最大正 Γ 峰（+$28.5M）与 1/15 最大 Call 墙（24,805 张）——<b>在最强阻力位卖 Call，等于站在做市商的对手盘上</b></td></tr>
+      <tr><td>D1</td><td>12/31</td><td>29</td><td>领口：卖 880C / 买 640P</td><td class="neg">净付 10.78</td><td>—</td><td>—</td><td>—</td><td>—</td><td class="l sm"><b>唯一可用的「卖」结构</b>：因为它是<b>净支出</b> 10.78（1.5%）——用 880 的 Call 权利金补贴 640 的 Put 保护。<b>适合已持有正股、想在 700 下方设地板又不想花钱的人</b></td></tr>
+    </tbody>
+  </table></div>
+</section>
+<!-- ============ 09 否决 ============ -->
+<section id="s9">
+  <div class="sec-h"><span class="sec-n">09</span><h2>七条硬否决：这个位置最容易犯的七个错</h2></div>
+  <p class="sec-sub">以下不是「建议」，是<b>执行纪律</b>。在这个 IV 折价 47.6pp、ATR 9.23%、且 12/17 财报 + 12/15 FOMC + 12/09 回购解禁三件事挤在 30 天内的环境里，纪律的价值高于判断。</p>
+  <div class="veto">
+    <div class="v"><i>1</i><div><b>不在 719.51 附近裸买 Call 追 759.72 那根针。</b>那根 26 分钟内 +3.85% 的针是 <b>0DTE 750C 8.1 万张的 Gamma 挤压</b>，同日已被证明打不住（尾盘 4 分钟跌回 −1.65%）。要买 Call，等<b>收盘站上 750</b>，或用 780/880 这类价差结构而不是单腿。</div></div>
+    <div class="v"><i>2</i><div><b>12/04（周五）非农公布前后 30 分钟（EST 08:00–09:00 / SGT 21:00–22:00）不下任何市价单。</b>当日已建 22.1 万张期权（全链 15.8%）、730 跨式成本 5.3%，盘口宽度会在数据公布瞬间扩大 3–5 倍。</div></div>
+    <div class="v"><i>3</i><div><b>不在 IV 73.5% 时裸卖 12/31 跨式 / 宽跨式。</b>HV30 是 121.1%，HV20 是 140.6%。<b>卖出的波动率只有已实现的一半</b>——除非你有明确的「30 天会平静」的理由，否则这是负期望交易。</div></div>
+    <div class="v"><i>4</i><div><b>700 上方不裸卖 Put。</b>700 同时是 ①Max Pain（12/18 与 12/31 双重）②Call OI 25,993 / Put OI 18,587 的第三大行权价 ③正 Γ 峰 +$13.4M。<b>做市商在这里是买家，你是卖家。</b></div></div>
+    <div class="v"><i>5</i><div><b>12/16 收盘前清掉所有 12/18 的裸腿（单腿）。</b>12/17 盘后财报，12/18 的 IV 含 85.4% 的事件溢价，<b>财报公布后 IV 会一次性回落 25–30pp</b>——方向对了也可能亏钱。</div></div>
+    <div class="v"><i>6</i><div><b>单笔期权风险 ≤ 1.5% 净值。</b>ATR14 = 66.43 美元 = 9.23%，而 IV 73.5% 意味着本月单日期权价格波动可达 ±40%。用 ATR 而不是百分比止损——<b>1.5% 净值 ÷ (期权价格 × 100) = 张数</b>。</div></div>
+    <div class="v"><i>7</i><div><b>三条硬止损线：</b>收破 <b>700</b>（Max Pain）→ Call 腿减半；收破 <b>682.5</b>（GEX Flip）→ 清空所有 Call、只留 Put 价差；站回 <b>750</b> → 平掉全部 Put 价差。三条线都不看盘中、<b>只看收盘</b>。</div></div>
+  </div>
 </section>
 
-<!-- S9 风险 -->
-<section id="s9">
-  <div class="sec-h"><span class="sec-n">09</span><h2>风险、硬否决与情景</h2></div>
-  <p class="sec-sub">正Γ ×5.3 是"波动被压得更狠"，不是"风险消失"。<b>MU 的 ATR14 = $70.00（标的的 9.6%）、11 月日均振幅 12.4%</b>——任何单笔仓位超过 1.5% 的组合资金，一次正常波动就能把它推成灾难。</p>
-
-  <div class="note danger">
-    <div class="nt">硬否决 · 七条不可越过</div>
-    <p><b>① 750 未站稳前不裸买 Call。</b>750 是正Γ +20.9M / OI 26,374 / 12/24 Max Pain 三重叠加位，距收盘只差 2.5%——在它下方裸买 Call = 同时对抗 Gamma 与 theta（IV 82%）。<br>
-    <b>② 12/02（1DTE，IV 86.5%）与 12/04（3DTE，IV 87.9% = 期限结构峰值）禁建任何单腿。</b>你在为 theta 和非农事件双重付费。<br>
-    <b>③ 700 上方不裸卖 Put。</b>700 是 +22.4M 正Γ / 46,481 张 OI 的钉子，看似安全，但 12/17 财报在 12/18 内，一次 −15% 可以把 650 以下的裸 Put 全部穿透。<br>
-    <b>④ 12/18 到期禁裸卖波动率</b>（裸 Put / 裸 Call / 跨式）——财报 + 四巫日双杀。要卖就卖 12/31（C1/C2/C3）。<br>
-    <b>⑤ 12/08–09 FOMC 与 12/04 非农前后各 30 分钟不下市价单。</b>点阵图与就业数据会造成 3–5% 的秒级滑点。<br>
-    <b>⑥ 单笔风险 ≤ 1.5% 组合资金。</b>ATR14 = $70.00（9.6%）——单笔 1.5% 配合 3× 价差杠杆，已相当于 4.5% 的净值波动。<br>
-    <b>⑦ 收破 720 清 A 组（升级失效）、收破 700 A/B 互换、收破 667.5 清全部多头并止损 C 组、收破 600 认输离场；反之收盘站上 750 后，B 组全部作废。</b></p>
-  </div>
+<!-- ============ 10 情景 ============ -->
+<section id="s10">
+  <div class="sec-h"><span class="sec-n">10</span><h2>三种情景与 30 天日历</h2></div>
+  <p class="sec-sub">权重基于三件事：<b>正 Γ 回归（+$144.2M）压制上行斜率、Max Pain 700 提供下方引力、而 IV 折价与两个催化剂（12/09 回购 / 12/17 财报）保留向上尾部</b>。相比昨日报告，震荡情景权重上调、破位情景权重下调——因为 682.5 的 Flip 已经从 667.5 上移，安全垫变厚了。</p>
 
   <div class="sc">
-    <div class="s1"><div class="p up">40%</div><div class="r">情景一 · 750 突破并钉住（正Γ兑现）</div><div class="b">MRVL 传染只影响开盘一小时，720–750 夹层被向上消化，12/24 MP 750 与 800 墙成为新引力。路径：738.30 → 750 → 780 → 800（Call 墙 24,706）。<b>对应操作：A1/A2 触发进场，C2/C3 持有收租，E1 继续倒收钱。</b></div></div>
-    <div class="s1"><div class="p amber">35%</div><div class="r">情景二 · 700–760 区间震荡</div><div class="b">MRVL −5% 传染 + FOMC 前缩手，MU 在 700（钉）–760 之间做 6% 宽幅横盘，IV 从 73% 缓慢衰减到 65–68%。<b>对应操作：C3 铁鹰是首选，A1/B1 都等触发，D 组禁用。</b></div></div>
-    <div class="s1"><div class="p down">25%</div><div class="r">情景三 · 收破 700 回踩 Flip</div><div class="b">触发源：MRVL/Lumentum 疑虑扩散到整个 SOX、12/04 非农过热（&gt;+12 万）→ 加息路径上修、或 TrendForce 下修 Q4 合约价。<b>路径：700（四重钉失守）→ 686.64 → 667.5（Flip）→ 646.95（缺口全填）→ 620 → 600。</b>对应操作：B1/B3 启动，C1 止损位 593.17 很远可以持有，A 组全清。</div></div>
+    <div class="s">
+      <div class="h"><b>情景 A · 700–800 区间震荡</b><span class="am">40%</span></div>
+      <div class="d">正 Γ 在 700–800 之间形成「压波动」的夹层，做市商跌了买、涨了卖；<b>Max Pain 700</b> 在 12/18 与 12/31 双重生效。<br><br><em>对应操作：</em>A2（750/850）小仓 + B2 触发式；<b>不做单腿</b>。<br><em>失效信号：</em>连续两日收在 800 上方。</div>
+    </div>
+    <div class="s">
+      <div class="h"><b>情景 B · 收复 750 → 800</b><span class="up">35%</span></div>
+      <div class="d">12/09 回购授权（约 350 亿美元）解禁 + 12/17 财报（预期营收 618 亿 / EPS 38.19）+ HBM4 涨价 121% 叙事共振，把价格推过 759.72 的针尖，去撞 800 的 Call 墙（34,525 张）。<br><br><em>对应操作：</em>A1 主仓 / A4 跨月。<br><em>关键条件：</em>收盘站上 <b>750</b>。</div>
+    </div>
+    <div class="s">
+      <div class="h"><b>情景 C · 破 700 → 682.5</b><span class="neg">25%</span></div>
+      <div class="d">NVDA 司法部事件升级（12/03 参议院听证）、或财报指引对 NAND / 消费端保守、或 FOMC 鹰派。跌破 682.5 后做市商转为短 Γ，<b>680（−$9.3M）与 660（−$8.9M）会加速下跌</b>。<br><br><em>对应操作：</em>B1 / B4 已建仓者持有；未建者在 682.5 收盘确认后追 B2。<br><em>下一站：</em>650 → 600（Put 墙 21,272 张）。</div>
+    </div>
   </div>
 
-  <h3>事件日历（30 天窗口）</h3>
-  <div class="tw"><table class="l4">
-    <thead><tr><th>日期（EST）</th><th>SGT</th><th>事件</th><th>对 MU 的潜在影响</th></tr></thead>
+  <h3>30 天日历：每一格都可能改写 IV 曲面</h3>
+  <div class="tw"><table class="t5c">
+    <thead><tr><th>日期</th><th>星期</th><th>SGT 时间</th><th>事件</th><th>对本报告的影响</th></tr></thead>
     <tbody>
-      <tr><td><b>12/02（周三，今天）</b></td><td>12/02 22:30</td><td>ADP 就业 · ISM 制造业 · <b>MRVL / CRDO 财报（MRVL 已出：beat 但 −5.23%）</b> · 12/02 期权到期（45.6 万张 1DTE）</td><td><b>高</b>：MRVL 传染决定开盘方向；1DTE 结算后 OI 地形重写</td></tr>
-      <tr><td>12/03（周四）</td><td>12/03 21:30</td><td>初请失业金 · 耐用品订单 · ISM 服务业 · <b>CRM / SNOW 财报（盘后）</b></td><td>中等</td></tr>
-      <tr><td><b>12/04（周五）</b></td><td>12/04 21:30</td><td><b>11 月非农（预期 +9.0 万，失业率 4.1%）</b> · 密歇根信心初值 · <b>多晶硅关税 00:01 EST 生效</b> · 12/04 期权到期（IV 87.9% 峰值）</td><td><b>高</b>：本周最大单一风险——非农过热 → 加息路径上修 → 高估值成长承压</td></tr>
-      <tr><td><b>12/08–09</b></td><td>12/09 03:00</td><td><b>FOMC 利率决议 + SEP + 新闻发布会</b>（加息 25bp 定价 ~99.9%）</td><td><b>极高</b>：核心 PCE 3.3% 下若点阵图上修，30Y 5.345% 再冲高</td></tr>
-      <tr><td><b>12/09（周三）</b></td><td>12/09 21:30</td><td><b>MU ~$350 亿回购授权解禁</b></td><td><b>高（正）</b>：财报前一周 + FOMC 后一天，历史上是强支撑窗口</td></tr>
-      <tr><td>12/11（周五）</td><td>12/12 00:00</td><td>联邦政府拨款到期（若未续，部分停摆）</td><td>低–中：尾部风险</td></tr>
-      <tr><td><b>12/17（周四）</b></td><td>12/18 05:00</td><td><b>MU FQ1 FY27 财报（盘后）</b>：共识营收 ~$615 亿 / EPS ~$38.15；公司指引 GM 86.25%</td><td><b>极高</b>：整份报告的核心二元事件；GM 是否守住 86.25% 决定 KB 与 BNP 谁对</td></tr>
-      <tr><td><b>12/18（周五）</b></td><td>12/19 05:00</td><td><b>四巫日</b>（期货/期权同日到期）</td><td><b>高</b>：12/18 到期 OI 最厚（800 双向 21,033 / 900C 13,747），pin 与 gamma 挤压同时放大</td></tr>
-      <tr><td>12/24–25</td><td>—</td><td>圣诞（12/25 休市，12/24 提前收）</td><td>低：流动性极差，避免新开仓</td></tr>
-      <tr><td>12/31（周四）</td><td>—</td><td>年末 · 12/31 到期结算 · 税收年度末</td><td>中：年末调仓与税损收割</td></tr>
+      <tr><td>12/03</td><td>四</td><td>23:00 起</td><td class="l sm"><b>NVDA 参议院公开听证</b>（黄仁勋出席）</td><td class="l sm">板块 β 事件。若听证火药味重，SOX 再杀一轮，MU 会被拖到 700 附近测支撑</td></tr>
+      <tr class="hi"><td><b>12/04</b></td><td>五</td><td><b>21:30</b></td><td class="l sm"><b>11 月非农就业</b>（ADP 仅 +7.6 万，市场预期已下调）；同日周度期权到期</td><td class="l sm"><b>IV 84.1%、730 跨式成本 5.3% 已定价</b>。数据公布后的 30 分钟是本周最大的 Gamma 事件</td></tr>
+      <tr class="hi"><td><b>12/09</b></td><td>三</td><td>21:30</td><td class="l sm"><b>MU 回购授权（约 350 亿美元）解禁</b>——财报静默期结束</td><td class="l sm"><b>30 日窗口内唯一的公司级正催化剂。</b>已有 12/09 到期 750C 1,559 张新开（OI 142）的定向押注</td></tr>
+      <tr><td>12/11</td><td>五</td><td>—</td><td class="l sm">周度到期（900C 墙 4,499 张）</td><td class="l sm">FOMC 前的最后一次周度出清</td></tr>
+      <tr><td>12/15–16</td><td>二–三</td><td>03:00（次日）</td><td class="l sm"><b>FOMC 议息</b></td><td class="l sm">前次定价偏鹰（12 月加息预期曾达 ~98%）。鹰派 → 成长股承压 → 情景 C</td></tr>
+      <tr class="hi"><td><b>12/17</b></td><td>四</td><td><b>05:00（12/18）</b></td><td class="l sm"><b>FQ1 FY27 财报（盘后）</b><br>预期：营收 <b>$618 亿</b> / EPS <b>$38.19</b><br>公司指引：营收 $615 亿 / 毛利率 <b>86.25%</b></td><td class="l sm"><b>全篇最大的单一变量。</b>12/18 的 IV 85.4% 已含 25–30pp 事件溢价——<b>财报后 IV 崩塌是确定的，方向不是</b></td></tr>
+      <tr><td>12/18</td><td>五</td><td>—</td><td class="l sm"><b>四巫日</b>（900C 13,482 / 1000C 12,999 / 800C 11,717 / 400P 10,662 同时到期）</td><td class="l sm">全年第二大 OI 出清日。700 的 Max Pain 在这一天引力最强</td></tr>
+      <tr><td>12/24</td><td>四</td><td>02:00（12/25）</td><td class="l sm">圣诞前半日市（13:00 EST 收）</td><td class="l sm">流动性骤降，避免新开仓</td></tr>
+      <tr><td>12/25</td><td>五</td><td>—</td><td class="l sm">休市</td><td class="l sm">—</td></tr>
+      <tr class="hi"><td><b>12/31</b></td><td>四</td><td><b>05:00（1/01）</b></td><td class="l sm"><b>年末最后交易日</b>（30 日窗口到期）<br>Max Pain 700 · IV 73.5%</td><td class="l sm"><b>本报告 A1/A2/A3/A6/A7/B1/B2/B5 的到期日。</b>机构年末调仓 + 税务卖出，尾盘波动大</td></tr>
+      <tr><td>1/15</td><td>五</td><td>—</td><td class="l sm">月度标准到期（900C 24,805 / 580P 9,370）</td><td class="l sm">A4 / B4 的到期日，跨过整个财报期</td></tr>
     </tbody>
   </table></div>
 
-  <div class="note">
-    <div class="nt">这个报告最可能错在哪</div>
-    <p><b>① 今晚的 45.6 万张 1DTE 会重写整张地图。</b>本报告的 Γ 峰、墙位、Flip 都基于 12/01 EOD 的 OI；今晚 12/02 到期的 750C 3.2 万张 / 700 双向 3.8 万张结算后，720–750 的地形可能整体上移或塌陷——<b>明天的报告必须重跑 GEX，今天的结论保质期只有一天</b>。<br>
-    <b>② MRVL 的 −5.23% 可能是 SOX 的先行指标。</b>定制芯片龙头的并购疑虑（监管 + 稀释）如果扩散，"AI 硬件链"的整条切换线（AMD/DELL/ANET/MU 两天的涨幅）都会被回吐——MU 盘后 712.17 就是预演。<br>
-    <b>③ 正Γ 可以一天蒸发。</b>净 GEX 从 −11.0M 到 +270.8M 只用了 3 个交易日，而 11 月它曾在 −131M 区间徘徊——如果 12/02 收盘跌回 700 以下，Flip 667.5 会被重新测试，所有"C 组主策略"的前提随之失效。<br>
-    <b>④ +5.96% 的成色无法盘面证伪。</b>它是 KB 叙事、空头回补、还是月底调仓的混合物，只有 12/17 的 GM 指引（86.25%）能裁决——在那之前所有多头结构都只是"赔率交易"。</p>
-  </div>
+  <h3>一句话总结</h3>
+  <div class="note"><b>今天的 759.72 是 0DTE 的产物，不是趋势的开始；719.51 的收盘是 720 磁吸的兑现，也不代表方向的选择。</b>真正决定未来 30 天的是三件事：<b>12/09 回购能不能把钱变成买盘、12/17 财报能不能守住 86% 的毛利率、以及 NVDA 的合规风波会不会变成整个 AI 芯片链的估值折价</b>。在这个组合下，<b>用价差买「波动 + 方向」、用 Put 价差买「尾部」、坚决不卖裸波动率</b>，是唯一在概率上站得住的姿态——因为 IV 只有已实现波动率的一半，而这个折价不会永远存在。</div>
 </section>
 
 <footer>
-  <p><b>MU 期权结构日报 · 2026/12/02（数据截至 2026/12/01 收盘 + 盘后终值 + 12/01 21:01 EST 期指）</b></p>
-  <p>数据源：Nasdaq 官方期权链（4,410 合约 / 21 到期，12/01 EOD）、Yahoo Finance（5 分钟分时、2 年日线、期指 15 分钟）、TrendForce 集邦咨询、KB Securities、Morgan Stanley、半导体行业观察、中财网、Moomoo 分析师共识、BNP Paribas Exane、公司公告。</p>
-  <p>方法论：IV 由中价 Black-Scholes 反解（r=4.6%，q=0）；GEX = Σ(Call OI − Put OI)×Γ×100×S²×0.01，≤45DTE 全链；GEX Flip 在 480–1200 网格（步长 5）上求净 GEX 零点；Max Pain 为同到期全行权价最小总赔付；概率为风险中性对数正态，非历史频率。</p>
-  <p style="color:#5b5b60">本报告为量化结构分析，不构成投资建议。期权交易可能导致本金全部损失；价差结构的最大亏损已逐项列出，信用价差的"亏损概率"不等于"最大亏损概率"。所有盘前/盘后/夜盘报价均标注了数据时点（SGT 与 EST 双标），价格在盘前盘后 4 小时窗口内可轻松波动 ±3%，以此下单须自行承担跳空风险。署名：史孟之。</p>
+  <b>数据来源</b>：Nasdaq 官方期权链（12/02 EOD，4,522 合约 / 21 到期）与官方日/盘前/盘后报价 · Yahoo Finance 1 分钟与 15 分钟序列 · CME 期指 · Investing.com 夜盘 · TrendForce 合约价追踪（经高盛 11/30 报告转述）· 公司公告与 UBS 全球科技与 AI 大会（12/01）· 各财经媒体收盘复盘。<br>
+  <b>计算口径</b>：IV 由 Black-Scholes 二分法反解（r = 4.12%，用中价，剔除低于内在价值 97% 的脏数据）；GEX = Γ × OI × 100 × S² × 0.01，∑ 全部 ≤45DTE 合约，Call 取正、Put 取负；GEX Flip 为全链净 GEX 由负转正的价格（2.5 美元网格搜索）；Max Pain 为全链买方损失最小化的行权价；HV 用对数收益标准差 × √252。<br>
+  <b>免责声明</b>：本报告为个人研究记录，不构成投资建议。期权具有杠杆效应，可能损失全部本金。文中所有价格、概率、赔率均基于 2026/12/02 美东收盘的静态快照，<b>盘前、夜盘与实时行情会显著偏离，下单前必须以实时盘口为准</b>。作者可能持有文中提及标的的仓位。<br><br>
+  <span style="color:#6e6e73">HUABAO INTERNATIONAL · 华宝国际 · 内部研究参考 · 生成于 SGT 2026/12/03 10:20（EST 2026/12/02 21:20）</span>
 </footer>
 
-</div>
+</div><!-- /wrap -->
 
+<script id="CDATA" type="application/json">{"gex":{"labels":[400,450,470,490,500,510,520,530,540,550,570,580,590,600,620,630,640,645,650,660,665,670,675,680,685,700,702,705,710,720,725,730,735,740,745,747,750,755,760,765,770,775,780,785,790,795,800,805,810,815,825,830,840,850,860,880,890,900,910,920,940,950,990,1000,1020,1030,1050,1100],"vals":[-1.2,-0.4,-1.0,-1.2,-3.2,-1.4,-1.6,-1.1,-4.0,-4.9,-5.4,-6.7,-5.7,-7.5,-3.1,-3.4,-3.2,-1.1,-6.2,-8.9,-3.0,-3.8,1.2,-9.3,1.0,13.4,1.2,1.4,2.8,14.6,3.9,1.5,5.6,16.6,3.8,1.2,14.2,1.8,2.4,1.4,3.3,2.5,6.6,1.6,5.5,2.4,21.1,2.3,1.8,1.0,1.0,-1.7,1.0,6.2,1.0,1.7,1.2,28.5,4.4,3.1,2.3,4.4,1.3,12.5,1.9,1.8,3.1,2.4]},"ivterm":{"labels":["2d","5d","7d","9d","12d","14d","16d","22d","29d","37d","44d","79d","107d"],"vals":[84.1,70.8,74.7,78.8,73.3,74.2,85.4,78.4,73.5,71.1,70.8,66.0,65.3],"exps":["2026-12-04","2026-12-07","2026-12-09","2026-12-11","2026-12-14","2026-12-16","2026-12-18","2026-12-24","2026-12-31","2027-01-08","2027-01-15","2027-02-19","2027-03-19"]},"oi":{"labels":[400,405,410,415,420,425,430,435,440,445,450,455,460,465,470,475,480,485,490,495,500,505,510,515,520,525,530,535,540,545,550,555,560,565,570,575,580,585,590,595,600,605,610,615,620,625,630,635,640,645,650,655,660,665,670,675,680,685,690,695,700,705,710,715,720,725,730,735,740,745,750,755,760,765,770,775,780,785,790,795,800,805,810,815,820,825,830,835,840,845,850,855,860,865,870,875,880,885,890,895,900,905,910,915,920,925,930,935,940,945,950,955,960,965,970,975,980,985,990,995,1000,1005,1010,1015,1020,1025,1030,1035,1040,1045,1050,1055,1060,1065,1070,1075,1080,1085,1090,1095,1100],"call":[3330,1,966,0,2238,0,1202,0,1188,0,4875,0,1488,8,1074,1,2188,8,1904,0,7989,57,2092,112,2119,54,1406,8,1788,21,5631,169,2120,245,2026,204,5172,133,1313,521,11409,476,3662,340,3256,687,3089,668,2592,504,10529,943,4237,527,2743,2120,5160,1618,6328,2030,25993,1557,5229,1044,10779,2327,4845,2471,11291,1428,14788,1213,4723,1079,5238,1453,6994,1052,7686,2073,34525,2071,5109,1269,5099,1145,4512,1209,7518,1386,17538,819,4492,1023,4835,1104,5894,548,4768,486,48556,1013,9964,627,8168,556,5553,579,5332,928,15601,367,3458,470,3395,618,3433,237,6099,297,38230,235,3557,100,6741,326,6009,83,2423,127,11845,235,3807,181,4868,109,2730,229,2618,173,13584],"put":[-27444,-233,-2951,-131,-8544,-871,-7354,-240,-5585,-395,-8676,-188,-6122,-177,-5980,-359,-6877,-2855,-7148,-456,-22642,-244,-7480,-405,-7412,-785,-4451,-1875,-10831,-950,-17419,-1122,-3806,-769,-10848,-1031,-15774,-729,-9047,-881,-21272,-938,-4684,-901,-6532,-1293,-5946,-978,-4960,-1270,-15496,-1111,-10349,-2053,-5205,-1742,-9730,-1102,-7214,-2208,-18587,-834,-5005,-739,-4713,-944,-5446,-772,-5228,-380,-11100,-557,-3930,-505,-4084,-209,-3983,-145,-4476,-430,-19274,-302,-3341,-293,-4576,-169,-5913,-392,-4673,-292,-8968,-338,-2879,-216,-3804,-994,-3674,-190,-3186,-328,-9941,-528,-3819,-478,-3326,-66,-3902,-40,-1777,-6,-6644,-24,-2405,0,-2239,0,-2332,0,-1911,0,-9292,0,-1216,0,-929,0,-814,0,-639,0,-2310,0,-1019,0,-1454,0,-205,0,-250,0,-1942]},"peers":{"labels":["MU","NVDA","AMD","AVGO","SNDK","WDC","STX","SKHY","TSM","ASML","INTC","DELL","HPQ","ANET","ORCL","MSFT"],"vals":[-1.65,-3.0,-1.28,-0.44,-4.05,-4.16,-2.74,-1.94,-2.04,-1.58,-3.26,1.17,4.06,1.62,-1.87,0.23],"px":[719.51,151.72,457.75,340.36,90.07,323.2,577.38,131.38,370.61,1311.45,60.5,357.15,31.78,198.88,107.19,476.54]},"intraday":{"labels":["09:30","09:33","09:36","09:39","09:42","09:45","09:48","09:51","09:54","09:56","09:57","10:00","10:03","10:06","10:09","10:12","10:15","10:18","10:21","10:24","10:27","10:30","10:33","10:36","10:39","10:42","10:45","10:48","10:51","10:54","10:57","11:00","11:03","11:06","11:09","11:12","11:15","11:18","11:21","11:24","11:27","11:30","11:33","11:36","11:39","11:42","11:45","11:48","11:51","11:54","11:57","12:00","12:03","12:06","12:09","12:12","12:15","12:18","12:21","12:24","12:27","12:30","12:33","12:36","12:39","12:42","12:45","12:48","12:51","12:54","12:57","13:00","13:03","13:06","13:09","13:12","13:15","13:18","13:21","13:24","13:27","13:30","13:33","13:36","13:39","13:42","13:45","13:48","13:51","13:54","13:57","14:00","14:03","14:06","14:09","14:12","14:15","14:18","14:21","14:24","14:27","14:30","14:33","14:36","14:39","14:42","14:45","14:48","14:51","14:54","14:57","15:00","15:03","15:06","15:09","15:12","15:15","15:18","15:21","15:24","15:27","15:30","15:33","15:36","15:39","15:42","15:45","15:48","15:51","15:54","15:57","16:00"],"vals":[713.55,729.1,724.91,723.22,722.66,725.21,739.72,744.91,752.45,757.55,755.71,745.69,746.07,740.78,737.65,733.02,735.95,732.34,732.07,725.52,725.67,729.81,730.75,732.08,728.57,729.84,728.28,730.55,730.46,732.02,733.42,732.71,732.55,731.72,732.65,733.83,733.95,732.26,729.6,726.67,727.52,726.83,730.12,728.11,728.49,729.53,730.03,728.7,729.46,729.1,729.37,729.36,729.72,731.26,731.51,730.94,731.38,732.28,731.95,733.57,734.0,735.41,736.73,735.82,738.1,736.86,736.82,737.61,738.67,736.55,736.78,735.17,732.71,732.94,733.24,733.47,731.92,733.15,733.47,731.96,731.18,729.83,728.38,729.25,730.4,731.92,732.07,731.18,732.34,733.4,732.4,732.87,732.39,733.42,732.96,732.34,732.34,731.56,731.27,731.52,731.66,731.1,731.07,731.71,730.78,730.0,728.02,729.59,728.43,728.7,731.16,731.04,731.72,731.62,732.84,732.52,731.28,730.78,730.68,730.79,730.3,728.22,726.87,726.09,727.08,727.78,727.74,726.44,728.59,726.28,717.62,717.76],"close":719.51,"prev":731.58,"high":759.72,"low":712.93},"payoff":{"labels":[500,510,520,530,540,550,560,570,580,590,600,610,620,630,640,650,660,670,680,690,700,710,720,730,740,750,760,770,780,790,800,810,820,830,840,850,860,870,880,890,900,910,920,930,940,950,960,970,980,990,1000,1010,1020,1030,1040,1050],"a1":[-21.07,-21.07,-21.07,-21.07,-21.07,-21.07,-21.07,-21.07,-21.07,-21.07,-21.07,-21.07,-21.07,-21.07,-21.07,-21.07,-21.07,-21.07,-21.07,-21.07,-21.07,-21.07,-21.07,-21.07,-21.07,-21.07,-21.07,-21.07,-21.07,-11.07,-1.07,8.93,18.93,28.93,38.93,48.93,58.93,68.93,78.93,78.93,78.93,78.93,78.93,78.93,78.93,78.93,78.93,78.93,78.93,78.93,78.93,78.93,78.93,78.93,78.93,78.93],"b1":[75.97,75.97,75.97,75.97,75.97,75.97,75.97,65.97,55.97,45.97,35.97,25.97,15.97,5.97,-4.03,-14.03,-24.03,-24.03,-24.03,-24.03,-24.03,-24.03,-24.03,-24.03,-24.03,-24.03,-24.03,-24.03,-24.03,-24.03,-24.03,-24.03,-24.03,-24.03,-24.03,-24.03,-24.03,-24.03,-24.03,-24.03,-24.03,-24.03,-24.03,-24.03,-24.03,-24.03,-24.03,-24.03,-24.03,-24.03,-24.03,-24.03,-24.03,-24.03,-24.03,-24.03]},"daily":{"labels":["10/07","10/08","10/09","10/12","10/13","10/14","10/15","10/16","10/19","10/20","10/21","10/22","10/23","10/26","10/27","10/28","10/29","10/30","11/02","11/03","11/04","11/05","11/06","11/09","11/10","11/11","11/12","11/13","11/16","11/17","11/18","11/19","11/20","11/23","11/24","11/25","11/27","11/30","12/01","12/02"],"vals":[1088.0,1035.84,1029.0,989.04,953.19,914.13,931.24,878.84,904.9,896.07,913.67,856.49,877.55,903.7,928.76,983.23,934.27,884.74,833.59,855.1,795.23,656.39,690.0,733.15,725.11,811.3,798.44,778.31,719.02,712.42,705.27,690.44,594.51,707.7,629.79,601.25,646.95,690.46,731.58,719.51]}}</script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
 <script>
-const D = {"price":{"dates":["07/24","07/27","07/28","07/29","07/30","07/31","08/03","08/04","08/05","08/06","08/07","08/10","08/11","08/12","08/13","08/14","08/17","08/18","08/19","08/20","08/21","08/24","08/25","08/26","08/27","08/28","08/31","09/01","09/02","09/03","09/04","09/08","09/09","09/10","09/11","09/14","09/15","09/16","09/17","09/18","09/21","09/22","09/23","09/24","09/25","09/28","09/29","09/30","10/01","10/02","10/05","10/06","10/07","10/08","10/09","10/12","10/13","10/14","10/15","10/16","10/19","10/20","10/21","10/22","10/23","10/26","10/27","10/28","10/29","10/30","11/02","11/03","11/04","11/05","11/06","11/09","11/10","11/11","11/12","11/13","11/16","11/17","11/18","11/19","11/20","11/23","11/24","11/25","11/27","11/30","12/01"],"close":[920.95,900.2,820.53,739.0,874.66,823.03,829.5,892.67,893.19,881.47,877.57,861.0,868.52,911.29,949.83,971.66,1011.75,940.76,937.11,974.33,966.78,910.43,932.97,938.4,935.39,932.86,958.73,933.44,956.08,958.16,1016.59,1000.26,1027.77,977.41,975.26,924.03,927.6,926.55,977.5,1015.8,1043.96,1096.16,1071.88,1080.53,1082.28,1053.98,1065.08,1065.11,1097.39,1074.89,1063.96,1045.56,1088.0,1035.84,1029.0,989.04,953.19,914.13,931.24,878.84,904.9,896.07,913.67,856.49,877.55,903.7,928.76,983.23,934.27,884.74,833.59,855.1,795.23,656.39,690.0,733.15,725.11,811.3,798.44,778.31,719.02,712.42,705.27,690.44,594.51,707.7,629.79,601.25,646.95,690.46,731.58],"vol":[40.8,47.6,61.0,69.8,63.1,54.5,42.6,37.5,34.7,35.8,34.6,27.8,29.4,36.8,36.7,27.9,33.4,37.3,26.9,25.2,21.8,30.0,19.2,18.7,28.8,22.9,22.6,27.8,21.4,24.2,35.2,26.6,23.8,26.2,21.7,27.1,20.4,20.2,22.1,35.8,28.2,29.2,21.6,22.1,20.9,22.2,19.7,31.1,45.7,27.3,18.3,21.8,30.9,29.9,19.9,24.0,29.2,27.8,39.1,30.5,25.7,20.3,21.0,32.2,21.2,22.8,23.2,30.7,22.4,30.9,29.9,21.3,35.9,77.9,44.9,32.2,28.4,36.7,27.6,27.9,27.1,33.5,27.5,35.4,59.4,50.0,39.1,53.0,26.9,41.7,36.7]},"gex":{"strikes":[450,475,500,525,550,575,600,625,650,675,700,725,750,775,800,825,850,875,900,925,950,975,1000,1025,1050,1075,1100],"vals":[-0.16,-0.02,-2.8,-0.07,-3.62,-0.2,-6.33,-0.27,-3.74,0.46,22.42,8.62,20.9,3.14,26.22,1.12,7.24,-0.14,32.82,0.17,6.34,0.19,15.23,0.05,3.98,0.02,3.75],"spot":731.58,"flip":667.5,"net":270.8},"ivterm":{"labels":["12/02·1D","12/04·3D","12/07·6D","12/09·8D","12/11·10D","12/14·13D","12/16·15D","12/18·17D","12/24·23D","12/31·30D","01/08·38D","01/15·45D","02/19·80D","03/19·108D","04/16·136D","05/21·171D"],"dte":[1,3,6,8,10,13,15,17,23,30,38,45,80,108,136,171],"iv":[86.5,87.9,71.4,74.6,77.5,74.3,73.5,82.7,77.6,73.0,70.5,69.7,65.4,64.9,64.0,63.4]},"oi":{"strikes":[400,425,450,475,500,525,550,575,600,625,650,675,700,725,750,775,800,825,850,875,900,925,950,975,1000],"call":[1092,0,1300,2,1902,57,1587,315,5167,711,6542,2248,16303,2466,11205,1428,24706,1063,11104,926,22077,539,8428,626,17589],"put":[21921,895,5894,405,15832,678,10174,1186,14938,1348,8855,2133,9487,642,6099,211,11994,178,4049,996,4061,66,2576,0,3567]},"prob":{"marks":[500,550,600,650,667.5,700,718.72,731.58,750,780,800,850,900,1000],"vals":[95.8,89.9,80.5,68.4,63.7,54.9,49.9,46.6,41.9,34.7,30.4,21.1,14.1,5.7],"exp":"2026-12-31"},"peers":{"labels":["AMD","SMCI","DELL","ANET","MU","INTC","AVGO","STX","SKHY","WDC","SOX","SNDK","TSM","NVDA","NDX","ASML","MSFT","VIX"],"vals":[8.4,7.76,7.49,7.46,5.96,5.64,5.41,5.33,5.12,4.85,4.71,4.5,3.54,2.7,1.7,1.24,-2.41,-12.3]},"em":{"2026-12-04":[3,87.9,60.7,670.9,792.3],"2026-12-11":[10,77.5,100.1,631.4,831.7],"2026-12-18":[17,82.7,142.9,588.6,874.5],"2026-12-31":[30,73.0,170.3,561.3,901.9],"2027-01-15":[45,69.7,202.9,528.7,934.4]}};
-const TXT = "#86868b", GRID = "rgba(255,255,255,.055)";
-Chart.defaults.color = TXT;
-Chart.defaults.font.family = '-apple-system,BlinkMacSystemFont,"SF Pro Display","PingFang SC","Segoe UI",sans-serif';
-Chart.defaults.font.size = 10.5;
+(function(){
+  var D = JSON.parse(document.getElementById('CDATA').textContent);
+  var F = "-apple-system,BlinkMacSystemFont,'SF Pro Text','Helvetica Neue','PingFang SC',sans-serif";
+  Chart.defaults.color = '#a1a1a6';
+  Chart.defaults.font.family = F;
+  Chart.defaults.font.size = 10.5;
+  Chart.defaults.animation.duration = 750;
+  var GRID = 'rgba(255,255,255,.055)';
 
-const vline = (spots) => ({
-  id: "vline" + Math.random(),
-  afterDatasetsDraw(c) {
-    const { ctx, chartArea: a, scales: { x } } = c;
-    ctx.save();
-    const labels = x.getLabels ? x.getLabels() : [];
-    spots.forEach(s => {
-      let px;
-      if (labels.length) {
-        let bi = -1, bd = 1e9;
-        labels.forEach((L, i) => { const d = Math.abs(Number(L) - s.v); if (d < bd) { bd = d; bi = i; } });
-        if (bi < 0) return;
-        px = x.getPixelForValue(bi);
-      } else {
-        px = x.getPixelForValue(s.v);
-      }
-      if (px == null || isNaN(px) || px < a.left - 4 || px > a.right + 4) return;
-      ctx.beginPath(); ctx.setLineDash([4, 4]);
-      ctx.strokeStyle = s.c; ctx.lineWidth = 1.2;
-      ctx.moveTo(px, a.top); ctx.lineTo(px, a.bottom); ctx.stroke();
-      ctx.setLineDash([]);
-      ctx.fillStyle = s.c; ctx.font = "600 10px -apple-system,sans-serif";
-      ctx.textAlign = px > a.right - 70 ? "right" : "left";
-      ctx.fillText(s.t, px + (px > a.right - 70 ? -4 : 4), a.top + 12);
-    });
-    ctx.restore();
+  function base(extra){
+    var o = {responsive:true, maintainAspectRatio:false,
+      plugins:{legend:{display:false},
+        tooltip:{backgroundColor:'rgba(12,14,17,.96)',borderColor:'rgba(255,255,255,.14)',borderWidth:1,
+          titleColor:'#f5f5f7',bodyColor:'#d2d2d7',padding:10,cornerRadius:9,displayColors:false,
+          titleFont:{size:11.5,weight:'600'},bodyFont:{size:11.5}}},
+      scales:{x:{grid:{color:GRID,drawTicks:false},border:{display:false},ticks:{color:'#6e6e73',maxRotation:0}},
+              y:{grid:{color:GRID,drawTicks:false},border:{display:false},ticks:{color:'#6e6e73'}}}};
+    for (var k in extra) o[k] = extra[k];
+    return o;
   }
-});
 
-/* ---- 1. peers ---- */
-new Chart(document.getElementById("chPeers"), {
-  type: "bar",
-  data: {
-    labels: D.peers.labels,
-    datasets: [{
-      data: D.peers.vals,
-      backgroundColor: D.peers.vals.map(v => v >= 0 ? "rgba(255,69,58,.72)" : "rgba(48,209,88,.72)"),
-      borderRadius: 4, barThickness: 13
-    }]
-  },
-  options: {
-    indexAxis: "y", responsive: true, maintainAspectRatio: false,
-    plugins: { legend: { display: false },
-      tooltip: { callbacks: { label: c => (c.raw > 0 ? "+" : "") + c.raw.toFixed(2) + "%" } } },
-    scales: {
-      x: { grid: { color: GRID }, border: { display: false },
-           ticks: { callback: v => v + "%" } },
-      y: { grid: { display: false }, border: { display: false },
-           ticks: { color: "#c8c8cd", font: { size: 10.5, weight: "600" } } }
-    }
-  }
-});
+  /* 1. peers */
+  (function(){
+    var L = D.peers.labels, V = D.peers.vals, P = D.peers.px;
+    var idx = L.map(function(_,i){return i;}).sort(function(a,b){return V[b]-V[a];});
+    var lab = idx.map(function(i){return L[i];}), val = idx.map(function(i){return V[i];}), px = idx.map(function(i){return P[i];});
+    lab.reverse(); val.reverse(); px.reverse();
+    var cols = val.map(function(v,i){ return lab[i]==='MU' ? '#64d2ff' : (v>=0 ? 'rgba(255,69,58,.82)' : 'rgba(48,209,88,.8)'); });
+    new Chart(document.getElementById('chPeers'), {type:'bar',
+      data:{labels:lab, datasets:[{data:val, backgroundColor:cols, borderRadius:3, barPercentage:.74}]},
+      options: base({indexAxis:'y',
+        plugins:{legend:{display:false},tooltip:{callbacks:{label:function(c){return (c.raw>0?'+':'')+c.raw.toFixed(2)+'%   $'+px[c.dataIndex].toFixed(2);}}}},
+        scales:{x:{min:-6,max:6,grid:{color:GRID,drawTicks:false},border:{display:false},
+                   ticks:{color:'#6e6e73',callback:function(v){return (v>0?'+':'')+v+'%';}}},
+                y:{grid:{display:false},border:{display:false},ticks:{color:'#a1a1a6',font:{size:10.5}}}},
+        onClick:null})});
+  })();
 
-/* ---- 2. GEX ---- */
-new Chart(document.getElementById("chGex"), {
-  type: "bar",
-  data: {
-    labels: D.gex.strikes,
-    datasets: [{
-      data: D.gex.vals,
-      backgroundColor: D.gex.vals.map(v => v >= 0 ? "rgba(255,69,58,.68)" : "rgba(48,209,88,.68)"),
-      borderRadius: 3, barPercentage: .82
-    }]
-  },
-  options: {
-    responsive: true, maintainAspectRatio: false,
-    plugins: { legend: { display: false },
-      tooltip: { callbacks: { title: c => "K=" + c[0].label, label: c => (c.raw > 0 ? "+" : "") + c.raw + " $M / 1%" } } },
-    scales: {
-      x: { grid: { display: false }, border: { display: false },
-           ticks: { maxRotation: 0, autoSkip: true, maxTicksLimit: 12,
-                    callback: (v, i) => (D.gex.strikes[i] % 50 === 0 ? D.gex.strikes[i] : "") } },
-      y: { grid: { color: GRID }, border: { display: false },
-           ticks: { callback: v => v + "M" } }
-    }
-  },
-  plugins: [vline([{ v: D.gex.flip, c: "#64d2ff", t: "Flip " + D.gex.flip },
-                   { v: 750, c: "#ff9f0a", t: "750 峰" }])]
-});
+  /* 2. gex */
+  (function(){
+    var L = D.gex.labels, V = D.gex.vals;
+    var cols = V.map(function(v){return v>=0?'rgba(255,69,58,.8)':'rgba(48,209,88,.8)';});
+    new Chart(document.getElementById('chGex'), {type:'bar',
+      data:{labels:L, datasets:[{data:V, backgroundColor:cols, borderRadius:2, barPercentage:.9, categoryPercentage:.95}]},
+      options: base({plugins:{legend:{display:false},
+          tooltip:{callbacks:{title:function(c){return '行权价 $'+c[0].label;},
+                              label:function(c){return (c.raw>0?'+':'')+c.raw.toFixed(1)+'M / 1%';}}}},
+        scales:{x:{grid:{display:false},border:{display:false},
+                   ticks:{color:'#6e6e73',maxRotation:0,autoSkip:false,font:{size:9.5},
+                          callback:function(v,i){ return (L[i]%100===0)? '$'+L[i] : ''; }}},
+                y:{grid:{color:GRID,drawTicks:false},border:{display:false},
+                   ticks:{color:'#6e6e73',callback:function(v){return (v>0?'+':'')+v;}}}}})});
+  })();
 
-/* ---- 3. OI walls ---- */
-new Chart(document.getElementById("chOI"), {
-  type: "bar",
-  data: {
-    labels: D.oi.strikes,
-    datasets: [
-      { label: "Call OI", data: D.oi.call, backgroundColor: "rgba(255,69,58,.62)", borderRadius: 3, barPercentage: .86 },
-      { label: "Put OI", data: D.oi.put, backgroundColor: "rgba(48,209,88,.62)", borderRadius: 3, barPercentage: .86 }
-    ]
-  },
-  options: {
-    responsive: true, maintainAspectRatio: false,
-    plugins: { legend: { display: false },
-      tooltip: { callbacks: { title: c => "K=" + c[0].label } } },
-    scales: {
-      x: { grid: { display: false }, border: { display: false },
-           ticks: { maxRotation: 0, autoSkip: true, maxTicksLimit: 13,
-                    callback: (v, i) => (D.oi.strikes[i] % 50 === 0 ? D.oi.strikes[i] : "") } },
-      y: { grid: { color: GRID }, border: { display: false },
-           ticks: { callback: v => (v / 1000).toFixed(0) + "k" } }
-    }
-  },
-  plugins: [vline([{ v: 731.58, c: "#64d2ff", t: "Spot 731" }])]
-});
+  /* 3. oi */
+  (function(){
+    var L = D.oi.labels;
+    new Chart(document.getElementById('chOi'), {type:'bar',
+      data:{labels:L, datasets:[
+        {data:D.oi.call, backgroundColor:'rgba(255,69,58,.78)', borderRadius:0, barPercentage:.9, categoryPercentage:.9},
+        {data:D.oi.put, backgroundColor:'rgba(48,209,88,.78)', borderRadius:0, barPercentage:.9, categoryPercentage:.9}]},
+      options: base({plugins:{legend:{display:false},
+          tooltip:{callbacks:{title:function(c){return '行权价 $'+c[0].label;},
+            label:function(c){return (c.datasetIndex===0?'Call OI ':'Put OI ')+Math.abs(c.raw).toLocaleString();}}}},
+        scales:{x:{stacked:true,grid:{display:false},border:{display:false},
+                   ticks:{color:'#6e6e73',maxRotation:0,autoSkip:false,font:{size:9},
+                          callback:function(v,i){ return (L[i]%100===0)? '$'+L[i] : ''; }}},
+                y:{stacked:true,grid:{color:GRID,drawTicks:false},border:{display:false},
+                   ticks:{color:'#6e6e73',callback:function(v){return (v/1000).toFixed(0)+'k';}}}}})});
+  })();
 
-/* ---- 4. IV term ---- */
-new Chart(document.getElementById("chIV"), {
-  type: "line",
-  data: {
-    labels: D.ivterm.labels,
-    datasets: [
-      { data: D.ivterm.iv, borderColor: "#bf5af2", backgroundColor: "rgba(191,90,242,.12)",
-        borderWidth: 2, pointRadius: 3.2, pointBackgroundColor: "#bf5af2", tension: .32, fill: true },
-      { data: D.ivterm.labels.map(() => 120.0), borderColor: "rgba(255,159,10,.75)",
-        borderWidth: 1.4, borderDash: [5, 4], pointRadius: 0, fill: false }
-    ]
-  },
-  options: {
-    responsive: true, maintainAspectRatio: false,
-    plugins: { legend: { display: false },
-      tooltip: { callbacks: { label: c => c.datasetIndex === 0 ? "IV " + c.raw.toFixed(1) + "%" : "HV30 120.0%" } } },
-    scales: {
-      x: { grid: { display: false }, border: { display: false }, ticks: { maxRotation: 55, minRotation: 55, font: { size: 9.5 } } },
-      y: { grid: { color: GRID }, border: { display: false }, suggestedMin: 60, suggestedMax: 125,
-           ticks: { callback: v => v + "%" } }
-    }
-  }
-});
+  /* 4. iv term */
+  (function(){
+    var L = D.ivterm.labels, V = D.ivterm.vals;
+    var pts = V.map(function(v,i){ return L[i]==='16d' ? '#ffd60a' : 'rgba(100,210,255,.95)'; });
+    new Chart(document.getElementById('chIv'), {type:'line',
+      data:{labels:L, datasets:[
+        {data:V, borderColor:'rgba(100,210,255,.95)', borderWidth:2, tension:.34, fill:true,
+         backgroundColor:function(c){var g=c.chart.ctx.createLinearGradient(0,0,0,300);g.addColorStop(0,'rgba(100,210,255,.20)');g.addColorStop(1,'rgba(100,210,255,0)');return g;},
+         pointBackgroundColor:pts, pointBorderColor:'#070809', pointBorderWidth:2, pointRadius:5, pointHoverRadius:7},
+        {data:V.map(function(){return 121.1;}), borderColor:'rgba(48,209,88,.55)', borderWidth:1.4, borderDash:[5,5],
+         pointRadius:0, fill:false}]},
+      options: base({plugins:{legend:{display:false},
+          tooltip:{callbacks:{label:function(c){return c.datasetIndex===0?'ATM IV '+c.raw.toFixed(1)+'%':'HV30 121.1%';}}}},
+        scales:{x:{grid:{display:false},border:{display:false},ticks:{color:'#6e6e73'}},
+                y:{min:55,max:130,grid:{color:GRID,drawTicks:false},border:{display:false},
+                   ticks:{color:'#6e6e73',callback:function(v){return v+'%';}}}}})});
+  })();
 
-/* ---- 5. probability ---- */
-new Chart(document.getElementById("chProb"), {
-  type: "line",
-  data: {
-    labels: D.prob.marks,
-    datasets: [{ data: D.prob.vals, borderColor: "#0a84ff", backgroundColor: "rgba(10,132,255,.14)",
-      borderWidth: 2.2, pointRadius: 4, pointBackgroundColor: "#0a84ff", tension: .3, fill: true }]
-  },
-  options: {
-    responsive: true, maintainAspectRatio: false,
-    plugins: { legend: { display: false },
-      tooltip: { callbacks: { title: c => "K = " + c[0].label, label: c => "P = " + c.raw + "%" } } },
-    scales: {
-      x: { grid: { display: false }, border: { display: false },
-           ticks: { maxRotation: 0, font: { size: 10 } } },
-      y: { grid: { color: GRID }, border: { display: false }, suggestedMin: 0, suggestedMax: 100,
-           ticks: { callback: v => v + "%" } }
-    }
-  },
-  plugins: [vline([{ v: 731.58, c: "#64d2ff", t: "Spot" }])]
-});
+  /* 5. intraday */
+  (function(){
+    var L = D.intraday.labels, V = D.intraday.vals;
+    new Chart(document.getElementById('chIntraday'), {type:'line',
+      data:{labels:L, datasets:[
+        {data:V, borderColor:'rgba(100,210,255,.95)', borderWidth:1.9, tension:.22, fill:true,
+         backgroundColor:function(c){var g=c.chart.ctx.createLinearGradient(0,0,0,300);g.addColorStop(0,'rgba(100,210,255,.22)');g.addColorStop(1,'rgba(100,210,255,0)');return g;},
+         pointRadius:0, pointHoverRadius:4},
+        {data:V.map(function(){return D.intraday.prev;}), borderColor:'rgba(110,110,115,.7)', borderWidth:1.1, borderDash:[4,4], pointRadius:0},
+        {data:V.map(function(){return D.intraday.close;}), borderColor:'rgba(255,214,10,.55)', borderWidth:1.1, borderDash:[2,3], pointRadius:0}]},
+      options: base({plugins:{legend:{display:false},
+          tooltip:{callbacks:{label:function(c){return c.datasetIndex===0?('$'+c.raw.toFixed(2)):'';}}}},
+        scales:{x:{grid:{display:false},border:{display:false},
+                   ticks:{color:'#6e6e73',maxRotation:0,autoSkip:false,font:{size:9.5},
+                          callback:function(v,i){var l=this.getLabelForValue(v);return (l.slice(-3)===':00'||l.slice(-3)===':30')?l:'';}}},
+                y:{min:700,max:775,grid:{color:GRID,drawTicks:false},border:{display:false},
+                   ticks:{color:'#6e6e73',callback:function(v){return '$'+v;}}}}})});
+  })();
+
+  /* 6. payoff */
+  (function(){
+    var L = D.payoff.labels;
+    new Chart(document.getElementById('chPayoff'), {type:'line',
+      data:{labels:L, datasets:[
+        {data:D.payoff.a1, borderColor:'rgba(255,69,58,.9)', borderWidth:2, tension:0, pointRadius:0, fill:false},
+        {data:D.payoff.b1, borderColor:'rgba(48,209,88,.9)', borderWidth:2, tension:0, pointRadius:0, fill:false},
+        {data:L.map(function(){return 0;}), borderColor:'rgba(110,110,115,.5)', borderWidth:1, borderDash:[4,4], pointRadius:0}]},
+      options: base({plugins:{legend:{display:false},
+          tooltip:{callbacks:{title:function(c){return '到期价 $'+c[0].label;},
+            label:function(c){return (c.datasetIndex===0?'A1 ':'B1 ')+((c.raw>=0?'+':'')+c.raw.toFixed(0));}}}},
+        scales:{x:{grid:{display:false},border:{display:false},
+                   ticks:{color:'#6e6e73',maxRotation:0,autoSkip:true,maxTicksLimit:9}},
+                y:{min:-40,max:95,grid:{color:GRID,drawTicks:false},border:{display:false},
+                   ticks:{color:'#6e6e73',callback:function(v){return (v>0?'+':'')+v;}}}}})});
+  })();
+})();
 </script>
-</body></html>
+</body>
+</html>
